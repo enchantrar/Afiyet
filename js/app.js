@@ -1,7 +1,7 @@
 /* Afiyet UI. All state lives in `state`; every view is re-rendered from data, so a
    language switch, a serving change or a saved menu is just another render. */
 import { createCatalogue, COURSES } from './catalogue.js';
-import { i18n, CUISINES } from './i18n.js';
+import { i18n, CUISINES, FLAVOURS } from './i18n.js';
 import { loadCatalogueData } from './data.js';
 
 const $ = id => document.getElementById(id);
@@ -21,7 +21,7 @@ const prefs = store.get('afiyet_prefs', {});
 const state = {
   lang: prefs.lang || (navigator.language?.startsWith('tr') ? 'tr' : 'en'),
   theme: prefs.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
-  mode: 'general', cuisine: null, filters: new Set(), medical: null, goiter: null,
+  mode: 'general', cuisine: null, filters: new Set(), medical: null, goiter: null, flavours: new Set(),
   meal: 'dinner', serves: 1, shopping: false,
   view: null,              // {type:'menu', menu, ctx, saved} | {type:'week'} | {type:'legacy', entry} | {type:'nomenu', ctx}
   openRecipes: new Set(),
@@ -37,7 +37,7 @@ const emojiOf = c => CUISINES.find(([k]) => k === c)?.[1] || '🍽️';
 const medicalKey = () => (state.medical === 'goiter' ? (state.goiter && 'goiter-' + state.goiter) : state.medical);
 const ctxFor = (cuisine = state.cuisine) => ({
   cuisine, meal: state.meal, filters: [...state.filters].sort(),
-  medical: state.mode === 'medical' ? medicalKey() : null, serves: state.serves
+  medical: state.mode === 'medical' ? medicalKey() : null, serves: state.serves, flavours: [...state.flavours]
 });
 const sameCtx = (a, b) => !!a && !!b && a.cuisine === b.cuisine && a.meal === b.meal && a.medical === b.medical && a.filters.join() === b.filters.join();
 const courseLabel = (c, meal) => (meal === 'breakfast' ? t()[{ starter: 'bfStarter', main: 'bfMain', dessert: 'bfDessert' }[c]] : t()[c]);
@@ -61,6 +61,7 @@ function applyLang() {
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = t()[el.dataset.i18n]; if (v !== undefined) el.textContent = v; });
   updateMedicalCards();
   renderCuisines();
+  renderFlavours();
   renderSaved();
   renderView();
 }
@@ -92,16 +93,29 @@ function updateMedicalCards() {
   $('medicalBadge').classList.toggle('visible', !!state.medical);
 }
 
-/* Cuisine cards show whether a full menu exists for the current choices. */
+/* Only cuisines that can build a full menu for the current diet are shown. */
 function renderCuisines() {
   const T = t();
-  $('cuisineGrid').innerHTML = CUISINES.map(([c, emoji]) => {
-    const has = !!cat && cat.recipes.some(r => r.cuisine === c);
-    const note = !cat ? '' : !has ? T.comingSoon : cat.missingCourses(ctxFor(c)).length ? T.noFit : '';
+  if (!cat) { $('cuisineGrid').innerHTML = ''; return; }
+  const usable = CUISINES.filter(([c]) => cat.missingCourses(ctxFor(c)).length === 0);
+  if (state.cuisine && !usable.some(([c]) => c === state.cuisine)) state.cuisine = null;
+  $('cuisineGrid').innerHTML = usable.length ? usable.map(([c, emoji]) => {
     const sel = state.cuisine === c;
-    return `<button type="button" class="cuisine-card${sel ? ' selected' : ''}${note ? ' unavailable' : ''}" data-action="cuisine" data-value="${c}" aria-pressed="${sel}">
-      <span class="cuisine-emoji">${emoji}</span><span class="cuisine-name">${esc(T['cuisine' + c])}</span>${note ? `<span class="cuisine-note">${esc(note)}</span>` : ''}</button>`;
+    return `<button type="button" class="cuisine-card${sel ? ' selected' : ''}" data-action="cuisine" data-value="${c}" aria-pressed="${sel}">
+      <span class="cuisine-emoji">${emoji}</span><span class="cuisine-name">${esc(T['cuisine' + c])}</span></button>`;
+  }).join('') : `<p class="cuisine-empty">${esc(T.noCuisineFit)}</p>`;
+}
+
+/* Comfort/flavour chips: only tags that some recipe actually has, in FLAVOURS order. */
+function renderFlavours() {
+  if (!cat) return;
+  const used = new Set(cat.recipes.flatMap(r => r.tags || []));
+  $('flavourGrid').innerHTML = Object.keys(FLAVOURS).filter(k => used.has(k)).map(k => {
+    const on = state.flavours.has(k);
+    return `<button type="button" class="chip check${on ? ' active' : ''}" data-action="flavour" data-value="${k}" aria-pressed="${on}">${esc(FLAVOURS[k][state.lang])}</button>`;
   }).join('');
+  $('flavourBadge').textContent = state.flavours.size;
+  $('flavourBadge').classList.toggle('visible', state.flavours.size > 0);
 }
 
 function refresh() { renderCuisines(); $('generateBtn').classList.toggle('needs-input', !!missingStep()); }
@@ -133,7 +147,7 @@ function generateMenu() {
   if (!checkReady()) return;
   const ctx = ctxFor();
   const menu = cat.pickMenu(ctx, state.recent);
-  if (!menu) return showView({ type: 'nomenu', ctx });
+  if (!menu) { showToast(fmt(t().noMenu, { missing: cat.missingCourses(ctx).map(c => courseLabel(c, ctx.meal)).join(', ') })); return showView({ type: 'nomenu', ctx }); }
   state.recent = [...state.recent, ...COURSES.map(c => menu[c])].slice(-9);
   state.openRecipes.clear();
   showView({ type: 'menu', menu, ctx, saved: false });
@@ -429,6 +443,7 @@ const actions = {
     const body = $(el.dataset.value + 'Body'), open = !body.classList.contains('open');
     body.classList.toggle('open', open); el.classList.toggle('open', open); el.setAttribute('aria-expanded', open);
   },
+  flavour:  el => { const f = el.dataset.value; state.flavours.has(f) ? state.flavours.delete(f) : state.flavours.add(f); renderFlavours(); },
   shopping: el => { state.shopping = !state.shopping; el.classList.toggle('active', state.shopping); el.setAttribute('aria-pressed', state.shopping); if (state.view?.type === 'menu') renderView(); },
   meal:     el => { state.meal = el.dataset.value; setActive('.meal-btn', el); refresh(); },
   serves:   el => { state.serves = +el.dataset.value; setActive('.serving-btn', el); if (state.view?.type === 'menu') { state.view.ctx.serves = state.serves; renderView(); } },
@@ -467,9 +482,10 @@ async function init() {
   try {
     const data = await loadCatalogueData(update => {   // newer recipe drop downloaded in the background
       cat = createCatalogue(update);
-      renderSaved(); refresh(); renderView();
+      renderFlavours(); renderSaved(); refresh(); renderView();
     });
     cat = createCatalogue(data);
+    renderFlavours();
   } catch (err) {
     console.error(err);
     showToast(t().loadFail);

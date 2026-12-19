@@ -1,5 +1,5 @@
 /* Catalogue engine: pure functions over the recipe data, no DOM.
-   ctx = { cuisine, meal, filters: string[], medical: string|null, serves }
+   ctx = { cuisine, meal, filters: string[], medical: string|null, serves, flavours?: string[] }
    Used by the app (js/app.js) and by the checker (tools/check-catalogue.mjs). */
 import { FILTERS, MEDICAL, UNITS } from './rules.js';
 
@@ -75,14 +75,23 @@ export function createCatalogue({ ingredients, recipes }, rng = Math.random) {
     return a;
   };
 
+  /* Comfort/flavour tags (ctx.flavours) are a preference, never a filter: dishes with any of
+     the chosen tags are used when a course has some, otherwise the whole pool. */
+  const preferred = (pool, ctx) => {
+    const f = ctx.flavours || [];
+    const hit = f.length ? pool.filter(r => r.tags?.some(t => f.includes(t))) : [];
+    return hit.length ? hit : pool;
+  };
+
   /* One menu; prefers dishes not in `recent` (ids), falls back to repeats when the pool is small. */
   function pickMenu(ctx, recent = []) {
     const menu = {};
     for (const c of COURSES) {
       const pool = candidates(ctx, c);
       if (!pool.length) return null;
-      const fresh = pool.filter(r => !recent.includes(r.id));
-      menu[c] = shuffle(fresh.length ? fresh : pool)[0].id;
+      const liked = preferred(pool, ctx);
+      const fresh = liked.filter(r => !recent.includes(r.id));
+      menu[c] = shuffle(fresh.length ? fresh : liked)[0].id;
     }
     return menu;
   }
@@ -95,8 +104,9 @@ export function createCatalogue({ ingredients, recipes }, rng = Math.random) {
       const pool = candidates(ctx, c);
       if (!pool.length) return null;
       const lockedIds = new Set(oldDays.filter(d => d?.locked).map(d => d.menu[c]));
-      const free = pool.filter(r => !lockedIds.has(r.id));
-      pools[c] = shuffle(free.length ? free : pool).map(r => r.id);
+      const liked = preferred(pool, ctx);
+      const free = liked.filter(r => !lockedIds.has(r.id));
+      pools[c] = shuffle(free.length ? free : liked).map(r => r.id);
     }
     let n = 0;
     return Array.from({ length: 7 }, (_, i) => {
