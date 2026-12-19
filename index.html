@@ -920,7 +920,7 @@
       labelMeal:'Meal', mealBreakfast:'Breakfast', mealLunch:'Lunch', mealDinner:'Dinner',
       bfStarter:'Bread & Pastry', bfMain:'Main Dish', bfDessert:'Drink or Light Sweet',
       emptyDesc:'Choose your options on the left and hit Generate',
-      needCuisine:'Pick a cuisine first 🍽️', needCondition:'Pick a health condition first — the menu is built around it 🩺', needGoiter:'Choose your thyroid type (Hashimoto or iodine deficiency) first',
+      needCuisine:'Pick a cuisine first 🍽️', filterFailMsg:'Could not build a menu that fits your filters — please try again', needCondition:'Pick a health condition first — the menu is built around it 🩺', needGoiter:'Choose your thyroid type (Hashimoto or iodine deficiency) first',
       medChemoTitle:'GI Chemotherapy Diet',
       medChemoDesc:'Strict diet for GI cancer patients during chemo. No root veg, no poultry, no legumes, no grains, no spices, no fried foods.',
       medHypoTitle:'Hypoglycaemia (Low Blood Sugar)',
@@ -983,7 +983,7 @@
       labelMeal:'Öğün', mealBreakfast:'Kahvaltı', mealLunch:'Öğle Yemeği', mealDinner:'Akşam Yemeği',
       bfStarter:'Ekmek & Hamur İşi', bfMain:'Ana Kahvaltılık', bfDessert:'İçecek veya Hafif Tatlı',
       emptyDesc:'Soldaki seçenekleri belirle ve Oluştur\'a bas',
-      needCuisine:'Önce bir mutfak seç 🍽️', needCondition:'Önce bir sağlık durumu seç — menü ona göre hazırlanıyor 🩺', needGoiter:'Önce tiroid tipini seç (Haşimoto veya iyot eksikliği)',
+      needCuisine:'Önce bir mutfak seç 🍽️', filterFailMsg:'Filtrelerine uyan bir menü oluşturulamadı — lütfen tekrar dene', needCondition:'Önce bir sağlık durumu seç — menü ona göre hazırlanıyor 🩺', needGoiter:'Önce tiroid tipini seç (Haşimoto veya iyot eksikliği)',
       medChemoTitle:'GİS Kemoterapi Diyeti',
       medChemoDesc:'Kemoterapi sürecindeki GİS kanser hastaları için sıkı diyet. Kök sebze, kümes hayvanı, baklagil, tahıl, baharat, kızartma yok.',
       medHypoTitle:'Hipoglisemi (Düşük Kan Şekeri)',
@@ -1514,6 +1514,42 @@ ${JSON.stringify(toTranslate)}`;
      active — regardless of whether a medical mode is also active. Without this,
      general mode uses a single weak sentence that the model ignores when cuisine
      context implies a meat protein (e.g. Turkish cuisine suggesting hindi/turkey). */
+  /* Hard dietary filters that also apply on top of medical diets.
+     text  → sent to the generator and to the AI auditor
+     bad   → deterministic keyword check (EN + TR) run in code after the audit
+     safe  → phrases removed before scanning (plant milks, "lactose-free", etc.) */
+  const FILTER_RULES = {
+    'Lactose-free': {
+      text: 'LACTOSE-FREE — HARD RULE (overrides any medical "allowed" list, including yogurt): NO milk, yogurt/yoğurt (including strained/süzme), kefir, ayran, cheese/peynir, labneh, lor, butter/tereyağı, cream/krema, kaymak, ice cream, whey, milk powder. Use plant milks (oat, almond, rice, coconut) or explicitly lactose-free products instead.',
+      bad: /(?<!\p{L})(milk|yogh?urt|kefir|cheeses?|labneh?|butter|cream|whey|ricotta|mozzarella|feta|parmesan|mascarpone|custard|béchamel|bechamel|süt|sütü|sütlü|yoğurt|yoğurtlu|ayran|cacık|peynir|peynirli|tereyağı|tereyağlı|krema|kremalı|kaymak|labne|lor|süzme|dondurma|muhallebi|sütlaç)(?!\p{L})/iu,
+      safe: /(?<!\p{L})((lactose|dairy)[- ]free \p{L}+|laktozsuz \p{L}+|lactose[- ]free|laktozsuz|dairy[- ]free|(coconut|almond|oat|rice|soy|cashew|plant)[- ]?(milk|cream|yogh?urt)|(hindistan cevizi|badem|yulaf|pirinç|soya) (sütü|kreması|yoğurdu)|peanut butter|nut butter|fıstık ezmesi)(?!\p{L})/giu
+    },
+    'Gluten-free': {
+      text: 'GLUTEN-FREE — HARD RULE: NO wheat, flour (unless rice/corn/almond/buckwheat flour), bread, pasta, couscous, bulgur, semolina/irmik, barley/arpa, rye/çavdar, noodles (unless rice noodles), yufka, börek, pide, erişte, breadcrumbs, regular soy sauce.',
+      bad: /(?<!\p{L})(wheat|bread|breadcrumbs?|pasta|spaghetti|couscous|bulgur|semolina|barley|rye|noodles?|pita|buğday|ekmek|ekmekli|makarna|kuskus|irmik|arpa|çavdar|erişte|yufka|börek|pide|lavaş|bazlama|şehriye)(?!\p{L})/iu,
+      safe: /(?<!\p{L})(gluten[- ]free \p{L}+|glutensiz \p{L}+|gluten[- ]free|glutensiz|rice noodles?|pirinç eriştesi|(rice|corn|almond|buckwheat|chickpea) (flour|bread|pasta))(?!\p{L})/giu
+    }
+  };
+  FILTER_RULES['Coeliac'] = FILTER_RULES['Gluten-free'];
+
+  function activeFilterRules(filters) {
+    const seen = new Set(), out = [];
+    [...(filters || [])].forEach(f => { const r = FILTER_RULES[f]; if (r && !seen.has(r)) { seen.add(r); out.push(r); } });
+    return out;
+  }
+
+  // Returns the forbidden words found in the menu text (empty array = clean)
+  function findFilterViolations(menu, filters) {
+    const text = [menu.menuTitle, ...['starter','main','dessert'].flatMap(k => menu[k] ? [menu[k].name, menu[k].nativeName, menu[k].description] : []), ...(menu.shoppingList || [])].join(' \n ');
+    const hits = [];
+    activeFilterRules(filters).forEach(r => {
+      const cleaned = text.replace(r.safe, ' ');
+      const m = cleaned.match(new RegExp(r.bad.source, 'giu'));
+      if (m) hits.push(...m);
+    });
+    return [...new Set(hits.map(h => h.toLowerCase()))];
+  }
+
   function buildDietaryNote(filters, medMode) {
     const f = new Set(filters);
     let note = `Dietary requirements: ${filters.join(', ')}. All dishes must comply.`;
@@ -1526,6 +1562,7 @@ ${JSON.stringify(toTranslate)}`;
     } else if (f.has('Pescetarian')) {
       note += `\n\nPESCETARIAN — HARD RULE: This menu must be pescetarian. Absolutely FORBIDDEN: all meat (beef/dana, lamb/kuzu, pork/domuz, veal/dana eti) and all poultry (chicken/tavuk, turkey/hindi, duck/ördek). Only fish, seafood, eggs, and dairy are permitted as animal proteins.${medMode ? ' Apply this on top of the medical diet rules.' : ''}`;
     }
+    activeFilterRules(filters).forEach(r => { note += `\n\n${r.text}`; });
 
     return note;
   }
@@ -1536,10 +1573,11 @@ ${JSON.stringify(toTranslate)}`;
      implied by a dish name, e.g. "lentil soup" → lentils), the model replaces
      the offending course(s) with compliant alternatives and returns corrected JSON.
      Only runs when a medical diet mode is active. -------------------------------- */
-  async function validateMenu(menu, medicalMode, dietaryFilters) {
+  async function validateMenu(menu, medicalMode, dietaryFilters, foundViolations) {
     let forbiddenList = medicalForbiddenLists[medicalMode];
     if (typeof forbiddenList === 'function') forbiddenList = forbiddenList();
-    if (!forbiddenList) return menu;
+    if (!forbiddenList && activeFilterRules(dietaryFilters).length === 0) return menu;
+    forbiddenList = forbiddenList || '(no medical list — apply the dietary rules below)';
 
     // Build a dietary extension to the forbidden list
     const df = dietaryFilters || new Set();
@@ -1551,6 +1589,11 @@ ${JSON.stringify(toTranslate)}`;
       dietaryForbidden = `\n\nADDITIONAL DIETARY FORBIDDEN (VEGETARIAN): All meat (beef/dana, lamb/kuzu, pork/domuz, veal/dana eti), all poultry (chicken/tavuk, turkey/hindi, duck/ördek), all fish, all seafood. Replace any violation with an egg-, yogurt-, or vegan-cheese-based alternative.${precedence}`;
     } else if (df.has('Pescetarian')) {
       dietaryForbidden = `\n\nADDITIONAL DIETARY FORBIDDEN (PESCETARIAN): All meat (beef/dana, lamb/kuzu, pork/domuz, veal/dana eti) and all poultry (chicken/tavuk, turkey/hindi, duck/ördek). Replace any violation with fish, seafood, eggs, or dairy.${precedence}`;
+    }
+
+    activeFilterRules(df).forEach(r => { dietaryForbidden += `\n\nADDITIONAL DIETARY FORBIDDEN: ${r.text}`; });
+    if (foundViolations && foundViolations.length) {
+      dietaryForbidden += `\n\nA PREVIOUS CHECK FOUND THESE FORBIDDEN INGREDIENTS IN THE MENU: ${foundViolations.join(', ')}. You MUST replace every course that contains them.`;
     }
 
     const lang = currentLang === 'tr' ? 'Turkish (Türkçe)' : 'English';
@@ -2135,9 +2178,19 @@ Respond with ONLY this JSON:
       let menu = JSON.parse(raw);
 
       // AI Validation Layer — only runs for medical diet modes
-      if (activeMedicalMode) {
+      if (activeMedicalMode || activeFilterRules(activeFilters).length) {
         document.querySelector('.loading-text').textContent = i18n[currentLang].validating;
         menu = await validateMenu(menu, activeMedicalMode, activeFilters);
+        // Deterministic safety net: keyword-check in code, re-audit up to 2 times
+        let hits = findFilterViolations(menu, activeFilters);
+        for (let i = 0; i < 2 && hits.length; i++) {
+          menu = await validateMenu(menu, activeMedicalMode, activeFilters, hits);
+          hits = findFilterViolations(menu, activeFilters);
+        }
+        if (hits.length) {
+          showToast((i18n[currentLang].filterFailMsg || 'Could not build a safe menu, please try again') + ' (' + hits.join(', ') + ')');
+          throw new Error('filter violation: ' + hits.join(','));
+        }
       }
 
       menu.mealType = mealType;
