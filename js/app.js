@@ -45,7 +45,7 @@ const dishName = r => r.name[state.lang];
 const nativeSuffix = r => (r.nativeName && r.nativeName.toLowerCase() !== dishName(r).toLowerCase()
   ? ` <span class="dish-native-name">(${esc(r.nativeName)})</span>` : '');
 const menuTitle = ctx => fmt(t().menuTitle, { meal: t()['meal' + cap(ctx.meal)], n: ctx.serves });
-const recipesOf = menu => COURSES.map(c => cat?.byId.get(menu[c]));
+const recipesOf = (menu, ctx = {}) => COURSES.map(c => cat?.recipeFor(menu[c], ctx));
 
 /* ---------- settings ---------- */
 function savePrefs() { store.set('afiyet_prefs', { lang: state.lang, theme: state.theme }); }
@@ -163,7 +163,7 @@ function renderView() {
 }
 
 function menuHTML(v) {
-  const T = t(), { menu, ctx } = v, rs = recipesOf(menu);
+  const T = t(), { menu, ctx } = v, rs = recipesOf(menu, ctx);
   if (rs.some(r => !r)) return noMenuHTML(ctx);            // a recipe was removed from the catalogue
   const tags = [
     ctx.medical && `<span class="tag tag-med">${esc(T['medLabel_' + ctx.medical])}</span>`,
@@ -181,7 +181,7 @@ function menuHTML(v) {
     </div>`;
   }).join('');
   const shopping = state.shopping ? `<div class="shopping-block"><p class="shopping-title">${esc(T.shoppingListTitle)}</p>
-    <ul class="shopping-list">${cat.shoppingList(rs.map(r => r.id), ctx.serves, state.lang).map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>` : '';
+    <ul class="shopping-list">${cat.shoppingList(rs.map(r => r.id), ctx.serves, state.lang, ctx).map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>` : '';
   return `<div class="result-card">
     <div class="result-header"><div>
       <p class="result-cuisine-tag">${esc(T['cuisine' + ctx.cuisine])} ${esc(T.cuisineWord)}</p>
@@ -276,7 +276,7 @@ function toggleDrawer(open = !$('savedDrawer').classList.contains('open')) {
 
 /* ---------- sharing ---------- */
 function menuText(v) {
-  const rs = recipesOf(v.menu);
+  const rs = recipesOf(v.menu, v.ctx);
   return `🍽️ ${menuTitle(v.ctx)}\n\n` +
     COURSES.map((c, i) => `${courseLabel(c, v.ctx.meal)}: ${dishName(rs[i])}\n${rs[i].desc[state.lang]}`).join('\n\n') + '\n\nAfiyet 🍳';
 }
@@ -302,7 +302,7 @@ function wrapText(ctx, text, x, y, maxW, lh) {
 function shareImage() {
   const v = state.view;
   if (v?.type !== 'menu') return;
-  const T = t(), rs = recipesOf(v.menu), W = 800, pad = 48;
+  const T = t(), rs = recipesOf(v.menu, v.ctx), W = 800, pad = 48;
   const draw = (ctx, measureOnly) => {
     if (!measureOnly) { ctx.fillStyle = '#FAF6EF'; ctx.fillRect(0, 0, W, ctx.canvas.height); ctx.fillStyle = '#1A1208'; ctx.fillRect(0, 0, W, 190); ctx.fillStyle = '#D4890A'; ctx.fillRect(0, 190, W, 4); }
     ctx.fillStyle = '#E8A020'; ctx.font = '700 22px Nunito, sans-serif';
@@ -376,7 +376,7 @@ function weekHTML() {
   const ids = week.days.flatMap(d => COURSES.map(c => d.menu[c]));
   const repeats = new Set(ids).size < ids.length;
   const days = week.days.map((d, i) => {
-    const rows = recipesOf(d.menu).map((r, k) => `<div class="week-course">
+    const rows = recipesOf(d.menu, week.ctx).map((r, k) => `<div class="week-course">
       <span class="week-course-label">${esc(courseLabel(COURSES[k], meal))}</span>
       <span class="week-course-name">${esc(dishName(r))}${nativeSuffix(r)}</span></div>`).join('');
     return `<div class="week-day-card${d.locked ? ' locked' : ''}">

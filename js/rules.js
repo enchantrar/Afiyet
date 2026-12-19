@@ -7,6 +7,8 @@
      allow        tags that cancel a forbid on the same ingredient (chemo: yogurt is dairy but allowed)
      forbidRaw    tags forbidden only when the ingredient is used raw (flag 'raw' in the recipe)
      forbidTraits recipe-level traits (e.g. 'fried')
+     swap         ingredient id -> replacements to try, in order, when that ingredient breaks the
+                  active rules (the first one passing every active rule is used)
 
    Medical lists follow the STRICTLY FORBIDDEN lists of the old Gemini prompts. Where those
    prompts contradicted themselves, the stricter side is used and the conflict is listed in
@@ -20,7 +22,7 @@ export const TAGS = [
   'fish-white', 'fish-oily', 'purine-fish', 'shellfish', 'egg',
   'dairy', 'yogurt', 'fullfat-dairy', 'sat-fat',
   'grain', 'gluten', 'refined-carb', 'starchy', 'legume', 'soy', 'millet',
-  'basmati', 'lamb',
+  'basmati', 'lamb', 'lactose-free',
   'vegetable', 'root-veg', 'cruciferous', 'herb', 'fruit', 'high-sugar-fruit',
   'sugar', 'honey', 'spice', 'alcohol', 'caffeine', 'seaweed', 'high-sodium',
   'nut', 'sesame', 'staple'
@@ -29,22 +31,34 @@ export const TAGS = [
 const MEAT = ['red-meat', 'pork', 'poultry', 'turkey', 'processed-meat', 'organ', 'game'];
 const SEAFOOD = ['fish-white', 'fish-oily', 'purine-fish', 'shellfish'];
 
+// Yogurt swaps, user decision 2026-12-19: GI uses lactose-free dairy yogurt or coconut/almond
+// yogurt (never soy or pea); vegan without GI may use any vegan yogurt; everyone else plain yogurt.
+const LACTOSE_FREE_SWAP = {
+  'yogurt':          ['lactose-free-yogurt', 'nut-yogurt'],
+  'strained-yogurt': ['lactose-free-strained-yogurt', 'nut-yogurt']
+};
+const VEGAN_SWAP = {
+  'yogurt':          ['plant-yogurt', 'nut-yogurt'],
+  'strained-yogurt': ['plant-yogurt', 'nut-yogurt']
+};
+
 export const FILTERS = {
   'Vegetarian':   { forbid: [...MEAT, ...SEAFOOD] },
-  'Vegan':        { forbid: [...MEAT, ...SEAFOOD, 'egg', 'dairy', 'honey'] },
+  'Vegan':        { forbid: [...MEAT, ...SEAFOOD, 'egg', 'dairy', 'honey'], swap: VEGAN_SWAP },
   'Pescetarian':  { forbid: MEAT },
   'Keto':         { forbid: ['grain', 'refined-carb', 'starchy', 'legume', 'sugar', 'honey', 'high-sugar-fruit'] },
   'Coeliac':      { forbid: ['gluten'] },
   'Gluten-free':  { forbid: ['gluten'] },
-  'Lactose-free': { forbid: ['dairy'] },
+  'Lactose-free': { forbid: ['dairy'], allow: ['lactose-free'], swap: LACTOSE_FREE_SWAP },
   'Glucose-free': { forbid: ['sugar', 'honey', 'high-sugar-fruit'] }
 };
 
 export const MEDICAL = {
   chemo: {
     forbid: ['root-veg', 'cruciferous', 'legume', 'soy', 'poultry', 'red-meat', 'pork', 'processed-meat', 'organ', 'game',
-             'high-sugar-fruit', 'spice', 'grain', 'dairy', 'caffeine', 'alcohol'],
-    allow: ['yogurt', 'basmati', 'lamb'],   // user decision 2026-12-19: basmati + lamb allowed; oats and other grains stay forbidden
+             'high-sugar-fruit', 'spice', 'grain', 'dairy', 'caffeine', 'alcohol', 'sugar', 'honey'],   // sugar/honey: user 2026-12-19 (stevia used instead, written into recipes)
+    allow: ['lactose-free', 'basmati', 'lamb'],   // user decisions 2026-12-19: basmati + lamb allowed, oats and other grains forbidden; plain yogurt only via the swap
+    swap: LACTOSE_FREE_SWAP,
     forbidRaw: ['vegetable'],
     forbidTraits: ['fried']
   },
@@ -52,7 +66,7 @@ export const MEDICAL = {
   diabetes:     { forbid: ['sugar', 'honey', 'refined-carb', 'high-sugar-fruit', 'fullfat-dairy'] },
   heart:        { forbid: ['sat-fat', 'fullfat-dairy', 'high-sodium', 'processed-meat', 'red-meat', 'pork', 'refined-carb', 'sugar', 'honey'],
                   forbidTraits: ['fried'] },
-  gout:         { forbid: ['organ', 'purine-fish', 'shellfish', 'red-meat', 'pork', 'game', 'alcohol', 'sugar', 'refined-carb'] },
+  gout:         { forbid: ['organ', 'purine-fish', 'shellfish', 'red-meat', 'pork', 'game', 'alcohol', 'sugar', 'honey', 'refined-carb'] },   // honey: fructose raises uric acid
   tuberculosis: { forbid: ['alcohol'],
                   forbidRaw: [...MEAT, ...SEAFOOD, 'egg'] },
   'goiter-hashimoto': { forbid: ['gluten', 'seaweed', 'soy', 'sugar', 'honey'], forbidRaw: ['cruciferous'] },
@@ -72,3 +86,7 @@ export const UNITS = {
   pinch: { en: 'pinch',  many: 'pinches', tr: 'tutam', step: 1 },
   taste: { en: 'to taste', tr: 'göz kararı', step: 0 }
 };
+
+// Each rule gets a stable key (used to cache adapted recipes).
+for (const [k, r] of Object.entries(FILTERS)) r.key = 'f:' + k;
+for (const [k, r] of Object.entries(MEDICAL)) r.key = 'm:' + k;

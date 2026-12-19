@@ -13,29 +13,58 @@ export function createCatalogue({ ingredients, recipes }, rng = Math.random) {
     ...(ctx.medical && MEDICAL[ctx.medical] ? [MEDICAL[ctx.medical]] : [])
   ];
 
+  /* Does one ingredient line break one rule? Returns the offending tags. */
+  function lineTags(line, rule) {
+    const [id, , , flag] = line;
+    const tags = ingredients[id]?.tags || [];
+    if (rule.allow?.some(t => tags.includes(t))) return [];
+    return tags.filter(t => rule.forbid?.includes(t) || (flag === 'raw' && rule.forbidRaw?.includes(t)));
+  }
+
   /* Every reason a recipe breaks the given rules: [{ ingredient, tag }] or [{ trait }]. */
   function violations(recipe, rules) {
     const out = [];
     for (const rule of rules) {
-      for (const [id, , , flag] of recipe.ingredients) {
-        const tags = ingredients[id]?.tags || [];
-        if (rule.allow?.some(t => tags.includes(t))) continue;
-        for (const t of tags) {
-          if (rule.forbid?.includes(t) || (flag === 'raw' && rule.forbidRaw?.includes(t))) out.push({ ingredient: id, tag: t });
-        }
-      }
+      for (const line of recipe.ingredients) for (const tag of lineTags(line, rule)) out.push({ ingredient: line[0], tag });
       for (const trait of recipe.traits || []) if (rule.forbidTraits?.includes(trait)) out.push({ trait });
     }
     return out;
   }
 
+  /* The recipe as this diet cooks it. A line that breaks a rule is replaced by the first
+     swap candidate (from any active rule's `swap` list, in rule order) that passes every
+     active rule; e.g. yogurt becomes lactose-free yogurt for GI, coconut/almond yogurt for
+     vegan + GI. Lines with no passing swap stay, so violations() still reports them. */
+  const adaptCache = new Map();
+  function adapt(recipe, rules) {
+    if (!rules.some(r => r.swap)) return recipe;
+    const key = recipe.id + '|' + rules.map(r => r.key).join(',');
+    if (adaptCache.has(key)) return adaptCache.get(key);
+    const passes = line => rules.every(rule => lineTags(line, rule).length === 0);
+    let changed = false;
+    const lines = recipe.ingredients.map(line => {
+      if (passes(line)) return line;
+      for (const cand of rules.flatMap(r => r.swap?.[line[0]] || [])) {
+        const swapped = [cand, ...line.slice(1)];
+        if (ingredients[cand] && passes(swapped)) { changed = true; return swapped; }
+      }
+      return line;
+    });
+    const out = changed ? { ...recipe, ingredients: lines, swapped: true } : recipe;
+    adaptCache.set(key, out);
+    return out;
+  }
+
   const fits = (r, ctx, rules = rulesFor(ctx)) =>
-    r.cuisine === ctx.cuisine && r.meals.includes(ctx.meal) && violations(r, rules).length === 0;
+    r.cuisine === ctx.cuisine && r.meals.includes(ctx.meal) && violations(adapt(r, rules), rules).length === 0;
 
   function candidates(ctx, course) {
     const rules = rulesFor(ctx);
     return recipes.filter(r => r.course === course && fits(r, ctx, rules));
   }
+
+  /* Recipe by id, adapted to the diet in ctx (what the app shows and the shopping list uses). */
+  const recipeFor = (id, ctx) => { const r = byId.get(id); return r && adapt(r, rulesFor(ctx)); };
 
   /* Courses with no fitting recipe, e.g. ['dessert']; empty array = a menu can be built. */
   const missingCourses = ctx => COURSES.filter(c => candidates(ctx, c).length === 0);
@@ -101,10 +130,10 @@ export function createCatalogue({ ingredients, recipes }, rng = Math.random) {
   }
 
   /* Combined shopping list for several recipes; same ingredient + unit are summed. Staples skipped. */
-  function shoppingList(ids, serves, lang) {
+  function shoppingList(ids, serves, lang, ctx = {}) {
     const acc = new Map();
     for (const id of ids) {
-      const r = byId.get(id);
+      const r = recipeFor(id, ctx);
       if (!r) continue;
       for (const [ing, n, unit] of r.ingredients) {
         if (ingredients[ing]?.tags.includes('staple')) continue;
@@ -116,5 +145,5 @@ export function createCatalogue({ ingredients, recipes }, rng = Math.random) {
     return [...acc.values()].map(l => line(l, { serves: 1 }, 1, lang));
   }
 
-  return { byId, recipes, ingredients, rulesFor, violations, fits, candidates, missingCourses, pickMenu, pickWeek, line, shoppingList };
+  return { byId, recipes, ingredients, rulesFor, violations, adapt, recipeFor, fits, candidates, missingCourses, pickMenu, pickWeek, line, shoppingList };
 }

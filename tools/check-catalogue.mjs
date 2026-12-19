@@ -86,7 +86,7 @@ const LINT = {
 for (const r of recipes) {
   const text = [r.name.en, r.name.tr, r.desc.en, r.desc.tr, ...r.steps.en, ...r.steps.tr].join(' ');
   for (const [filter, re] of Object.entries(LINT)) {
-    if (cat.violations(r, [FILTERS[filter]]).length) continue;      // already excluded for this diet
+    if (cat.violations(r, [FILTERS[filter]]).length || cat.adapt(r, [FILTERS[filter]]) !== r) continue;   // excluded, or ingredients swapped for this diet
     const m = text.match(re);
     if (m) warn(`${r.id}: computed ${filter} but text mentions "${m[0]}" (add the ingredient or reword)`);
   }
@@ -107,10 +107,23 @@ for (const cuisine of cuisines) for (const meal of meals) for (const d of diets)
   const week = cat.pickWeek(ctx);
   if (week.length !== 7) err(`engine: week length ${week.length}`);
 }
-{ // a lactose-free user must never get yogurt, even in medical modes that "allow" yogurt
-  const ctx = { cuisine: 'Turkish', meal: 'breakfast', filters: ['Lactose-free'], medical: 'chemo' };
-  for (const c of COURSES) for (const r of cat.candidates(ctx, c))
-    if (r.ingredients.some(([id]) => ingredients[id].tags.includes('dairy'))) err(`engine: dairy leaked into lactose-free chemo (${r.id})`);
+{ // dairy only as lactose-free (swapped) for lactose-free and GI users, and the right yogurt per diet
+  const lactose = id => ingredients[id].tags.includes('dairy') && !ingredients[id].tags.includes('lactose-free');
+  for (const ctx of [{ filters: ['Lactose-free'] }, { medical: 'chemo' }, { filters: ['Vegan'], medical: 'chemo' }]) {
+    const rules = cat.rulesFor(ctx);
+    for (const r of recipes) {
+      const a = cat.adapt(r, rules);
+      if (cat.violations(a, rules).length === 0 && a.ingredients.some(([id]) => lactose(id))) err(`engine: lactose dairy in ${r.id} for ${JSON.stringify(ctx)}`);
+    }
+  }
+  const want = [[{}, 'yogurt'], [{ medical: 'chemo' }, 'lactose-free-yogurt'], [{ filters: ['Vegan'] }, 'plant-yogurt'],
+                [{ filters: ['Vegan'], medical: 'chemo' }, 'nut-yogurt'], [{ filters: ['Vegan'], medical: 'goiter-hashimoto' }, 'nut-yogurt'],
+                [{ filters: ['Lactose-free'] }, 'lactose-free-yogurt']];
+  want.forEach(([ctx, id], i) => {
+    if (!ingredients[id]) return;
+    const got = cat.adapt({ id: 'yog-test-' + i, ingredients: [['yogurt', 100, 'g']], traits: [] }, cat.rulesFor(ctx)).ingredients[0][0];
+    if (got !== id) err(`engine: yogurt for ${JSON.stringify(ctx)} became ${got}, want ${id}`);
+  });
 }
 { // ingredient lines: scaling, plurals, fractions, Turkish without plural
   const r = { serves: 2 };
