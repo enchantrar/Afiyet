@@ -1,0 +1,404 @@
+{
+ "_doc": "Converted 2026-12-19 from recipes.js (the visual session's stopgap). Only dishes not already in recipes.json or recipes/turkish.json were kept. Diets are recomputed from ingredient tags; the hand-typed diet lists in recipes.js were dropped.",
+ "recipes": [
+  {
+   "id": "fr-asperges-oeuf",
+   "cuisine": "French",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Asperges et œuf mollet",
+   "name": {
+    "en": "Steamed Asparagus with Soft Egg",
+    "tr": "Rafadan Yumurtalı Buharda Kuşkonmaz"
+   },
+   "desc": {
+    "en": "Steamed asparagus with a soft-boiled egg and a little olive oil, as served in French bistros.",
+    "tr": "Buharda pişmiş kuşkonmaz, rafadan yumurta ve biraz zeytinyağı, Fransız bistrolarındaki gibi."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 10,
+   "traits": [],
+   "tags": [
+    "steamed",
+    "mild",
+    "light"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "asparagus",
+     250,
+     "g"
+    ],
+    [
+     "egg",
+     2,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     1,
+     "tbsp"
+    ],
+    [
+     "parsley",
+     1,
+     "tbsp"
+    ],
+    [
+     "salt",
+     1,
+     "pinch"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Snap off the woody ends and steam the asparagus for 6-8 minutes until very tender.",
+     "Meanwhile, lower the eggs into simmering water, cook for 7 minutes, cool briefly and peel.",
+     "Lay the asparagus on plates and halve the eggs on top.",
+     "Drizzle with olive oil and finish with parsley and salt."
+    ],
+    "tr": [
+     "Kuşkonmazların sert uçlarını kırıp 6-8 dakika buharda iyice yumuşatın.",
+     "Bu sırada yumurtaları hafif kaynayan suya bırakıp 7 dakika haşlayın, kısa süre soğutup soyun.",
+     "Kuşkonmazları tabaklara dizin, yumurtaları ikiye bölüp üzerine koyun.",
+     "Zeytinyağı gezdirip maydanoz ve tuzla tamamlayın."
+    ]
+   },
+   "notes": {
+    "en": "Cook the eggs until the white is fully set.",
+    "tr": "Yumurtanın beyazı tamamen pişmiş olmalı."
+   }
+  },
+  {
+   "id": "fr-cabillaud-papillote",
+   "cuisine": "French",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Cabillaud en papillote",
+   "name": {
+    "en": "Cod en Papillote with Spinach",
+    "tr": "Ispanaklı Kâğıtta Morina"
+   },
+   "desc": {
+    "en": "Cod baked in a paper parcel on spinach, so it steams in its own juices.",
+    "tr": "Ispanak üzerinde, kâğıt paket içinde kendi suyuyla pişen morina."
+   },
+   "serves": 2,
+   "prep": 10,
+   "cook": 18,
+   "traits": [],
+   "tags": [
+    "baked",
+    "mild",
+    "light"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "cod",
+     300,
+     "g"
+    ],
+    [
+     "spinach",
+     150,
+     "g"
+    ],
+    [
+     "olive-oil",
+     1,
+     "tbsp"
+    ],
+    [
+     "parsley",
+     1,
+     "tbsp"
+    ],
+    [
+     "salt",
+     1,
+     "pinch"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Heat the oven to 190°C.",
+     "Put half the spinach in the middle of each sheet of baking paper and lay the cod on top.",
+     "Add olive oil, parsley and salt, then fold the paper into a sealed parcel.",
+     "Bake for 15-18 minutes. Open carefully, the steam is hot."
+    ],
+    "tr": [
+     "Fırını 190°C'ye ısıtın.",
+     "Her yağlı kâğıdın ortasına ıspanağın yarısını koyup balığı üzerine yerleştirin.",
+     "Zeytinyağı, maydanoz ve tuz ekleyip kâğıdı kapalı bir paket halinde katlayın.",
+     "15-18 dakika pişirin. Paketi dikkatle açın, buhar sıcaktır."
+    ]
+   }
+  },
+  {
+   "id": "fr-poire-pochee",
+   "cuisine": "French",
+   "course": "dessert",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Poire pochée",
+   "name": {
+    "en": "Cinnamon Poached Pears",
+    "tr": "Tarçınlı Haşlanmış Armut"
+   },
+   "desc": {
+    "en": "Peeled pears poached in cinnamon water until tender, no added sugar.",
+    "tr": "Tarçınlı suda yumuşayana kadar haşlanan soyulmuş armut, şeker eklenmeden."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 20,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "mild",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "pear",
+     2,
+     "pc"
+    ],
+    [
+     "water",
+     500,
+     "ml"
+    ],
+    [
+     "cinnamon-stick",
+     1,
+     "pc"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Peel the pears and bring the water and cinnamon to a simmer.",
+     "Add the pears and poach for 15-20 minutes, turning once, until soft.",
+     "Let them cool a little in the liquid and serve warm."
+    ],
+    "tr": [
+     "Armutları soyun, su ve tarçını hafif kaynatın.",
+     "Armutları ekleyip bir kez çevirerek yumuşayana kadar 15-20 dakika pişirin.",
+     "Suyunun içinde biraz soğumaya bırakıp ılık servis edin."
+    ]
+   }
+  },
+  {
+   "id": "tr-firinda-kabakli-omlet",
+   "cuisine": "Turkish",
+   "course": "main",
+   "meals": [
+    "breakfast",
+    "lunch"
+   ],
+   "nativeName": "Fırında Kabaklı Omlet",
+   "name": {
+    "en": "Baked Zucchini & Herb Omelette",
+    "tr": "Fırında Kabaklı Omlet"
+   },
+   "desc": {
+    "en": "Eggs baked with grated zucchini, dill and parsley. Soft, light and not fried.",
+    "tr": "Rendelenmiş kabak, dereotu ve maydanozla fırında pişen yumurta. Yumuşak, hafif ve kızartmasız."
+   },
+   "serves": 2,
+   "prep": 10,
+   "cook": 20,
+   "traits": [],
+   "tags": [
+    "baked",
+    "herby",
+    "mild"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "egg",
+     4,
+     "pc"
+    ],
+    [
+     "zucchini",
+     1,
+     "pc"
+    ],
+    [
+     "dill",
+     1,
+     "tbsp"
+    ],
+    [
+     "parsley",
+     1,
+     "tbsp"
+    ],
+    [
+     "olive-oil",
+     1,
+     "tsp"
+    ],
+    [
+     "salt",
+     1,
+     "pinch"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Heat the oven to 170°C and brush a small baking dish with the olive oil.",
+     "Peel and grate the zucchini and squeeze out the water.",
+     "Whisk the eggs with the salt, then stir in the zucchini and chopped herbs.",
+     "Pour into the dish and bake for 18-20 minutes, until set in the middle. Rest 2 minutes, slice and serve warm."
+    ],
+    "tr": [
+     "Fırını 170°C'ye ısıtın, küçük bir fırın kabını zeytinyağıyla yağlayın.",
+     "Kabağı soyup rendeleyin ve suyunu sıkın.",
+     "Yumurtaları tuzla çırpın, kabağı ve doğranmış yeşillikleri ekleyin.",
+     "Kaba döküp ortası pişene kadar 18-20 dakika pişirin. 2 dakika dinlendirip dilimleyin, ılık servis edin."
+    ]
+   }
+  },
+  {
+   "id": "tr-sekersiz-firin-ayva",
+   "cuisine": "Turkish",
+   "course": "dessert",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Şekersiz Fırın Ayva",
+   "name": {
+    "en": "Baked Quince with Cinnamon",
+    "tr": "Tarçınlı Şekersiz Fırın Ayva"
+   },
+   "desc": {
+    "en": "Quince halves baked slowly until soft, with a cinnamon stick and no added sugar.",
+    "tr": "Bir çubuk tarçınla yumuşayana kadar yavaş pişen ayva, şeker eklenmeden."
+   },
+   "serves": 2,
+   "prep": 10,
+   "cook": 45,
+   "traits": [],
+   "tags": [
+    "baked",
+    "sweet",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "quince",
+     1,
+     "pc"
+    ],
+    [
+     "water",
+     150,
+     "ml"
+    ],
+    [
+     "cinnamon-stick",
+     1,
+     "pc"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Heat the oven to 170°C.",
+     "Peel the quince, halve it and remove the core.",
+     "Put it cut side up in a small dish with the water and cinnamon, and cover with foil.",
+     "Bake for 40-45 minutes, until a knife slides in easily. Serve warm with the cooking juices."
+    ],
+    "tr": [
+     "Fırını 170°C'ye ısıtın.",
+     "Ayvayı soyup ikiye bölün, çekirdek yatağını çıkarın.",
+     "Kesik tarafı yukarıda olacak şekilde küçük bir kaba koyun, su ve tarçını ekleyip üzerini folyoyla kapatın.",
+     "Bıçak kolayca girene kadar 40-45 dakika pişirin. Pişme suyuyla ılık servis edin."
+    ]
+   }
+  },
+  {
+   "id": "tr-ispanakli-yumurta",
+   "cuisine": "Turkish",
+   "course": "main",
+   "meals": [
+    "breakfast"
+   ],
+   "nativeName": "Ispanaklı Yumurta",
+   "name": {
+    "en": "Spinach with Gently Cooked Eggs",
+    "tr": "Ispanaklı Yumurta"
+   },
+   "desc": {
+    "en": "Wilted spinach with eggs cooked on top under a lid, with no frying and no spice.",
+    "tr": "Kapak altında ıspanağın üzerinde pişen yumurta, kızartmasız ve baharatsız."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 12,
+   "traits": [],
+   "tags": [
+    "mild",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "spinach",
+     200,
+     "g"
+    ],
+    [
+     "egg",
+     2,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     1,
+     "tsp"
+    ],
+    [
+     "water",
+     3,
+     "tbsp"
+    ],
+    [
+     "salt",
+     1,
+     "pinch"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Put the chopped spinach, water and olive oil in a pan with a lid and wilt over low heat for 4 minutes.",
+     "Make two hollows and crack in the eggs.",
+     "Cover and cook on low heat for 6-8 minutes, until the whites and yolks are set.",
+     "Salt lightly and serve."
+    ],
+    "tr": [
+     "Doğranmış ıspanak, su ve zeytinyağını kapaklı tavaya alıp kısık ateşte 4 dakika söndürün.",
+     "İki çukur açıp yumurtaları kırın.",
+     "Kapağı kapatıp kısık ateşte, beyazı ve sarısı pişene kadar 6-8 dakika pişirin.",
+     "Hafifçe tuzlayıp servis edin."
+    ]
+   }
+  }
+ ]
+}

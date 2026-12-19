@@ -1,0 +1,9 @@
+{
+  "name": "afiyet",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node tools/check-catalogue.mjs",
+    "dev": "python -m http.server 8080"
+  }
+}

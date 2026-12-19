@@ -1,0 +1,13 @@
+{
+  "_doc": "Files the app and tools/check-catalogue.mjs load. Add new recipe batches here (e.g. recipes/turkish.json). Ingredient files are merged; an id defined twice is an error. Bump version (whole number) for every published recipe drop: installed apps download a drop only when its version is higher.",
+  "version": 1,
+  "ingredients": [
+    "ingredients.json",
+    "ingredients-extra.json"
+  ],
+  "recipes": [
+    "recipes.json",
+    "recipes/turkish.json",
+    "recipes/from-recipes-js.json"
+  ]
+}
