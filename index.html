@@ -20,29 +20,28 @@
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
   :root {
-    /* Sims 2 — periwinkle blue-purple plastic UI */
-    --bg:#8890C4; --bg2:#7080B4; --surface:#DCE0F4;
-    --ink:#12163A; --ink2:#2A2E60; --ink3:#5860A0;
-    --amber:#D4890A; --rust:#C04F1B; --sage:#5060A0;
-    --border:rgba(40,48,120,0.35); --shadow:rgba(20,24,80,0.3);
-    --grad1:rgba(100,110,210,0.18); --grad2:rgba(80,90,190,0.12);
-    --header-bg:linear-gradient(180deg,#8890C4 0%,#5860A0 100%);
-    --chrome:#6870B0; --chrome2:#4850A0;
-    --gold:#C4A020; --gold2:#DCC038;
-    --bevel-hi:rgba(255,255,255,0.5); --bevel-lo:rgba(0,0,0,0.28);
+    /* Warm v1 palette — cream, amber, rust */
+    --bg:#FAF6EF; --bg2:#F0E8D8; --surface:#FFFFFF;
+    --ink:#1A1208; --ink2:#5C3D1E; --ink3:#7A6A55;
+    --amber:#D4890A; --rust:#C04F1B; --sage:#5A7A5C;
+    --border:rgba(92,61,30,0.14); --shadow:rgba(26,18,8,0.08);
+    --grad1:rgba(212,137,10,0.08); --grad2:rgba(192,79,27,0.08);
+    --header-bg:linear-gradient(135deg,#1A1208 0%,#3A2510 100%);
+    --chrome:#3A2510; --chrome2:#1A1208;
+    --gold:#D4890A; --gold2:#E8A020;
+    --bevel-hi:rgba(255,255,255,0); --bevel-lo:rgba(0,0,0,0);
     --T:0.25s ease;
   }
 
   body.dark {
-    /* dark mode = deeper periwinkle, NOT black */
-    --bg:#484E88; --bg2:#383E78; --surface:#282E60;
-    --ink:#D8DCFF; --ink2:#A8B0E8; --ink3:#7880C8;
-    --amber:#E8A020; --rust:#D4673A; --sage:#8890D0;
-    --border:rgba(160,170,255,0.2); --shadow:rgba(10,12,50,0.5);
-    --grad1:rgba(100,110,220,0.1); --grad2:rgba(80,90,200,0.07);
-    --header-bg:linear-gradient(180deg,#585E98 0%,#303678 100%);
-    --chrome:#383E78; --chrome2:#282E68;
-    --gold:#D4B028; --gold2:#E8C840;
+    --bg:#12100D; --bg2:#1C1812; --surface:#231E17;
+    --ink:#F5EFE4; --ink2:#C4A882; --ink3:#9A8A72;
+    --amber:#E8A020; --rust:#D4673A; --sage:#7AAA7C;
+    --border:rgba(200,160,100,0.14); --shadow:rgba(0,0,0,0.4);
+    --grad1:rgba(232,160,32,0.06); --grad2:rgba(212,103,58,0.06);
+    --header-bg:linear-gradient(135deg,#0A0806 0%,#201508 100%);
+    --chrome:#201508; --chrome2:#0A0806;
+    --gold:#E8A020; --gold2:#F0B840;
   }
 
   body { background:var(--bg); color:var(--ink); font-family:'Nunito',sans-serif; min-height:100vh; letter-spacing:0.01em; overflow-x:hidden; transition:background var(--T),color var(--T); }
@@ -494,6 +493,38 @@
     .shopping-list{grid-template-columns:1fr 1fr;}
     .med-card{padding:12px 13px;}
   }
+  /* ===== WARM REDESIGN — overrides the old Sims-2 chrome =====
+     Principles: cream background, white cards, one accent (amber→rust),
+     flat surfaces + soft shadow, no bevels, 12–16px radius, 44px tap targets. */
+  body::before { display:none; }
+  .topbar, body.dark .topbar { background:var(--header-bg); border-bottom:none; box-shadow:0 2px 12px var(--shadow); }
+  .topbar-logo { color:#F5EFE4; text-shadow:none; }
+  .topbar-tagline { color:#C4A882; text-shadow:none; }
+  .toggle-pill button.active { background:var(--amber); color:#fff; box-shadow:none; text-shadow:none; }
+  .mode-btn, .collapsible-header, .cuisine-card, .filter-chip, .meal-btn, .serving-btn, .goiter-chip, .med-card, .recipe-btn, .shopping-toggle, .week-icon-btn, .saved-menu-item,
+  body.dark .mode-btn, body.dark .collapsible-header, body.dark .cuisine-card, body.dark .filter-chip, body.dark .meal-btn, body.dark .serving-btn, body.dark .goiter-chip, body.dark .med-card, body.dark .recipe-btn, body.dark .shopping-toggle, body.dark .week-icon-btn, body.dark .saved-menu-item {
+    background:var(--surface); border:1.5px solid var(--border); color:var(--ink); box-shadow:0 1px 3px var(--shadow); text-shadow:none; }
+  .mode-btn:hover, .cuisine-card:hover, .filter-chip:hover, .med-card:hover, .meal-btn:hover, .serving-btn:hover, .goiter-chip:hover { border-color:var(--amber); box-shadow:0 4px 14px var(--shadow); }
+  .mode-btn.active, .cuisine-card.selected, .filter-chip.active, .meal-btn.active, .serving-btn.active, .goiter-chip.active, .med-card.active, .collapsible-header.open,
+  body.dark .mode-btn.active, body.dark .cuisine-card.selected, body.dark .filter-chip.active, body.dark .meal-btn.active, body.dark .serving-btn.active, body.dark .goiter-chip.active, body.dark .med-card.active, body.dark .collapsible-header.open {
+    background:var(--grad1); background-color:var(--surface); border-color:var(--amber); color:var(--ink); box-shadow:0 0 0 2px var(--grad1), 0 2px 8px var(--shadow); }
+  .filter-chip.active, .meal-btn.active, .serving-btn.active, .goiter-chip.active { background:var(--amber); color:#fff; }
+  .cuisine-name, body.dark .cuisine-name, .mode-btn-title, .med-title { color:var(--ink); text-shadow:none; }
+  .mode-btn-desc, .med-desc { color:var(--ink3); }
+  .med-rule-tag, body.dark .med-rule-tag { background:var(--bg2); color:var(--ink2); border-color:var(--border); }
+  .generate-btn, .regen-btn, .surprise-btn, .weekly-btn, .save-btn, .share-btn, .other-btn {
+    background:linear-gradient(135deg,var(--amber) 0%,var(--rust) 100%); color:#fff; border:none; box-shadow:0 4px 14px rgba(192,79,27,0.28); text-shadow:none; }
+  .generate-btn:hover:not(:disabled), .regen-btn:hover { background:linear-gradient(135deg,var(--amber) 0%,var(--rust) 100%); filter:brightness(1.06); transform:translateY(-1px); box-shadow:0 6px 18px rgba(192,79,27,0.34); }
+  .generate-btn:active:not(:disabled) { transform:translateY(1px); box-shadow:0 2px 6px rgba(192,79,27,0.3); }
+  .surprise-btn, .weekly-btn, .save-btn, .share-btn, .other-btn { background:var(--surface); color:var(--rust); border:1.5px solid var(--rust); box-shadow:none; }
+  .generate-btn.needs-input { opacity:0.55; cursor:pointer; }
+  .result-header, body.dark .result-header { background:var(--header-bg); border-bottom:3px solid var(--amber); }
+  .result-card, .week-day-card, .recipe-panel, .saved-drawer { background:var(--surface); border:1px solid var(--border); box-shadow:0 8px 32px var(--shadow); }
+  .result-footer, body.dark .result-footer, .saved-drawer-header, body.dark .saved-drawer-header { background:var(--bg2); border-color:var(--border); }
+  .toast { background:var(--ink); color:var(--bg); border:none; border-radius:12px; box-shadow:0 8px 24px rgba(0,0,0,0.25); max-width:min(90vw,420px); text-align:center; }
+  .attention { animation:afiyetPulse 0.8s ease 2; border-radius:16px; }
+  @keyframes afiyetPulse { 0%,100% { box-shadow:0 0 0 0 rgba(212,137,10,0); } 50% { box-shadow:0 0 0 6px rgba(212,137,10,0.45); } }
+
 </style>
 </head>
 <body>
@@ -734,7 +765,7 @@
             <p class="med-desc" data-i18n="medGoiterDesc">Thyroid-supportive eating. The two goiter types have opposite rules — select your type below.</p>
             <div class="med-rules">
               <span class="med-rule-tag" data-i18n="goiterPick">Select goiter type:</span>
-              <div class="goiter-chips">
+              <div class="goiter-chips" id="goiterChips">
                 <div class="goiter-chip" data-goiter="iodine" onclick="event.stopPropagation();selectGoiterType(this)"><span data-i18n="goiterIodine">Iodine-deficiency</span></div>
                 <div class="goiter-chip" data-goiter="hashimoto" onclick="event.stopPropagation();selectGoiterType(this)"><span data-i18n="goiterHashi">Hashimoto's / autoimmune</span></div>
               </div>
@@ -774,7 +805,7 @@
   </div>
 
   <div class="cta-area">
-    <button class="generate-btn" id="generateBtn" onclick="generateMenu()" disabled>
+    <button class="generate-btn needs-input" id="generateBtn" onclick="generateMenu()">
       ✿ <span data-i18n="generateBtn">Generate My Menu</span>
     </button>
     <button class="surprise-btn" onclick="surpriseMe()">🎲 <span data-i18n="surpriseBtn">Surprise Me</span></button>
@@ -889,6 +920,7 @@
       labelMeal:'Meal', mealBreakfast:'Breakfast', mealLunch:'Lunch', mealDinner:'Dinner',
       bfStarter:'Bread & Pastry', bfMain:'Main Dish', bfDessert:'Drink or Light Sweet',
       emptyDesc:'Choose your options on the left and hit Generate',
+      needCuisine:'Pick a cuisine first 🍽️', needCondition:'Pick a health condition first — the menu is built around it 🩺', needGoiter:'Choose your thyroid type (Hashimoto or iodine deficiency) first',
       medChemoTitle:'GI Chemotherapy Diet',
       medChemoDesc:'Strict diet for GI cancer patients during chemo. No root veg, no poultry, no legumes, no grains, no spices, no fried foods.',
       medHypoTitle:'Hypoglycaemia (Low Blood Sugar)',
@@ -951,6 +983,7 @@
       labelMeal:'Öğün', mealBreakfast:'Kahvaltı', mealLunch:'Öğle Yemeği', mealDinner:'Akşam Yemeği',
       bfStarter:'Ekmek & Hamur İşi', bfMain:'Ana Kahvaltılık', bfDessert:'İçecek veya Hafif Tatlı',
       emptyDesc:'Soldaki seçenekleri belirle ve Oluştur\'a bas',
+      needCuisine:'Önce bir mutfak seç 🍽️', needCondition:'Önce bir sağlık durumu seç — menü ona göre hazırlanıyor 🩺', needGoiter:'Önce tiroid tipini seç (Haşimoto veya iyot eksikliği)',
       medChemoTitle:'GİS Kemoterapi Diyeti',
       medChemoDesc:'Kemoterapi sürecindeki GİS kanser hastaları için sıkı diyet. Kök sebze, kümes hayvanı, baklagil, tahıl, baharat, kızartma yok.',
       medHypoTitle:'Hipoglisemi (Düşük Kan Şekeri)',
@@ -1320,12 +1353,12 @@ ${JSON.stringify(toTranslate)}`;
         c.querySelector('[data-badge]').textContent = i18n[currentLang].badgeOff;
       });
       // btn requires a cuisine selection in general mode
-      document.getElementById('generateBtn').disabled = !selected;
+      setGenReady();
     }
 
     if (mode === 'medical') {
       // keep cuisine selection if already made, require cuisine + medical card (+ goiter sub-type)
-      document.getElementById('generateBtn').disabled = !(medicalReady() && selected);
+      setGenReady();
     }
 
     document.getElementById('result').classList.remove('visible');
@@ -1337,9 +1370,7 @@ ${JSON.stringify(toTranslate)}`;
     document.querySelectorAll('.cuisine-card').forEach(c => c.classList.remove('selected'));
     card.classList.add('selected');
     selected = card.dataset.cuisine;
-    if (currentMode === 'general') {
-      document.getElementById('generateBtn').disabled = false;
-    }
+    setGenReady();
   }
 
   function selectServing(btn) {
@@ -1391,7 +1422,7 @@ ${JSON.stringify(toTranslate)}`;
       tag.style.display = 'inline-block';
     }
     if (activeMedicalMode === 'goiter') {
-      document.getElementById('generateBtn').disabled = !selected;
+      setGenReady();
     }
   }
 
@@ -1419,13 +1450,12 @@ ${JSON.stringify(toTranslate)}`;
       updateMedicalBadge();
       if (mode !== 'goiter') resetGoiterChoice();
       // require medical card (+ goiter sub-type if applicable) and cuisine selection
-      document.getElementById('generateBtn').disabled = !(selected && medicalReady());
+      setGenReady();
     } else {
       activeMedicalMode = null;
       resetGoiterChoice();
       updateMedicalBadge();
-      // no card active — disable until user picks a card
-      document.getElementById('generateBtn').disabled = true;
+      setGenReady();
     }
   }
 
@@ -1755,6 +1785,33 @@ Respond with ONLY this JSON:
     }, 'image/png');
   }
 
+  /* What's missing before we can generate? Returns null when ready. */
+  function missingStep() {
+    if (currentMode === 'medical') {
+      if (!activeMedicalMode) return { key:'needCondition', el:'medicalSections' };
+      if (activeMedicalMode === 'goiter' && !goiterType) return { key:'needGoiter', el:'goiterChips' };
+    }
+    if (!selected) return { key:'needCuisine', el:'cuisineSection' };
+    return null;
+  }
+  function setGenReady() {
+    const btn = document.getElementById('generateBtn');
+    if (btn) btn.classList.toggle('needs-input', !!missingStep());
+  }
+  function checkReadyOrExplain() {
+    const m = missingStep();
+    if (!m) return true;
+    const t = i18n[currentLang];
+    showToast(t[m.key] || t.emptyDesc);
+    const el = document.getElementById(m.el) || document.querySelector('.goiter-chips');
+    if (el) {
+      el.scrollIntoView({ behavior:'smooth', block:'center' });
+      el.classList.remove('attention'); void el.offsetWidth; el.classList.add('attention');
+      setTimeout(() => el.classList.remove('attention'), 1600);
+    }
+    return false;
+  }
+
   function showToast(msg) {
     const old = document.querySelector('.toast');
     if (old) old.remove();
@@ -1766,6 +1823,7 @@ Respond with ONLY this JSON:
     setTimeout(() => { toast.classList.remove('visible'); setTimeout(() => toast.remove(), 300); }, 2500);
   }
 
+  document.addEventListener('DOMContentLoaded', setGenReady);
   // init saved menus on load
   document.addEventListener('DOMContentLoaded', () => renderSavedMenus());
 
@@ -1813,7 +1871,7 @@ Respond with ONLY this JSON:
 
   async function generateWeek() {
     const t = i18n[currentLang];
-    if (!canGenerateNow()) { showToast(t.emptyDesc); return; }
+    if (!checkReadyOrExplain()) return;
     setWeekLoading(true);
 
     const lang = currentLang === 'tr' ? 'Turkish (Türkçe)' : 'English';
@@ -1979,7 +2037,7 @@ Respond with ONLY this JSON:
   /* GENERATE */
   async function generateMenu() {
     // In medical mode a cuisine isn't required — the world cuisine pool is used instead
-    if (!selected && !activeMedicalMode) return;
+    if (!checkReadyOrExplain()) return;
     document.getElementById('loadingArea').classList.add('visible');
     document.getElementById('result').classList.remove('visible');
     document.getElementById('result').innerHTML = '';
@@ -2099,6 +2157,7 @@ Respond with ONLY this JSON:
     } finally {
       document.getElementById('loadingArea').classList.remove('visible');
       document.getElementById('generateBtn').disabled = false;
+      setGenReady();
     }
   }
 
