@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afiyet device preview</title>
+<!--
+  Shows the app inside phone and tablet frames with their status bar, camera cutout and
+  gesture/nav bar, so we can see what is covered. Serve the repo root over http (iframes
+  need the same origin), then open /tools/device-preview.html:
+    python -m http.server 8080    ->  http://localhost:8080/tools/device-preview.html
+  Inset sizes are close approximations of each device in CSS pixels, portrait.
+  "Insets ignored" mimics an Android WebView that reports the status bar as 0 (the bug).
+-->
+<style>
+  :root { --bg:#2A2420; --ink:#F5EFE4; --muted:#B9A98F; --amber:#D4890A; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--bg); color:var(--ink); font-family:system-ui, sans-serif; padding:20px; }
+  h1 { font-size:20px; margin-bottom:6px; }
+  p.note { color:var(--muted); font-size:13px; margin-bottom:14px; max-width:900px; line-height:1.5; }
+  .bar { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:20px; font-size:14px; }
+  .bar label { display:flex; gap:6px; align-items:center; cursor:pointer; }
+  .bar select, .bar input[type=range] { accent-color:var(--amber); }
+  .grid { display:flex; flex-wrap:wrap; gap:28px; align-items:flex-start; }
+  figure { display:flex; flex-direction:column; align-items:center; gap:8px; }
+  figcaption { font-size:13px; text-align:center; color:var(--muted); }
+  figcaption b { color:var(--ink); display:block; font-size:14px; }
+  .scaler { transform-origin:top left; }
+  .frame { position:relative; background:#111; border-radius:var(--r); padding:var(--bezel); box-shadow:0 10px 30px rgba(0,0,0,.5); }
+  .screen { position:relative; overflow:hidden; border-radius:var(--sr); background:#000; }
+  .screen iframe { border:0; display:block; background:#FAF6EF; }
+  .overlay { position:absolute; inset:0; pointer-events:none; }
+  .status { position:absolute; top:0; left:0; right:0; display:flex; justify-content:space-between; align-items:center;
+            font:600 14px/1 system-ui, sans-serif; color:var(--sb); }
+  .status .time { padding-left:var(--tpad); }
+  .status .icons { padding-right:var(--tpad); display:flex; gap:5px; align-items:center; }
+  .batt { width:24px; height:11px; border:1.5px solid var(--sb); border-radius:3px; position:relative; padding:1px; }
+  .batt::before { content:''; display:block; height:100%; width:70%; background:var(--sb); border-radius:1px; }
+  .batt::after { content:''; position:absolute; right:-4px; top:2.5px; width:2px; height:4px; background:var(--sb); border-radius:0 1px 1px 0; }
+  .sig { display:flex; gap:1.5px; align-items:flex-end; height:11px; }
+  .sig i { width:3px; background:var(--sb); border-radius:1px; }
+  .cut { position:absolute; background:#000; left:50%; transform:translateX(-50%); }
+  .cut.notch { top:0; width:162px; height:32px; border-radius:0 0 20px 20px; }
+  .cut.island { top:11px; width:124px; height:36px; border-radius:20px; }
+  .cut.punch { top:12px; width:12px; height:12px; border-radius:50%; }
+  .cut.punch-left { top:12px; left:22px; transform:none; width:12px; height:12px; border-radius:50%; }
+  .cut.drop { top:0; width:28px; height:24px; border-radius:0 0 14px 14px; }
+  .home { position:absolute; bottom:8px; left:50%; transform:translateX(-50%); width:134px; height:5px; border-radius:3px; background:var(--hb); }
+  .gesture { position:absolute; bottom:8px; left:50%; transform:translateX(-50%); width:108px; height:4px; border-radius:2px; background:var(--hb); }
+  .navbtns { position:absolute; bottom:0; left:0; right:0; display:flex; justify-content:space-around; align-items:center; background:rgba(0,0,0,.85); }
+  .navbtns span { color:#eee; font-size:16px; }
+  .zone { position:absolute; left:0; right:0; background:repeating-linear-gradient(45deg, rgba(255,0,80,.28) 0 6px, transparent 6px 12px); outline:1px dashed rgba(255,0,80,.8); }
+  body:not(.zones) .zone { display:none; }
+  .homebtn { position:absolute; left:50%; transform:translateX(-50%); width:46px; height:46px; border-radius:50%; border:2px solid #333; }
+</style>
+</head>
+<body>
+<h1>Afiyet device preview</h1>
+<p class="note">Each frame runs the real app at that phone's screen size. The pink stripes mark what the phone keeps for itself (clock, battery, camera, gesture bar). Nothing you need to tap should sit under them. Switch to "Insets ignored" to see the bug where the status bar covers the header.</p>
+<div class="bar">
+  <label><input type="radio" name="mode" value="ok" checked> Insets reported (fixed)</label>
+  <label><input type="radio" name="mode" value="bug"> Insets ignored (bug)</label>
+  <label><input type="checkbox" id="zones" checked> Show reserved areas</label>
+  <label>Show <select id="filter"><option value="all">All</option><option value="phone">Phones</option><option value="android">Android</option><option value="ios">iPhone</option><option value="tablet">Tablets</option></select></label>
+  <label>Zoom <input type="range" id="zoom" min="0.35" max="1" step="0.05" value="0.6"> <span id="zv">60%</span></label>
+  <button id="reload">Reload apps</button>
+</div>
+<div class="grid" id="grid"></div>
+
+<script>
+// w,h: CSS viewport. top/bottom: safe-area insets. cut: camera type. nav: home | gesture | buttons | homebtn
+const DEVICES = [
+  { id:'se',      name:'iPhone SE (2nd/3rd)',   os:'ios',     kind:'phone',  w:375, h:667,  top:20, bottom:0,  cut:'none',   nav:'homebtn', r:44, bezel:14, sr:4,  chin:70 },
+  { id:'i14',     name:'iPhone 13 / 14',        os:'ios',     kind:'phone',  w:390, h:844,  top:47, bottom:34, cut:'notch',  nav:'home',    r:56, bezel:12, sr:46 },
+  { id:'i16p',    name:'iPhone 15 / 16 Pro',    os:'ios',     kind:'phone',  w:393, h:852,  top:59, bottom:34, cut:'island', nav:'home',    r:58, bezel:12, sr:48 },
+  { id:'i16pm',   name:'iPhone 16 Pro Max',     os:'ios',     kind:'phone',  w:440, h:956,  top:62, bottom:34, cut:'island', nav:'home',    r:60, bezel:12, sr:50 },
+  { id:'a14',     name:'Galaxy A14 (3 buttons)',os:'android', kind:'phone',  w:384, h:854,  top:28, bottom:48, cut:'drop',   nav:'buttons', r:30, bezel:10, sr:22 },
+  { id:'s24',     name:'Galaxy S24 (gestures)', os:'android', kind:'phone',  w:360, h:780,  top:36, bottom:24, cut:'punch',  nav:'gesture', r:36, bezel:10, sr:28 },
+  { id:'pixel8',  name:'Pixel 8',               os:'android', kind:'phone',  w:412, h:915,  top:48, bottom:24, cut:'punch',  nav:'gesture', r:40, bezel:10, sr:32 },
+  { id:'redmi',   name:'Redmi Note (corner camera)', os:'android', kind:'phone', w:393, h:873, top:40, bottom:24, cut:'punch-left', nav:'gesture', r:34, bezel:10, sr:26 },
+  { id:'ipad',    name:'iPad Air',              os:'ios',     kind:'tablet', w:820, h:1180, top:24, bottom:20, cut:'none',   nav:'home',    r:36, bezel:20, sr:18 },
+  { id:'tab',     name:'Galaxy Tab A',          os:'android', kind:'tablet', w:800, h:1280, top:24, bottom:48, cut:'none',   nav:'buttons', r:28, bezel:22, sr:8 },
+];
+
+const grid = document.getElementById('grid');
+const app = new URL('../index.html', location.href).href;
+const state = { mode:'ok' };
+
+function frameHTML(d) {
+  const statusH = d.top;
+  const sigBars = [4,6,8,10].map(h => `<i style="height:${h}px"></i>`).join('');
+  const cut = d.cut === 'none' ? '' : `<div class="cut ${d.cut}"></div>`;
+  let nav = '';
+  if (d.nav === 'home') nav = '<div class="home"></div>';
+  if (d.nav === 'gesture') nav = '<div class="gesture"></div>';
+  if (d.nav === 'buttons') nav = `<div class="navbtns" style="height:${d.bottom}px"><span>◀</span><span>●</span><span>■</span></div>`;
+  const tpad = d.cut === 'notch' || d.cut === 'island' ? 30 : 16;
+  const chin = d.chin || 0;
+  return `
+  <div class="frame" style="--r:${d.r}px;--bezel:${d.bezel}px;--sr:${d.sr}px;padding-top:${d.bezel + chin}px;padding-bottom:${d.bezel + chin}px">
+    <div class="screen" style="width:${d.w}px;height:${d.h}px">
+      <iframe src="${app}" width="${d.w}" height="${d.h}" title="${d.name}"></iframe>
+      <div class="overlay" style="--sb:#fff;--hb:rgba(30,20,10,.75);--tpad:${tpad}px">
+        <div class="zone" style="top:0;height:${d.top}px"></div>
+        ${d.bottom ? `<div class="zone" style="bottom:0;height:${d.bottom}px"></div>` : ''}
+        <div class="status" style="height:${statusH}px"><span class="time">9:41</span><span class="icons"><span class="sig">${sigBars}</span><span class="batt"></span></span></div>
+        ${cut}${nav}
+      </div>
+    </div>
+    ${d.nav === 'homebtn' ? `<div class="homebtn" style="bottom:${(chin - 46) / 2 + d.bezel}px"></div>` : ''}
+  </div>`;
+}
+
+function build() {
+  const f = document.getElementById('filter').value;
+  const z = +document.getElementById('zoom').value;
+  grid.innerHTML = '';
+  for (const d of DEVICES) {
+    if (f === 'phone' && d.kind !== 'phone') continue;
+    if (f === 'tablet' && d.kind !== 'tablet') continue;
+    if ((f === 'android' || f === 'ios') && d.os !== f) continue;
+    const fig = document.createElement('figure');
+    const outer = document.createElement('div');
+    const scaler = document.createElement('div');
+    scaler.className = 'scaler';
+    scaler.innerHTML = frameHTML(d);
+    scaler.style.transform = `scale(${z})`;
+    outer.appendChild(scaler);
+    fig.appendChild(outer);
+    fig.insertAdjacentHTML('beforeend', `<figcaption><b>${d.name}</b>${d.w} × ${d.h} · top ${d.top}px · bottom ${d.bottom}px</figcaption>`);
+    grid.appendChild(fig);
+    requestAnimationFrame(() => {
+      const fr = scaler.firstElementChild;
+      outer.style.width = fr.offsetWidth * z + 'px';
+      outer.style.height = fr.offsetHeight * z + 'px';
+    });
+    const iframe = scaler.querySelector('iframe');
+    iframe.addEventListener('load', () => applyInsets(iframe, d));
+  }
+}
+
+// The app reads --safe-area-inset-* first (see css/app.css), so setting them here is the same
+// thing the Android app does on a real phone. In bug mode they are 0, as in a WebView that
+// draws under the status bar but reports no inset.
+function applyInsets(iframe, d) {
+  let doc;
+  try { doc = iframe.contentDocument; } catch { return; }
+  if (!doc) return;
+  const ok = state.mode === 'ok';
+  const s = doc.documentElement.style;
+  s.setProperty('--safe-area-inset-top', (ok ? d.top : 0) + 'px');
+  s.setProperty('--safe-area-inset-bottom', (ok ? d.bottom : 0) + 'px');
+  s.setProperty('--safe-area-inset-left', '0px');
+  s.setProperty('--safe-area-inset-right', '0px');
+}
+function reapply() {
+  grid.querySelectorAll('iframe').forEach((ifr, i) => {
+    const d = DEVICES.find(x => x.name === ifr.title);
+    applyInsets(ifr, d);
+  });
+}
+
+document.querySelectorAll('input[name=mode]').forEach(r => r.addEventListener('change', e => { state.mode = e.target.value; reapply(); }));
+document.getElementById('zones').addEventListener('change', e => document.body.classList.toggle('zones', e.target.checked));
+document.getElementById('filter').addEventListener('change', build);
+document.getElementById('zoom').addEventListener('input', e => { document.getElementById('zv').textContent = Math.round(e.target.value * 100) + '%'; build(); });
+document.getElementById('reload').addEventListener('click', build);
+document.body.classList.add('zones');
+
+const q = new URLSearchParams(location.search);
+if (q.get('mode') === 'bug') { state.mode = 'bug'; document.querySelector('input[value=bug]').checked = true; }
+if (q.get('filter')) document.getElementById('filter').value = q.get('filter');
+if (q.get('zoom')) { document.getElementById('zoom').value = q.get('zoom'); document.getElementById('zv').textContent = Math.round(q.get('zoom') * 100) + '%'; }
+if (q.get('zones') === '0') { document.body.classList.remove('zones'); document.getElementById('zones').checked = false; }
+build();
+</script>
+</body>
+</html>
