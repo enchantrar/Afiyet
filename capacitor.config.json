@@ -1,0 +1,6 @@
+{
+  "appId": "com.afiyet.app",
+  "appName": "Afiyet",
+  "webDir": "www",
+  "android": { "backgroundColor": "#FAF6EF" }
+}

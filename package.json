@@ -4,6 +4,15 @@
   "type": "module",
   "scripts": {
     "check": "node tools/check-catalogue.mjs",
-    "dev": "python -m http.server 8080"
+    "dev": "python -m http.server 8080",
+    "build:app": "node tools/build-www.mjs && npx cap sync android",
+    "android": "npx cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0"
   }
 }
