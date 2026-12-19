@@ -4,8 +4,8 @@
    - Static GET assets (icons, fonts): cache-first with background fill.
    - /api/* POST calls: never intercepted — menu generation always needs the network. */
 
-const CACHE = 'afiyet-v1';
-const SHELL = ['/', '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png'];
+const CACHE = 'afiyet-v2';
+const SHELL = ['/', '/recipes.js', '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -29,6 +29,16 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(req.url);
   if (url.pathname.startsWith('/api/')) return;
+
+  // Recipe catalogue: network-first so new recipe drops show up, cache fallback offline
+  if (url.pathname === '/recipes.js') {
+    event.respondWith(
+      fetch(req)
+        .then((res) => { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); return res; })
+        .catch(() => caches.match(req))
+    );
+    return;
+  }
 
   // App shell navigations: network-first so deploys show up, cache fallback for offline
   if (req.mode === 'navigate') {

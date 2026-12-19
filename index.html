@@ -833,6 +833,7 @@
 
 </div><!-- /container -->
 
+<script src="recipes.js"></script>
 <script>
   let selected = null;
   let activeFilters = new Set();
@@ -920,7 +921,7 @@
       labelMeal:'Meal', mealBreakfast:'Breakfast', mealLunch:'Lunch', mealDinner:'Dinner',
       bfStarter:'Bread & Pastry', bfMain:'Main Dish', bfDessert:'Drink or Light Sweet',
       emptyDesc:'Choose your options on the left and hit Generate',
-      needCuisine:'Pick a cuisine first 🍽️', filterFailMsg:'Could not build a menu that fits your filters — please try again', needCondition:'Pick a health condition first — the menu is built around it 🩺', needGoiter:'Choose your thyroid type (Hashimoto or iodine deficiency) first',
+      needCuisine:'Pick a cuisine first 🍽️', filterFailMsg:'Could not build a menu that fits your filters — please try again', noRecipesMsg:'No recipes yet for this diet, meal and filters — new recipes are coming soon', needCondition:'Pick a health condition first — the menu is built around it 🩺', needGoiter:'Choose your thyroid type (Hashimoto or iodine deficiency) first',
       medChemoTitle:'GI Chemotherapy Diet',
       medChemoDesc:'Strict diet for GI cancer patients during chemo. No root veg, no poultry, no legumes, no grains, no spices, no fried foods.',
       medHypoTitle:'Hypoglycaemia (Low Blood Sugar)',
@@ -983,7 +984,7 @@
       labelMeal:'Öğün', mealBreakfast:'Kahvaltı', mealLunch:'Öğle Yemeği', mealDinner:'Akşam Yemeği',
       bfStarter:'Ekmek & Hamur İşi', bfMain:'Ana Kahvaltılık', bfDessert:'İçecek veya Hafif Tatlı',
       emptyDesc:'Soldaki seçenekleri belirle ve Oluştur\'a bas',
-      needCuisine:'Önce bir mutfak seç 🍽️', filterFailMsg:'Filtrelerine uyan bir menü oluşturulamadı — lütfen tekrar dene', needCondition:'Önce bir sağlık durumu seç — menü ona göre hazırlanıyor 🩺', needGoiter:'Önce tiroid tipini seç (Haşimoto veya iyot eksikliği)',
+      needCuisine:'Önce bir mutfak seç 🍽️', filterFailMsg:'Filtrelerine uyan bir menü oluşturulamadı — lütfen tekrar dene', noRecipesMsg:'Bu diyet, öğün ve filtreler için henüz tarif yok — yeni tarifler yakında', needCondition:'Önce bir sağlık durumu seç — menü ona göre hazırlanıyor 🩺', needGoiter:'Önce tiroid tipini seç (Haşimoto veya iyot eksikliği)',
       medChemoTitle:'GİS Kemoterapi Diyeti',
       medChemoDesc:'Kemoterapi sürecindeki GİS kanser hastaları için sıkı diyet. Kök sebze, kümes hayvanı, baklagil, tahıl, baharat, kızartma yok.',
       medHypoTitle:'Hipoglisemi (Düşük Kan Şekeri)',
@@ -1235,7 +1236,9 @@ SELF-VERIFICATION — before writing the menu, confirm no raw Brassica vegetable
     // update saved menus panel label
     renderSavedMenus();
     // if a menu is visible, translate the AI-generated content into the new language
-    if (lastMenu && document.getElementById('result').classList.contains('visible')) {
+    if (lastMenu && lastMenu.fromDb && document.getElementById('result').classList.contains('visible')) {
+      renderMenu(menuFromRecipes(lastMenu.ids));
+    } else if (lastMenu && document.getElementById('result').classList.contains('visible')) {
       translateMenu(lang);
     }
   }
@@ -2078,9 +2081,69 @@ Respond with ONLY this JSON:
   }
 
   /* GENERATE */
+  /* ===== RECIPE CATALOGUE (curated database, replaces live AI generation) =====
+     Menus are picked from window.AFIYET_RECIPES (recipes.js) by code rules only:
+     diet, dietary filters, meal type, goiter sub-type and cuisine. */
+  const USE_CATALOGUE = Array.isArray(window.AFIYET_RECIPES) && window.AFIYET_RECIPES.length > 0;
+  let recentRecipeIds = [];
+
+  function recipeById(id) { return window.AFIYET_RECIPES.find(r => r.id === id); }
+
+  function catalogueCandidates(course) {
+    const diet = activeMedicalMode || 'general';
+    const filters = [...activeFilters].map(f => f === 'Coeliac' ? 'Gluten-free' : f);
+    let pool = window.AFIYET_RECIPES.filter(r =>
+      r.course === course &&
+      r.diets.includes(diet) &&
+      r.meals.includes(mealType) &&
+      filters.every(f => r.filters.includes(f)) &&
+      (diet !== 'goiter' || (r.goiter || []).includes(goiterType))
+    );
+    // Cuisine: exact match or "world" (null). Strict diets fall back to any cuisine,
+    // because authentic dishes rarely survive the restrictions.
+    const byCuisine = pool.filter(r => r.cuisine === selected || r.cuisine === null);
+    if (byCuisine.length || !activeMedicalMode) pool = byCuisine;
+    return pool;
+  }
+
+  function pickRecipe(course) {
+    const c = catalogueCandidates(course);
+    if (!c.length) return null;
+    const fresh = c.filter(r => !recentRecipeIds.includes(r.id));
+    const list = fresh.length ? fresh : c;
+    return list[Math.floor(Math.random() * list.length)];
+  }
+
+  function menuFromRecipes(ids) {
+    const lang = currentLang === 'tr' ? 'tr' : 'en';
+    const course = id => { const r = recipeById(id); return { id, name: r[lang].name, nativeName: r.native, description: r[lang].desc }; };
+    const [s, m, d] = ids.map(course);
+    const menu = { fromDb: true, ids, menuTitle: m.name, starter: s, main: m, dessert: d, mealType };
+    if (wantsShopping) menu.shoppingList = [...new Set(ids.flatMap(id => recipeById(id)[lang].ingredients))];
+    return menu;
+  }
+
+  function generateFromCatalogue() {
+    const picks = ['starter', 'main', 'dessert'].map(pickRecipe);
+    if (picks.some(p => !p)) {
+      const t = i18n[currentLang];
+      const missing = ['starter','main','dessert'].filter((c, i) => !picks[i]).map(c => c === 'main' ? t.mainCourse : t[c]).join(', ');
+      showToast((t.noRecipesMsg || 'No recipes yet for this combination') + ' (' + missing + ')');
+      return;
+    }
+    const ids = picks.map(p => p.id);
+    // Safety net: the code keyword check must agree with the recipe's filter tags
+    const menu = menuFromRecipes(ids);
+    const hits = findFilterViolations(menu, activeFilters);
+    if (hits.length) console.warn('Catalogue recipe failed keyword check:', ids, hits);
+    recentRecipeIds = [...recentRecipeIds, ...ids].slice(-9);
+    renderMenu(menu);
+  }
+
   async function generateMenu() {
     // In medical mode a cuisine isn't required — the world cuisine pool is used instead
     if (!checkReadyOrExplain()) return;
+    if (USE_CATALOGUE) { generateFromCatalogue(); return; }
     document.getElementById('loadingArea').classList.add('visible');
     document.getElementById('result').classList.remove('visible');
     document.getElementById('result').innerHTML = '';
@@ -2377,6 +2440,16 @@ Respond with ONLY this JSON:
       btn.innerHTML = '\u2715 ' + (i18n[currentLang].recipeClose || 'Close Recipe');
       return;
     }
+    if (lastMenu && lastMenu.fromDb) {
+      const r = recipeById(lastMenu[course].id)[currentLang === 'tr' ? 'tr' : 'en'];
+      const src = recipeById(lastMenu[course].id);
+      renderRecipe(panel, { ingredientGroups:[{ groupName:'', ingredients:r.ingredients }], steps:r.steps, notes:r.notes, prepTime:src.prep, cookTime:src.cook, serves:src.serves });
+      panel.dataset.loaded = '1';
+      panel.classList.add('visible');
+      btn.innerHTML = '\u2715 ' + (i18n[currentLang].recipeClose || 'Close Recipe');
+      lastMenu.openRecipes.add(course);
+      return;
+    }
     btn.classList.add('loading');
     btn.innerHTML = '\u23F3 ' + (i18n[currentLang].recipeLoading || 'Fetching recipe\u2026');
     const lang = currentLang === 'tr' ? 'Turkish' : 'English';
@@ -2424,7 +2497,7 @@ Respond with ONLY this JSON:
       <div class="recipe-meta">
         <span class="recipe-meta-item">\u23F1 <strong>${r.prepTime}</strong> prep</span>
         <span class="recipe-meta-item">\uD83D\uDD25 <strong>${r.cookTime}</strong> cook</span>
-        <span class="recipe-meta-item">\uD83C\uDF7D Serves ${servingSize}</span>
+        <span class="recipe-meta-item">\uD83C\uDF7D Serves ${r.serves || servingSize}</span>
       </div>
       <p class="recipe-group-title">Ingredients</p>
       ${ingredientGroupsHTML}
