@@ -1,0 +1,91 @@
+import { r } from '../../lib.mjs';
+export default [
+
+r('tr-cipura-kagitta','main','LD',2,15,25,'',
+ ['Sea Bream in Paper','Sea bream fillets baked in parchment with zucchini, tomato, dill and lemon, steaming in their own juices.'],
+ ['Kağıtta Çipura','Kabak, domates, dereotu ve limonla yağlı kağıtta, kendi buharında pişen çipura fileto.'],
+ 'sea-bream 2 pc; zucchini 1 pc; tomato 1 pc; dill 0.5 bunch; lemon 1 pc; olive-oil 2 tbsp; salt - taste',
+ ['Heat the oven to 200°C. Cut the zucchini into thin half-moons and the tomato into slices.','Lay each fillet on a large sheet of baking paper on a bed of zucchini and tomato.','Top with dill, lemon slices, olive oil and a little salt. Fold the paper into a sealed parcel.','Bake for 20-25 minutes, until the fish flakes easily. Open the parcels at the table.'],
+ ['Fırını 200°C\'ye ısıtın. Kabağı ince yarım ay, domatesi dilim doğrayın.','Her filetoyu büyük bir yağlı kağıda, kabak ve domates yatağının üzerine koyun.','Üzerine dereotu, limon dilimleri, zeytinyağı ve az tuz ekleyin. Kağıdı kapalı bir paket halinde katlayın.','Balık kolayca ayrılana kadar 20-25 dakika pişirin. Paketleri sofrada açın.'],
+ ['No pepper, onion or garlic, so it also suits the GI-sensitive mode.','Biber, soğan ve sarımsak içermez; GI-hassas moda da uygundur.']),
+
+r('tr-hamsi-tava','main','LD',4,20,10,'fried',
+ ['Fried Anchovies','Black Sea anchovies dusted in cornmeal and fried crisp, with onion and lemon.'],
+ ['Hamsi Tava','Mısır ununa bulanıp çıtır çıtır kızartılan Karadeniz hamsisi, soğan ve limonla.'],
+ 'anchovy 800 g; cornmeal 100 g; sunflower-oil 300 ml; onion 1 pc raw; lemon 2 pc; parsley 0.5 bunch; salt - taste',
+ ['Rinse and drain the cleaned anchovies and salt them lightly.','Toss in the cornmeal and shake off the excess.','Fry in hot oil in batches, about 2 minutes per side, until crisp.','Serve with sliced onion, parsley and lemon wedges.'],
+ ['Temizlenmiş hamsileri yıkayıp süzün, hafifçe tuzlayın.','Mısır ununa bulayıp fazlasını silkeleyin.','Kızgın yağda partiler halinde her yüzünü yaklaşık 2 dakika, çıtırlaşana kadar kızartın.','Halka soğan, maydanoz ve limon dilimleriyle servis edin.']),
+
+r('tr-izgara-uskumru','main','LD',2,10,12,'',
+ ['Grilled Mackerel with Sumac Onions','Whole mackerel grilled until the skin crackles, served with a sharp onion, sumac and parsley salad.'],
+ ['Izgara Uskumru','Derisi çıtırlaşana kadar ızgara edilen bütün uskumru; sumaklı soğan ve maydanoz salatasıyla.'],
+ 'mackerel 2 pc; olive-oil 1 tbsp; onion 1 pc raw; sumac 1 tsp; parsley 0.5 bunch; lemon 1 pc; salt - taste',
+ ['Score the fish twice on each side, brush with olive oil and salt.','Grill over high heat for 5-6 minutes per side.','Slice the onion thinly and toss with sumac, parsley and a pinch of salt.','Serve the fish with the onion salad and lemon.'],
+ ['Balıkların her yüzüne iki çizik atın, zeytinyağı sürüp tuzlayın.','Yüksek ateşte her yüzünü 5-6 dakika ızgara yapın.','Soğanı ince doğrayıp sumak, maydanoz ve bir tutam tuzla harmanlayın.','Balığı soğan salatası ve limonla servis edin.']),
+
+r('tr-firinda-alabalik','main','LD',2,10,20,'',
+ ['Baked Trout with Almonds','Whole trout baked with lemon, bay and thyme, topped with toasted almonds.'],
+ ['Bademli Fırın Alabalık','Limon, defne ve kekikle fırınlanan bütün alabalık, üzerine kavrulmuş badem.'],
+ 'trout 2 pc; lemon 1 pc; bay-leaf 2 pc; thyme 1 tsp; olive-oil 2 tbsp; almonds 30 g; salt - taste',
+ ['Heat the oven to 200°C. Fill each trout with lemon slices and a bay leaf.','Brush with olive oil, sprinkle with thyme and salt, and lay in a tray.','Bake for 18-20 minutes.','Toast the sliced almonds in a dry pan and scatter over the fish.'],
+ ['Fırını 200°C\'ye ısıtın. Her alabalığın içine limon dilimleri ve bir defne yaprağı koyun.','Zeytinyağı sürüp kekik ve tuz serpin, tepsiye dizin.','18-20 dakika pişirin.','Dilimlenmiş bademi kuru tavada kavurup balığın üzerine serpin.']),
+
+r('tr-karides-guvec','main','LD',4,15,20,'',
+ ['Shrimp Güveç','Shrimp baked in a clay dish with tomato, peppers and garlic under melted kaşar.'],
+ ['Karides Güveç','Domates, biber ve sarımsakla güveçte pişen karides, üzerinde eriyen kaşar.'],
+ 'shrimp 500 g; tomato 2 pc; green-pepper 2 pc; garlic 3 clove; butter 1 tbsp; olive-oil 1 tbsp; kasar 100 g; pul-biber 1 tsp; salt - taste',
+ ['Sauté the garlic and chopped peppers in the butter and olive oil for 3 minutes.','Add the grated tomato and cook 5 minutes, then the shrimp, pepper flakes and salt for 2 minutes.','Divide into small clay dishes and top with grated kaşar.','Bake at 220°C for 8-10 minutes, until bubbling.'],
+ ['Sarımsak ve doğranmış biberleri tereyağı ve zeytinyağında 3 dakika soteleyin.','Rendelenmiş domatesi ekleyip 5 dakika pişirin, ardından karides, pul biber ve tuzu ekleyip 2 dakika çevirin.','Küçük güveçlere paylaştırıp üzerine rendelenmiş kaşar serpin.','220°C fırında 8-10 dakika, fokurdayana kadar pişirin.']),
+
+r('tr-balik-koftesi','main','LD',4,20,20,'',
+ ['Baked Fish Köfte with Dill','Tender white-fish patties bound with egg and almond flour, flavoured with dill and lemon zest, baked not fried.'],
+ ['Fırında Dereotlu Balık Köftesi','Yumurta ve badem unuyla bağlanan, dereotu ve limon kabuğuyla tatlanan yumuşak beyaz balık köftesi; kızartılmaz, fırınlanır.'],
+ 'cod 500 g; egg 1 pc; almond-flour 4 tbsp; dill 1 bunch; lemon 1 pc; olive-oil 2 tbsp; salt - taste',
+ ['Heat the oven to 200°C. Poach the fish for 5 minutes, drain well and flake, removing any bones.','Mix with the egg, almond flour, chopped dill, grated lemon zest and salt.','Shape into 12 small patties and place on an oiled tray. Brush with olive oil.','Bake for 18-20 minutes, turning once. Serve with lemon.'],
+ ['Fırını 200°C\'ye ısıtın. Balığı 5 dakika haşlayın, iyice süzüp kılçıklarını ayıklayarak didikleyin.','Yumurta, badem unu, kıyılmış dereotu, rendelenmiş limon kabuğu ve tuzla karıştırın.','12 küçük köfte şekillendirip yağlanmış tepsiye dizin. Zeytinyağı sürün.','Bir kez çevirerek 18-20 dakika pişirin. Limonla servis edin.'],
+ ['Almond flour replaces breadcrumbs, so this suits gluten-free, Hashimoto and GI-sensitive menus.','Galeta yerine badem unu kullanıldığı için glutensiz, Hashimoto ve GI-hassas menülere uyar.']),
+
+r('tr-firinda-somon-hafif','main','LD',2,10,20,'',
+ ['Gentle Baked Salmon with Zucchini','Salmon baked on soft zucchini with dill and lemon. No pepper, onion or garlic.'],
+ ['Hafif Fırın Somon','Dereotu ve limonla yumuşak kabak üzerinde fırınlanan somon. Biber, soğan, sarımsak yok.'],
+ 'salmon 300 g; zucchini 2 pc; olive-oil 1 tbsp; dill 0.5 bunch; lemon 1 pc; salt - taste',
+ ['Heat the oven to 190°C. Peel the zucchini and cut into thin rounds.','Toss the zucchini with half the olive oil and salt and spread in a dish.','Place the salmon on top, brush with the rest of the oil and add lemon slices and dill.','Cover with foil and bake for 18-20 minutes, until the salmon is cooked through.'],
+ ['Fırını 190°C\'ye ısıtın. Kabakları soyup ince halka doğrayın.','Kabakları zeytinyağının yarısı ve tuzla harmanlayıp kaba yayın.','Somonu üzerine koyun, kalan yağı sürün, limon dilimleri ve dereotu ekleyin.','Folyoyla kapatıp somon tamamen pişene kadar 18-20 dakika pişirin.'],
+ ['Written for the GI-sensitive mode.','GI-hassas mod için yazıldı.']),
+
+r('tr-kuzu-kapama-hafif','main','LD',4,15,90,'',
+ ['Lamb Kapama with Lettuce & Dill (gentle)','Spring lamb braised slowly under lettuce and dill. The classic is made with spring onions; this gentle version leaves them out.'],
+ ['Hafif Kuzu Kapama','Marul ve dereotu altında ağır ateşte pişen kuzu. Klasiğinde taze soğan olur; bu hafif tarifte yoktur.'],
+ 'lamb 600 g; lettuce 1 pc; dill 1 bunch; olive-oil 2 tbsp; water 500 ml; lemon 1 pc; salt - taste',
+ ['Put the lamb in a pot with the water and olive oil, bring to a simmer and skim.','Cover and cook on low heat for 60 minutes.','Shred the lettuce and chop the dill. Spread them over the meat, cover and cook 25-30 minutes more, until the lamb is very tender.','Season with salt and a squeeze of lemon. Serve warm.'],
+ ['Kuzuyu su ve zeytinyağıyla tencereye koyun, kaynayınca köpüğünü alın.','Kapağı kapalı kısık ateşte 60 dakika pişirin.','Marulu şerit, dereotunu ince doğrayın. Etin üzerine yayıp kapağı kapalı 25-30 dakika daha, et iyice yumuşayana kadar pişirin.','Tuz ve biraz limonla tatlandırıp ılık servis edin.'],
+ ['Written for the GI-sensitive mode (lamb allowed by user decision 2026-12-19).','GI-hassas mod için yazıldı (kuzu 19.12.2026 kullanıcı kararıyla serbest).']),
+
+r('tr-kuzu-haslama-hafif','main','LD',4,15,100,'',
+ ['Lamb Haşlama with Zucchini & Green Beans','Lamb poached until tender in a clear broth with zucchini and green beans, finished with lemon. Mild and comforting.'],
+ ['Kabaklı Kuzu Haşlama','Kabak ve taze fasulyeyle berrak suyunda yumuşacık haşlanan kuzu, limonla. Hafif ve teselli edici.'],
+ 'lamb 600 g; water 1500 ml; zucchini 2 pc; green-beans 200 g; bay-leaf 1 pc; lemon 1 pc; salt - taste',
+ ['Bring the lamb and water to a simmer, skimming the foam. Add the bay leaf.','Cover and simmer for 75 minutes.','Add the peeled, chunked zucchini and the green beans, and cook 20 minutes more.','Season with salt and serve in bowls with the broth and lemon.'],
+ ['Kuzu ve suyu köpüğünü alarak kaynatın. Defne yaprağını ekleyin.','Kapağı kapalı 75 dakika pişirin.','Soyulup iri doğranmış kabak ve taze fasulyeyi ekleyip 20 dakika daha pişirin.','Tuzunu ayarlayıp suyuyla birlikte kaselerde limonla servis edin.'],
+ ['Classic haşlama uses carrot, potato and onion; they are left out for the GI-sensitive mode.','Klasik haşlamada havuç, patates ve soğan olur; GI-hassas mod için çıkarıldı.']),
+
+r('tr-kuzulu-basmati-pilavi','main','LD',4,15,90,'',
+ ['Lamb & Basmati Pilaf','Tender lamb pieces cooked into fluffy basmati with its own broth. Simple, mild and filling.'],
+ ['Kuzulu Basmati Pilavı','Kendi suyuyla pişen tane tane basmati ve yumuşacık kuzu. Sade, hafif ve doyurucu.'],
+ 'lamb 400 g; water 1200 ml; basmati-rice 300 g; olive-oil 2 tbsp; bay-leaf 1 pc; salt - taste',
+ ['Simmer the lamb with the bay leaf in the water for 70 minutes, skimming. Lift out the meat and shred it; keep 600 ml of the broth.','Rinse the basmati until the water runs clear and soak for 20 minutes.','Warm the olive oil, stir the drained rice for 2 minutes, then add the hot broth, the lamb and salt.','Cover and cook on very low heat for 15 minutes. Rest 10 minutes under a towel before serving.'],
+ ['Kuzuyu defne yaprağıyla suda köpüğünü alarak 70 dakika haşlayın. Eti çıkarıp didikleyin; 600 ml suyunu ayırın.','Basmatiyi suyu berraklaşana kadar yıkayıp 20 dakika ıslatın.','Zeytinyağını ısıtıp süzülmüş pirinci 2 dakika çevirin; sıcak et suyu, et ve tuzu ekleyin.','Kapağı kapalı çok kısık ateşte 15 dakika pişirin. Servisten önce havlu altında 10 dakika dinlendirin.'],
+ ['Basmati is the only rice allowed in the GI-sensitive mode (user decision 2026-12-19).','GI-hassas modda yalnızca basmati pirinç serbesttir (19.12.2026 kullanıcı kararı).'])
+];
+export const tags = {
+ 'tr-cipura-kagitta':'steamed,baked,mild,herby',
+ 'tr-hamsi-tava':'crispy',
+ 'tr-izgara-uskumru':'grilled,tangy',
+ 'tr-firinda-alabalik':'baked,herby',
+ 'tr-karides-guvec':'baked,comfort',
+ 'tr-balik-koftesi':'baked,mild,herby',
+ 'tr-firinda-somon-hafif':'baked,mild,herby',
+ 'tr-kuzu-kapama-hafif':'stew,mild,herby,warm',
+ 'tr-kuzu-haslama-hafif':'soup,stew,mild,warm,comfort',
+ 'tr-kuzulu-basmati-pilavi':'mild,comfort,warm'
+};

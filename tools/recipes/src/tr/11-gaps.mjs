@@ -1,0 +1,111 @@
+import { r } from '../../lib.mjs';
+export default [
+
+/* ---- GI-sensitive (chemo) additions ---- */
+r('tr-izgara-levrek-hafif','main','LD',2,5,12,'',
+ ['Simple Grilled Sea Bass with Lemon','Sea bass fillets grilled with olive oil and salt, served with lemon and soft zucchini. Nothing else needed.'],
+ ['Sade Izgara Levrek','Zeytinyağı ve tuzla ızgara edilen levrek fileto; limon ve yumuşak kabakla. Başka bir şeye gerek yok.'],
+ 'sea-bass 2 pc; olive-oil 2 tbsp; zucchini 1 pc; lemon 1 pc; salt - taste',
+ ['Peel and slice the zucchini and cook it gently in 1 tbsp olive oil for 8 minutes, until soft.','Brush the fish with the remaining oil and season lightly with salt.','Grill or cook in a hot pan, skin side first, for 3-4 minutes per side, until cooked through.','Serve with the zucchini and lemon.'],
+ ['Kabağı soyup dilimleyin, 1 yemek kaşığı zeytinyağında hafif ateşte 8 dakika yumuşatın.','Balığa kalan yağı sürüp hafifçe tuzlayın.','Izgarada veya kızgın tavada, önce deri tarafı, her yüzünü 3-4 dakika tamamen pişene kadar pişirin.','Kabak ve limonla servis edin.']),
+
+r('tr-kekikli-kuzu-pirzola-hafif','main','LD',2,10,12,'',
+ ['Lamb Chops with Thyme & Soft Zucchini','Lamb chops grilled with olive oil and thyme, cooked through, with soft zucchini and basmati on the side.'],
+ ['Kekikli Kuzu Pirzola','Zeytinyağı ve kekikle iyice pişirilen kuzu pirzola; yanında yumuşak kabak ve basmati.'],
+ 'lamb 400 g; olive-oil 2 tbsp; thyme 1 tsp; zucchini 1 pc; basmati-rice 120 g; water 250 ml; salt - taste',
+ ['Rinse the basmati, then cook it with the water, 1 tsp olive oil and salt, covered, on very low heat for 15 minutes. Rest 10 minutes.','Rub the chops with olive oil, thyme and salt.','Grill for 5-6 minutes per side, until cooked through with no pink.','Cook the peeled, sliced zucchini in the pan for 6-8 minutes until soft and serve everything together.'],
+ ['Basmatiyi yıkayıp su, 1 çay kaşığı zeytinyağı ve tuzla kapağı kapalı çok kısık ateşte 15 dakika pişirin. 10 dakika dinlendirin.','Pirzolaları zeytinyağı, kekik ve tuzla ovun.','Her yüzünü 5-6 dakika, içinde pembe kalmayana kadar ızgara yapın.','Soyulup dilimlenmiş kabağı tavada 6-8 dakika yumuşatıp hepsini birlikte servis edin.'],
+ ['Lamb is cooked through for the GI-sensitive mode (lamb allowed by user decision 2026-12-19).','GI-hassas mod için et tamamen pişirilir (kuzu 19.12.2026 kullanıcı kararıyla serbest).']),
+
+r('tr-hindi-haslama-hafif','main','LD',4,10,40,'',
+ ['Poached Turkey with Basmati & Dill','Turkey breast poached in a light broth, sliced over basmati cooked in that broth, with dill and lemon.'],
+ ['Basmatili Hindi Haşlama','Hafif suda haşlanan hindi göğsü, o suyla pişen basmati üzerinde; dereotu ve limonla.'],
+ 'turkey-breast 500 g; water 1200 ml; bay-leaf 1 pc; basmati-rice 250 g; olive-oil 1 tbsp; dill 0.25 bunch; lemon 1 pc; salt - taste',
+ ['Poach the turkey with the bay leaf in the water for 25 minutes. Lift out and keep warm; keep 500 ml of the broth.','Rinse the basmati, stir it in the olive oil for 1 minute, add the hot broth and salt, cover and cook on very low heat for 15 minutes.','Slice the turkey.','Serve the turkey over the rice with dill and lemon.'],
+ ['Hindiyi defne yaprağıyla suda 25 dakika haşlayın. Çıkarıp sıcak tutun; 500 ml suyunu ayırın.','Basmatiyi yıkayıp zeytinyağında 1 dakika çevirin, sıcak et suyu ve tuzu ekleyip kapağı kapalı çok kısık ateşte 15 dakika pişirin.','Hindiyi dilimleyin.','Pilavın üzerinde dereotu ve limonla servis edin.']),
+
+r('tr-yogurtlu-basmati-corbasi','starter','BLD',4,5,25,'',
+ ['Rice & Yogurt Breakfast Soup (gentle)','A light, warm basmati and yogurt soup with dill, mild enough for a sensitive stomach in the morning.'],
+ ['Hafif Yoğurtlu Basmati Çorbası','Dereotlu, hafif ve ılık basmati-yoğurt çorbası; sabah hassas mideye bile uygun.'],
+ 'basmati-rice 50 g; water 1000 ml; yogurt 300 g; dill 0.25 bunch; olive-oil 1 tsp; salt - taste',
+ ['Simmer the rinsed basmati in the water for 18 minutes, until very soft.','Whisk the yogurt with a ladle of the hot liquid.','Stir it into the pot and warm on low heat for 3 minutes without boiling.','Add salt, olive oil and dill and serve warm.'],
+ ['Yıkanmış basmatiyi suda 18 dakika, iyice yumuşayana kadar pişirin.','Yoğurdu bir kepçe sıcak suyla çırpın.','Tencereye ekleyip kaynatmadan kısık ateşte 3 dakika ısıtın.','Tuz, zeytinyağı ve dereotunu ekleyip ılık servis edin.']),
+/* ---- Vegan breakfast mains ---- */
+r('tr-biber-kavurmasi','main','B',2,10,15,'',
+ ['Pepper & Tomato Kavurma','Green peppers and tomatoes cooked down in olive oil with pepper flakes. Menemen without the egg.'],
+ ['Domatesli Biber Kavurması','Zeytinyağında pul biberle pişen yeşil biber ve domates. Yumurtasız menemen.'],
+ 'green-pepper 4 pc; tomato 3 pc; olive-oil 2 tbsp; pul-biber 0.5 tsp; thyme 0.25 tsp; salt - taste',
+ ['Slice the peppers into rings and grate the tomatoes.','Soften the peppers in the olive oil for 6-7 minutes.','Add the tomatoes and cook until most of the juice has gone, about 8 minutes.','Season with salt, pepper flakes and thyme.'],
+ ['Biberleri halka doğrayın, domatesleri rendeleyin.','Biberleri zeytinyağında 6-7 dakika yumuşatın.','Domatesi ekleyip suyunun çoğu çekilene kadar yaklaşık 8 dakika pişirin.','Tuz, pul biber ve kekikle tatlandırın.']),
+
+r('tr-mantar-sote','main','BLD',2,5,12,'',
+ ['Mushroom Sauté with Peppers & Thyme','Mushrooms browned in olive oil with green pepper and thyme.'],
+ ['Kekikli Mantar Sote','Zeytinyağında yeşil biber ve kekikle kızaran mantar.'],
+ 'mushroom 400 g; green-pepper 2 pc; olive-oil 2 tbsp; thyme 0.5 tsp; black-pepper - taste; salt - taste',
+ ['Slice the mushrooms and peppers.','Cook the mushrooms in the olive oil over high heat, without stirring too often, until golden and dry.','Add the peppers and cook 4 minutes more.','Season with thyme, salt and pepper.'],
+ ['Mantar ve biberleri dilimleyin.','Mantarları zeytinyağında yüksek ateşte, çok sık karıştırmadan, altın rengi olup suyunu çekene kadar pişirin.','Biberleri ekleyip 4 dakika daha pişirin.','Kekik, tuz ve karabiberle tatlandırın.']),
+
+r('tr-patates-kavurmasi','main','B',2,10,20,'',
+ ['Potato Kavurma with Pepper Flakes','Small potato cubes pan-cooked with onion and green pepper until soft inside and golden outside.'],
+ ['Pul Biberli Patates Kavurması','Küçük küp patatesler soğan ve yeşil biberle içi yumuşak, dışı altın rengi olana kadar tavada pişer.'],
+ 'potato 3 pc; onion 1 pc; green-pepper 1 pc; olive-oil 2 tbsp; pul-biber 0.5 tsp; parsley 0.25 bunch; salt - taste',
+ ['Dice the potatoes small and chop the onion and pepper.','Cook the potatoes in the olive oil, covered, on medium heat for 12 minutes, stirring now and then.','Uncover, add the onion and pepper and cook 6-8 minutes more, until golden.','Season with salt and pepper flakes and scatter with parsley.'],
+ ['Patatesleri küçük küp, soğan ve biberi ince doğrayın.','Patatesleri zeytinyağında kapağı kapalı orta ateşte ara ara karıştırarak 12 dakika pişirin.','Kapağı açın, soğan ve biberi ekleyip altın rengi olana kadar 6-8 dakika daha pişirin.','Tuz ve pul biberle tatlandırıp maydanoz serpin.']),
+
+r('tr-sicak-nohut','main','B',2,5,10,'',
+ ['Warm Chickpeas with Tomato & Cumin','Cooked chickpeas warmed in tomato, olive oil and cumin, a hearty street-style breakfast.'],
+ ['Kimyonlu Sıcak Nohut','Domates, zeytinyağı ve kimyonla ısıtılan haşlanmış nohut; doyurucu, sokak usulü kahvaltılık.'],
+ 'chickpeas 150 g; tomato 2 pc; olive-oil 1 tbsp; cumin 0.5 tsp; pul-biber 0.5 tsp; parsley 0.25 bunch; salt - taste',
+ ['Soak the chickpeas overnight and simmer for about 60 minutes until tender (or cook a batch ahead). Drain.','Cook the grated tomato in the olive oil with the cumin for 4 minutes.','Add the chickpeas and a splash of water and warm through for 5 minutes.','Season with salt and pepper flakes and top with parsley.'],
+ ['Nohudu bir gece ıslatıp yaklaşık 60 dakika yumuşayana kadar haşlayın (veya önceden toplu haşlayın). Süzün.','Rendelenmiş domatesi kimyonla zeytinyağında 4 dakika pişirin.','Nohut ve biraz suyu ekleyip 5 dakika ısıtın.','Tuz ve pul biberle tatlandırıp maydanoz serpin.']),
+
+/* ---- Sugar-free desserts ---- */
+r('tr-cilekli-suzme-yogurt','dessert','BLD',2,5,0,'',
+ ['Strained Yogurt with Strawberries & Mint','Thick strained yogurt with sliced strawberries, a few mint leaves and almonds. No added sugar.'],
+ ['Çilekli Naneli Süzme Yoğurt','Dilimlenmiş çilek, birkaç nane yaprağı ve bademle koyu süzme yoğurt. Şeker eklenmez.'],
+ 'strained-yogurt 300 g; strawberries 150 g; fresh-mint 0.1 bunch; almonds 20 g',
+ ['Slice the strawberries.','Spoon the yogurt into two bowls.','Top with the strawberries, torn mint and chopped almonds.'],
+ ['Çilekleri dilimleyin.','Süzme yoğurdu iki kaseye paylaştırın.','Üzerine çilek, elle koparılmış nane ve kıyılmış badem koyun.']),
+r('tr-sekersiz-armut-kompostosu','dessert','BLD',4,10,15,'',
+ ['Pear Komposto with Cinnamon (no added sugar)','Pears poached in water with lemon and cinnamon. Sweet from the fruit alone.'],
+ ['Şekersiz Tarçınlı Armut Kompostosu','Limon ve tarçınla suda pişen armutlar. Tatlılığı yalnızca meyveden.'],
+ 'pear 4 pc; water 900 ml; lemon 1 pc; cinnamon 0.5 tsp',
+ ['Peel and core the pears and cut into wedges.','Bring the water to a simmer with the cinnamon and a strip of lemon peel.','Add the pears and poach for 10-12 minutes, until tender.','Cool and chill. Serve with the liquid.'],
+ ['Armutları soyup çekirdeklerini çıkarın ve dilimleyin.','Suyu tarçın ve bir şerit limon kabuğuyla kaynatın.','Armutları ekleyip 10-12 dakika yumuşayana kadar pişirin.','Soğutup buzdolabında bekletin. Suyuyla servis edin.']),
+
+r('tr-tahinli-elma','dessert','BL',2,5,0,'',
+ ['Apple Slices with Tahini & Walnuts','Crisp apple slices with a drizzle of tahini, crushed walnuts and cinnamon. No added sugar.'],
+ ['Tahinli Cevizli Elma','Çıtır elma dilimleri, üzerinde tahin, dövülmüş ceviz ve tarçın. Şeker eklenmez.'],
+ 'apple 2 pc; tahini 2 tbsp; walnut 20 g; cinnamon 0.25 tsp; lemon 1 pc',
+ ['Core the apples and cut into thin slices. Toss with a squeeze of lemon.','Arrange on a plate.','Drizzle with tahini and top with walnuts and cinnamon.'],
+ ['Elmaların çekirdek yuvalarını çıkarıp ince dilimleyin. Biraz limonla harmanlayın.','Tabağa dizin.','Tahin gezdirip ceviz ve tarçın serpin.']),
+
+r('tr-balkabakli-badem-pankek','dessert','B',2,10,15,'',
+ ['Pumpkin & Almond Pancakes (no sugar, no flour)','Small pancakes of pumpkin purée, egg and almond flour with cinnamon, served with yogurt. A creative sugar-free breakfast sweet.'],
+ ['Balkabaklı Bademli Pankek (şekersiz, unsuz)','Balkabağı püresi, yumurta ve badem unuyla tarçınlı küçük pankekler, yoğurtla. Yaratıcı, şekersiz bir kahvaltı tatlısı.'],
+ 'pumpkin 150 g; egg 2 pc; almond-flour 60 g; cinnamon 0.5 tsp; baking-powder 0.5 tsp; olive-oil 1 tbsp; yogurt 100 g',
+ ['Steam or boil the pumpkin until soft, drain and mash.','Whisk with the eggs, then add the almond flour, cinnamon and baking powder.','Cook spoonfuls in a lightly oiled pan on medium-low heat for 2-3 minutes per side.','Serve warm with yogurt.'],
+ ['Balkabağını yumuşayana kadar buharda veya suda pişirin, süzüp ezin.','Yumurtalarla çırpın; badem unu, tarçın ve kabartma tozunu ekleyin.','Hafif yağlanmış tavada orta-kısık ateşte kaşıkla dökerek her yüzünü 2-3 dakika pişirin.','Ilık olarak yoğurtla servis edin.']),
+
+r('tr-seftalili-suzme-yogurt','dessert','BLD',2,5,0,'',
+ ['Strained Yogurt with Peaches & Pistachio','Ripe peach slices over strained yogurt with chopped pistachios. No added sugar.'],
+ ['Şeftalili Fıstıklı Süzme Yoğurt','Süzme yoğurt üzerinde olgun şeftali dilimleri ve kıyılmış fıstık. Şeker eklenmez.'],
+ 'strained-yogurt 300 g; peach 2 pc; pistachio 20 g',
+ ['Slice the peaches.','Spoon the yogurt into two bowls.','Top with the peaches and chopped pistachios.'],
+ ['Şeftalileri dilimleyin.','Süzme yoğurdu iki kaseye paylaştırın.','Üzerine şeftali ve kıyılmış fıstık koyun.'])
+];
+export const tags = {
+ 'tr-izgara-levrek-hafif':'grilled,mild,quick',
+ 'tr-kekikli-kuzu-pirzola-hafif':'grilled,mild,herby',
+ 'tr-hindi-haslama-hafif':'mild,warm,comfort,herby',
+ 'tr-yogurtlu-basmati-corbasi':'soup,warm,mild,comfort',
+ 'tr-biber-kavurmasi':'warm,quick',
+ 'tr-mantar-sote':'warm,quick,herby',
+ 'tr-patates-kavurmasi':'warm,comfort',
+ 'tr-sicak-nohut':'warm,hearty',
+ 'tr-cilekli-suzme-yogurt':'sweet,fresh,fruity,creamy',
+ 'tr-sekersiz-armut-kompostosu':'sweet,cold,fruity,mild',
+ 'tr-tahinli-elma':'sweet,fresh,fruity',
+ 'tr-balkabakli-badem-pankek':'sweet,warm',
+ 'tr-seftalili-suzme-yogurt':'sweet,fresh,fruity,creamy'
+};

@@ -8118,8 +8118,8 @@
     "tr": "Elma Kompostosu"
    },
    "desc": {
-    "en": "Peeled apples gently poached in lightly sweetened water with lemon. Served cool.",
-    "tr": "Soyulmuş elmalar az şekerli, limonlu suda hafifçe pişer. Serin servis edilir."
+    "en": "Peeled apples gently poached in water with lemon, sweet from the fruit alone. Served cool.",
+    "tr": "Soyulmuş elmalar limonlu suda hafifçe pişer; tatlılığı yalnızca meyveden. Serin servis edilir."
    },
    "serves": 4,
    "prep": 10,
@@ -8140,13 +8140,8 @@
     ],
     [
      "water",
-     1000,
+     800,
      "ml"
-    ],
-    [
-     "sugar",
-     60,
-     "g"
     ],
     [
      "lemon",
@@ -8157,20 +8152,20 @@
    "steps": {
     "en": [
      "Peel and core the apples and cut each into 8 wedges.",
-     "Bring the water and sugar to a simmer with a strip of lemon peel.",
+     "Bring the water to a simmer with a strip of lemon peel.",
      "Add the apples and simmer gently for 10-12 minutes, until just tender.",
      "Cool and chill. Serve in bowls with the liquid."
     ],
     "tr": [
      "Elmaları soyup çekirdeklerini çıkarın, her birini 8 dilime bölün.",
-     "Su ve şekeri bir şerit limon kabuğuyla kaynatın.",
+     "Suyu bir şerit limon kabuğuyla kaynatın.",
      "Elmaları ekleyip hafif ateşte 10-12 dakika, yumuşayana kadar pişirin.",
      "Soğutup buzdolabında bekletin. Suyuyla kaselerde servis edin."
     ]
    },
    "notes": {
-    "en": "No spices, so it suits the GI-sensitive mode. It contains added sugar.",
-    "tr": "Baharat içermez; GI-hassas moda uyar. Şeker eklenmiştir."
+    "en": "No spices and no added sugar, so it suits the GI-sensitive mode. Use ripe fruit.",
+    "tr": "Baharat ve şeker içermez; GI-hassas moda uyar. Olgun meyve kullanın."
    }
   },
   {
@@ -8188,8 +8183,8 @@
     "tr": "Şeftali Kompostosu"
    },
    "desc": {
-    "en": "Ripe peaches poached briefly in light syrup, a summer refresher.",
-    "tr": "Olgun şeftaliler hafif şerbette kısa süre pişer; bir yaz serinliği."
+    "en": "Ripe peaches poached briefly in water with lemon, sweet from the fruit alone.",
+    "tr": "Olgun şeftaliler limonlu suda kısa süre pişer; tatlılığı yalnızca meyveden."
    },
    "serves": 4,
    "prep": 10,
@@ -8210,13 +8205,8 @@
     ],
     [
      "water",
-     1000,
+     800,
      "ml"
-    ],
-    [
-     "sugar",
-     60,
-     "g"
     ],
     [
      "lemon",
@@ -8227,13 +8217,13 @@
    "steps": {
     "en": [
      "Peel the peaches (dip in boiling water for 30 seconds first) and cut into wedges.",
-     "Simmer the water and sugar with a squeeze of lemon for 5 minutes.",
+     "Bring the water to a simmer with a squeeze of lemon.",
      "Add the peaches and simmer 5 minutes more.",
      "Cool and chill before serving."
     ],
     "tr": [
      "Şeftalileri (önce 30 saniye kaynar suya batırıp) soyun ve dilimleyin.",
-     "Su ve şekeri biraz limonla 5 dakika kaynatın.",
+     "Suyu biraz limonla kaynatın.",
      "Şeftalileri ekleyip 5 dakika daha pişirin.",
      "Servisten önce soğutun."
     ]
@@ -8253,8 +8243,8 @@
     "tr": "Vişne Peltesi"
    },
    "desc": {
-    "en": "A glossy, deep red Ottoman starch pudding made from sour cherries.",
-    "tr": "Vişneden yapılan, parlak, koyu kırmızı bir Osmanlı nişasta tatlısı."
+    "en": "A glossy, deep red Ottoman starch pudding made from sour cherries, sweetened with stevia instead of sugar.",
+    "tr": "Vişneden yapılan, parlak, koyu kırmızı bir Osmanlı nişasta tatlısı; şeker yerine stevia ile."
    },
    "serves": 4,
    "prep": 5,
@@ -8279,9 +8269,9 @@
      "ml"
     ],
     [
-     "sugar",
-     120,
-     "g"
+     "stevia",
+     null,
+     "taste"
     ],
     [
      "cornstarch",
@@ -8292,13 +8282,13 @@
    "steps": {
     "en": [
      "Simmer the cherries in 600 ml of the water for 10 minutes, then strain, pressing the fruit. Keep a few cherries for the top.",
-     "Return the juice to the pot with the sugar.",
+     "Return the juice to the pot and sweeten with stevia to taste (about as sweet as 120 g sugar; brands differ, so follow the pack).",
      "Whisk the cornstarch with the remaining 100 ml cold water, stir into the juice and cook, stirring, for 4-5 minutes until thick and clear.",
      "Pour into bowls, chill for 2 hours and top with the reserved cherries."
     ],
     "tr": [
      "Vişneleri 600 ml suda 10 dakika kaynatıp meyveyi bastırarak süzün. Süslemek için birkaç vişne ayırın.",
-     "Suyu şekerle tencereye geri koyun.",
+     "Suyu tencereye geri koyup stevia ile tatlandırın (yaklaşık 120 g şeker tatlılığında; markalar farklıdır, paketine bakın).",
      "Nişastayı kalan 100 ml soğuk suyla çırpıp vişne suyuna ekleyin; karıştırarak 4-5 dakika, koyulaşıp berraklaşana kadar pişirin.",
      "Kaselere döküp 2 saat soğutun, ayırdığınız vişnelerle süsleyin."
     ]
@@ -8318,8 +8308,8 @@
     "tr": "Ayva Peltesi"
    },
    "desc": {
-    "en": "Pink quince jelly-pudding set with cornstarch, delicate and fragrant.",
-    "tr": "Nişastayla koyulaşan pembe ayva peltesi; narin ve mis kokulu."
+    "en": "Pink quince jelly-pudding set with cornstarch and sweetened with stevia, delicate and fragrant.",
+    "tr": "Nişastayla koyulaşan, stevia ile tatlanan pembe ayva peltesi; narin ve mis kokulu."
    },
    "serves": 4,
    "prep": 10,
@@ -8344,9 +8334,9 @@
      "ml"
     ],
     [
-     "sugar",
-     120,
-     "g"
+     "stevia",
+     null,
+     "taste"
     ],
     [
      "cornstarch",
@@ -8363,13 +8353,13 @@
     "en": [
      "Wash the quinces, cut into pieces (with skin and seeds, for colour) and simmer in the water for 30 minutes.",
      "Strain, keeping 700 ml of the liquid.",
-     "Return to the pot with the sugar and lemon juice. Whisk in the cornstarch mixed with a little cold water and cook, stirring, for 5 minutes until thick.",
+     "Return to the pot with the lemon juice and sweeten with stevia to taste (about as sweet as 120 g sugar). Whisk in the cornstarch mixed with a little cold water and cook, stirring, for 5 minutes until thick.",
      "Pour into bowls and chill until set."
     ],
     "tr": [
      "Ayvaları yıkayıp (renk için kabuk ve çekirdekleriyle) parçalayın, suda 30 dakika kaynatın.",
      "Süzüp 700 ml suyunu ayırın.",
-     "Şeker ve limon suyuyla tencereye geri koyun. Biraz soğuk suyla açılmış nişastayı çırparak ekleyin, karıştırarak 5 dakika koyulaşana kadar pişirin.",
+     "Limon suyuyla tencereye geri koyup stevia ile tatlandırın (yaklaşık 120 g şeker tatlılığında). Biraz soğuk suyla açılmış nişastayı çırparak ekleyin, karıştırarak 5 dakika koyulaşana kadar pişirin.",
      "Kaselere döküp donana kadar soğutun."
     ]
    }
@@ -8446,8 +8436,8 @@
     "tr": "Taze Kayısı Kompostosu"
    },
    "desc": {
-    "en": "Fresh apricots poached in a light lemony syrup.",
-    "tr": "Hafif limonlu şerbette pişen taze kayısılar."
+    "en": "Fresh apricots poached in lemony water, with no added sugar.",
+    "tr": "Şekersiz, limonlu suda pişen taze kayısılar."
    },
    "serves": 4,
    "prep": 10,
@@ -8468,13 +8458,8 @@
     ],
     [
      "water",
-     1000,
+     800,
      "ml"
-    ],
-    [
-     "sugar",
-     60,
-     "g"
     ],
     [
      "lemon",
@@ -8485,13 +8470,13 @@
    "steps": {
     "en": [
      "Halve and stone the apricots.",
-     "Simmer the water and sugar with a strip of lemon peel for 5 minutes.",
+     "Bring the water to a simmer with a strip of lemon peel.",
      "Add the apricots and simmer 5 minutes more, until just soft.",
      "Cool and chill before serving."
     ],
     "tr": [
      "Kayısıları ikiye bölüp çekirdeklerini çıkarın.",
-     "Su ve şekeri bir şerit limon kabuğuyla 5 dakika kaynatın.",
+     "Suyu bir şerit limon kabuğuyla kaynatın.",
      "Kayısıları ekleyip yumuşayana kadar 5 dakika daha pişirin.",
      "Servisten önce soğutun."
     ]
@@ -8511,8 +8496,8 @@
     "tr": "Gül Sulu Armut"
    },
    "desc": {
-    "en": "Pears poached in light syrup scented with rosewater, served with a spoon of yogurt.",
-    "tr": "Gül suyuyla kokulanan hafif şerbette pişen armutlar, bir kaşık yoğurtla."
+    "en": "Pears poached in water scented with rosewater, served with a spoon of yogurt. No added sugar.",
+    "tr": "Gül suyuyla kokulanan suda pişen armutlar, bir kaşık yoğurtla. Şeker eklenmez."
    },
    "serves": 4,
    "prep": 10,
@@ -8534,13 +8519,8 @@
     ],
     [
      "water",
-     800,
+     700,
      "ml"
-    ],
-    [
-     "sugar",
-     60,
-     "g"
     ],
     [
      "rosewater",
@@ -8556,15 +8536,15 @@
    "steps": {
     "en": [
      "Peel the pears, halve them and scoop out the cores.",
-     "Simmer the water and sugar for 5 minutes, add the pears and poach for 12-15 minutes, until tender.",
-     "Stir in the rosewater and cool in the syrup.",
-     "Serve with a spoonful of yogurt and a little syrup."
+     "Bring the water to a simmer, add the pears and poach for 12-15 minutes, until tender.",
+     "Stir in the rosewater and cool in the liquid.",
+     "Serve with a spoonful of yogurt and a little of the liquid."
     ],
     "tr": [
      "Armutları soyup ikiye bölün, çekirdek yuvalarını oyun.",
-     "Su ve şekeri 5 dakika kaynatın, armutları ekleyip 12-15 dakika yumuşayana kadar pişirin.",
-     "Gül suyunu ekleyip şerbetinde soğutun.",
-     "Bir kaşık yoğurt ve biraz şerbetle servis edin."
+     "Suyu kaynatın, armutları ekleyip 12-15 dakika yumuşayana kadar pişirin.",
+     "Gül suyunu ekleyip suyunda soğutun.",
+     "Bir kaşık yoğurt ve biraz suyuyla servis edin."
     ]
    }
   },

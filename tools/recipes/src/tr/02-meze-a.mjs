@@ -1,0 +1,101 @@
+import { r } from '../../lib.mjs';
+export default [
+
+r('tr-coban-salatasi','starter','BLD',4,15,0,'',
+ ['Shepherd\'s Salad','Finely diced tomato, cucumber, green pepper, onion and parsley with olive oil and lemon.'],
+ ['Çoban Salatası','İnce doğranmış domates, salatalık, yeşil biber, soğan ve maydanoz; zeytinyağı ve limonla.'],
+ 'tomato 3 pc raw; cucumber 2 pc raw; green-pepper 2 pc raw; onion 1 pc raw; parsley 0.5 bunch; olive-oil 3 tbsp; lemon 1 pc; salt - taste',
+ ['Dice the tomatoes, peeled cucumbers and peppers into small cubes.','Slice the onion thinly, rub it with a pinch of salt and rinse to soften its bite.','Combine everything with the chopped parsley.','Dress with olive oil, lemon juice and salt just before serving.'],
+ ['Domates, soyulmuş salatalık ve biberleri küçük küp doğrayın.','Soğanı ince doğrayın, bir tutam tuzla ovup yıkayarak acısını alın.','Hepsini kıyılmış maydanozla birleştirin.','Servisten hemen önce zeytinyağı, limon suyu ve tuzla tatlandırın.']),
+
+r('tr-gavurdagi','starter','LD',4,15,0,'',
+ ['Gavurdağı Walnut & Tomato Salad','A Gaziantep salad of finely chopped tomato, pepper and onion with walnuts, sumac and pomegranate molasses.'],
+ ['Gavurdağı Salatası','İnce kıyılmış domates, biber ve soğan; ceviz, sumak ve nar ekşisiyle bir Antep salatası.'],
+ 'tomato 3 pc raw; green-pepper 2 pc raw; onion 1 pc raw; parsley 1 bunch; walnut 60 g; sumac 1 tsp; pomegranate-molasses 2 tbsp; olive-oil 3 tbsp; pul-biber 1 tsp; salt - taste',
+ ['Chop the tomatoes, peppers, onion and parsley very finely, almost to a relish.','Roughly crush the walnuts.','Mix the olive oil, pomegranate molasses, sumac, pepper flakes and salt.','Toss everything together and serve right away.'],
+ ['Domates, biber, soğan ve maydanozu neredeyse ezme kıvamında ince ince kıyın.','Cevizi iri iri kırın.','Zeytinyağı, nar ekşisi, sumak, pul biber ve tuzu karıştırın.','Hepsini harmanlayıp hemen servis edin.']),
+
+r('tr-kisir','starter','LD',6,20,0,'',
+ ['Kısır Bulgur Salad','Fine bulgur softened in hot water and kneaded with tomato and pepper paste, herbs, lemon and pomegranate molasses.'],
+ ['Kısır','Sıcak suda şişirilmiş ince bulgur; salça, yeşillik, limon ve nar ekşisiyle yoğrulur.'],
+ 'bulgur 250 g; water 300 ml; tomato-paste 1 tbsp; pepper-paste 1 tbsp; spring-onion 4 pc raw; parsley 1 bunch; fresh-mint 0.5 bunch; lettuce 1 pc; lemon 1 pc; pomegranate-molasses 2 tbsp; olive-oil 4 tbsp; salt - taste',
+ ['Pour the boiling water over the bulgur, cover and leave for 15 minutes.','Knead in the tomato and pepper pastes while it is still warm.','Add the chopped spring onion, parsley and mint, the olive oil, lemon juice, pomegranate molasses and salt. Mix well.','Serve in lettuce leaves.'],
+ ['Kaynar suyu bulgurun üzerine dökün, kapağını kapatıp 15 dakika bekletin.','Bulgur ılıkken salçaları ekleyip yoğurun.','Kıyılmış taze soğan, maydanoz ve naneyi; zeytinyağı, limon suyu, nar ekşisi ve tuzu ekleyip iyice karıştırın.','Marul yapraklarında servis edin.']),
+
+r('tr-piyaz','starter','LD',4,15,0,'',
+ ['White Bean Piyaz','Tender white beans with sliced onion, parsley, sumac and a sharp olive oil and vinegar dressing.'],
+ ['Fasulye Piyazı','Yumuşak kuru fasulye; sumaklı soğan, maydanoz ve keskin zeytinyağı-sirke sosuyla.'],
+ 'white-beans 250 g; onion 1 pc raw; parsley 1 bunch; sumac 1 tsp; olive-oil 4 tbsp; vinegar 2 tbsp; lemon 1 pc; tomato 1 pc raw; salt - taste',
+ ['Soak the beans overnight and simmer in fresh water for about 60 minutes, until tender. Drain and cool.','Slice the onion into half-moons and rub with the sumac and a pinch of salt.','Whisk the olive oil, vinegar, lemon juice and salt.','Toss the beans with the onion, chopped parsley and dressing, and top with tomato wedges.'],
+ ['Fasulyeyi bir gece ıslatın, taze suda yaklaşık 60 dakika yumuşayana kadar haşlayın. Süzüp soğutun.','Soğanı yarım ay doğrayıp sumak ve bir tutam tuzla ovun.','Zeytinyağı, sirke, limon suyu ve tuzu çırpın.','Fasulyeyi soğan, kıyılmış maydanoz ve sosla harmanlayın, üzerini domates dilimleriyle süsleyin.']),
+
+r('tr-haydari','starter','LD',4,10,0,'',
+ ['Haydari Strained Yogurt Dip','Thick strained yogurt with garlic, dill and mint, finished with olive oil.'],
+ ['Haydari','Sarımsak, dereotu ve naneli koyu süzme yoğurt, zeytinyağıyla.'],
+ 'strained-yogurt 400 g; garlic 1 clove raw; dill 0.5 bunch; fresh-mint 0.25 bunch; olive-oil 2 tbsp; salt - taste',
+ ['Crush the garlic with a pinch of salt.','Chop the dill and mint finely.','Beat the yogurt with the garlic, herbs and half the olive oil until smooth.','Spread on a plate and drizzle with the remaining olive oil.'],
+ ['Sarımsağı bir tutam tuzla ezin.','Dereotu ve naneyi ince kıyın.','Süzme yoğurdu sarımsak, yeşillikler ve zeytinyağının yarısıyla pürüzsüz olana kadar çırpın.','Tabağa yayıp kalan zeytinyağını gezdirin.']),
+
+r('tr-cacik','starter','LD',4,10,0,'',
+ ['Cacık','Cool yogurt with grated cucumber, garlic and mint, loosened with a little water.'],
+ ['Cacık','Rendelenmiş salatalık, sarımsak ve naneli serin yoğurt, biraz suyla açılmış.'],
+ 'yogurt 500 g; cucumber 2 pc raw; garlic 1 clove raw; dried-mint 1 tsp; olive-oil 1 tbsp; water 100 ml; salt - taste',
+ ['Peel and grate or finely dice the cucumbers.','Crush the garlic with a pinch of salt and whisk it into the yogurt with the water.','Stir in the cucumber and season with salt.','Serve cold, sprinkled with mint and a drizzle of olive oil.'],
+ ['Salatalıkları soyup rendeleyin veya ince doğrayın.','Sarımsağı bir tutam tuzla ezip yoğurt ve suyla çırpın.','Salatalığı ekleyip tuzunu ayarlayın.','Nane serpip zeytinyağı gezdirerek soğuk servis edin.']),
+
+r('tr-patlican-salatasi','starter','LD',4,10,25,'',
+ ['Smoky Aubergine Salad','Fire-roasted aubergine chopped with garlic, lemon, olive oil and parsley.'],
+ ['Közlenmiş Patlıcan Salatası','Közlenmiş patlıcan; sarımsak, limon, zeytinyağı ve maydanozla.'],
+ 'aubergine 3 pc; garlic 1 clove raw; lemon 1 pc; olive-oil 3 tbsp; parsley 0.5 bunch; tomato 1 pc raw; salt - taste',
+ ['Roast the aubergines over a gas flame or under a hot grill, turning, for 20-25 minutes until fully collapsed.','Peel while warm and drain in a colander for 5 minutes.','Chop the flesh with a knife and mix with crushed garlic, lemon juice, olive oil and salt.','Top with chopped parsley and diced tomato.'],
+ ['Patlıcanları ocak alevinde ya da ızgarada çevirerek 20-25 dakika, tamamen sönene kadar közleyin.','Sıcakken soyun ve süzgeçte 5 dakika suyunu süzdürün.','Bıçakla doğrayıp ezilmiş sarımsak, limon suyu, zeytinyağı ve tuzla karıştırın.','Üzerine kıyılmış maydanoz ve küp domates koyun.']),
+
+r('tr-mutabbel','starter','LD',4,10,25,'',
+ ['Mutabbel (Aubergine with Tahini & Yogurt)','Smoky aubergine whipped with tahini, yogurt, garlic and lemon, Hatay style.'],
+ ['Mutabbel','Közlenmiş patlıcan; tahin, yoğurt, sarımsak ve limonla çırpılır, Hatay usulü.'],
+ 'aubergine 3 pc; tahini 2 tbsp; yogurt 100 g; garlic 1 clove raw; lemon 1 pc; olive-oil 2 tbsp; parsley 0.25 bunch; salt - taste',
+ ['Roast the aubergines over a flame or under the grill until collapsed, then peel and drain.','Mash the flesh with a fork.','Beat in the tahini, yogurt, crushed garlic, lemon juice and salt.','Serve drizzled with olive oil and scattered with parsley.'],
+ ['Patlıcanları alevde veya ızgarada sönene kadar közleyin, soyup süzdürün.','Çatalla ezin.','Tahin, yoğurt, ezilmiş sarımsak, limon suyu ve tuzu ekleyip çırpın.','Zeytinyağı gezdirip maydanoz serperek servis edin.']),
+
+r('tr-humus','starter','LD',4,15,60,'',
+ ['Humus','Chickpeas blended very smooth with tahini, lemon, garlic and cumin, Antakya style.'],
+ ['Humus','Tahin, limon, sarımsak ve kimyonla pürüzsüz çekilmiş nohut, Antakya usulü.'],
+ 'chickpeas 250 g; tahini 4 tbsp; lemon 1 pc; garlic 1 clove raw; cumin 0.5 tsp; olive-oil 2 tbsp; pul-biber 0.5 tsp; salt - taste',
+ ['Soak the chickpeas overnight and simmer for about 60 minutes, until very soft. Keep a cup of the cooking water.','Blend the warm chickpeas with the tahini, lemon juice, garlic, cumin and salt, adding cooking water until silky.','Spread on a plate and make a well in the middle.','Fill with olive oil and sprinkle with pepper flakes.'],
+ ['Nohudu bir gece ıslatıp yaklaşık 60 dakika, iyice yumuşayana kadar haşlayın. Bir bardak haşlama suyunu ayırın.','Ilık nohudu tahin, limon suyu, sarımsak, kimyon ve tuzla çekin; ipeksi olana kadar haşlama suyu ekleyin.','Tabağa yayıp ortasında çukur açın.','Çukura zeytinyağı koyup pul biber serpin.']),
+
+r('tr-acili-ezme','starter','LD',4,15,0,'',
+ ['Spicy Ezme','Hand-chopped tomato, pepper, onion and parsley with pepper paste and pomegranate molasses.'],
+ ['Acılı Ezme','Bıçakla kıyılmış domates, biber, soğan ve maydanoz; biber salçası ve nar ekşisiyle.'],
+ 'tomato 3 pc raw; green-pepper 2 pc raw; onion 1 pc raw; parsley 1 bunch; pepper-paste 1 tbsp; pomegranate-molasses 1 tbsp; pul-biber 1 tsp; olive-oil 3 tbsp; salt - taste',
+ ['Peel the tomatoes and chop with the peppers and onion until almost a paste.','Drain off excess juice.','Add the chopped parsley, pepper paste, pomegranate molasses, pepper flakes, olive oil and salt.','Mix well and chill for 15 minutes before serving.'],
+ ['Domatesleri soyup biber ve soğanla birlikte neredeyse macun olana kadar kıyın.','Fazla suyunu süzün.','Kıyılmış maydanoz, biber salçası, nar ekşisi, pul biber, zeytinyağı ve tuzu ekleyin.','İyice karıştırıp servis öncesi 15 dakika buzdolabında dinlendirin.']),
+
+r('tr-muhammara','starter','LD',4,15,20,'',
+ ['Muhammara','Roasted red peppers pounded with walnuts, breadcrumbs, cumin and pomegranate molasses.'],
+ ['Muhammara','Közlenmiş kırmızı biber; ceviz, galeta, kimyon ve nar ekşisiyle dövülür.'],
+ 'bell-pepper 3 pc; walnut 100 g; bread 40 g; pepper-paste 1 tbsp; pomegranate-molasses 1 tbsp; cumin 0.5 tsp; garlic 1 clove raw; olive-oil 3 tbsp; salt - taste',
+ ['Roast the peppers until blackened, sweat them in a covered bowl, then peel and seed.','Toast the bread until dry and crumble it.','Pulse the peppers, walnuts, breadcrumbs, pepper paste, pomegranate molasses, cumin, garlic and salt to a coarse paste.','Spread on a plate and drizzle with olive oil.'],
+ ['Biberleri kararana kadar közleyin, kapalı kapta terletip kabuk ve çekirdeklerini ayıklayın.','Ekmeği kurutup ufalayın.','Biber, ceviz, galeta, biber salçası, nar ekşisi, kimyon, sarımsak ve tuzu robotta iri bir ezme olana kadar çekin.','Tabağa yayıp zeytinyağı gezdirin.']),
+
+r('tr-cerkez-tavugu','starter','LD',6,20,40,'',
+ ['Circassian Chicken','Poached shredded chicken in a creamy sauce of walnuts, bread and garlic, topped with paprika oil.'],
+ ['Çerkez Tavuğu','Haşlanıp didiklenmiş tavuk; ceviz, ekmek ve sarımsaklı kremamsı sosla, kırmızı biberli yağla.'],
+ 'chicken-breast 500 g; walnut 150 g; bread 80 g; garlic 2 clove raw; water 1200 ml; olive-oil 2 tbsp; pul-biber 1 tsp; salt - taste',
+ ['Poach the chicken in the water for 30 minutes. Shred it and keep the broth.','Soak the bread in a ladle of broth.','Blend the walnuts, soaked bread, garlic and salt, adding broth until it is a thick sauce.','Mix half the sauce with the chicken, spread the rest on top, and drizzle with olive oil warmed with the pepper flakes.'],
+ ['Tavuğu suda 30 dakika haşlayın. Didikleyin, suyunu saklayın.','Ekmeği bir kepçe tavuk suyunda ıslatın.','Ceviz, ıslatılmış ekmek, sarımsak ve tuzu robotta çekin; koyu bir sos olana kadar tavuk suyu ekleyin.','Sosun yarısını tavukla karıştırın, kalanını üzerine yayın; pul biberle ısıtılmış zeytinyağını gezdirin.'])
+];
+export const tags = {
+ 'tr-coban-salatasi':'salad,fresh,cold,tangy',
+ 'tr-gavurdagi':'salad,fresh,tangy,crunchy',
+ 'tr-kisir':'salad,herby,tangy',
+ 'tr-piyaz':'salad,tangy,hearty',
+ 'tr-haydari':'meze,cold,herby,creamy',
+ 'tr-cacik':'meze,cold,fresh,herby',
+ 'tr-patlican-salatasi':'meze,smoky,tangy',
+ 'tr-mutabbel':'meze,smoky,creamy',
+ 'tr-humus':'meze,creamy,hearty',
+ 'tr-acili-ezme':'meze,spicy,fresh',
+ 'tr-muhammara':'meze,smoky,spicy',
+ 'tr-cerkez-tavugu':'meze,cold,creamy'
+};

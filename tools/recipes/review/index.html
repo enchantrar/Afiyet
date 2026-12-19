@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Afiyet Turkish recipe review</title>
+<meta name="claude:search" content="A review board for draft recipes in a menu app, grouped by cuisine. Each recipe is a card with its ingredients, steps, notes and the diets it fits, and the reviewer marks it OK or needing a change with a short note. Filters by course, diet and review status, with English and Turkish text. Like a recipe proofing checklist or editorial sign-off sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#15110f);--ink:light-dark(#1d1613,#f3ece6);--soft:light-dark(#6b5d55,#b9aba2);--line:light-dark(#eadfd7,#3a2f2a);--card:light-dark(#fff,#1e1815);--red:light-dark(#a4161a,#ff6b5e);--gold:light-dark(#b8860b,#e0b440);--ok:light-dark(#1f7a3a,#5fd38a);--band:light-dark(#a4161a,#5a1012)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--band);color:#fff;padding:28px max(5vw,16px) 22px}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.05;margin:0 0 6px;font-weight:900}
+header p{margin:0;max-width:62ch;opacity:.92}
+.prog{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;align-items:baseline}
+.prog b{font-size:30px;font-weight:900}
+.bar{height:10px;background:rgba(255,255,255,.25);border-radius:6px;overflow:hidden;margin-top:10px;display:flex;max-width:640px}
+.bar i{display:block;height:100%}
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px max(5vw,16px);display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+button,select,input,textarea{font:inherit;color:inherit}
+.chip,.btn{min-height:44px;padding:0 14px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:700}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+select,input[type=search]{min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
+input[type=search]{flex:1 1 180px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+main{padding:16px max(5vw,16px) 60px;max-width:1240px;margin:0 auto}
+.info{color:var(--soft);margin:4px 0 14px;font-size:15px}
+#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
+article{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px}
+article.ok{border-color:var(--ok)}article.change{border-color:var(--red)}
+article h2{font-size:20px;line-height:1.2;margin:0;font-weight:900}
+.native{color:var(--soft);font-weight:600;font-size:15px}
+.meta{color:var(--soft);font-size:14px;margin:6px 0}
+.desc{margin:6px 0 10px}
+.badges{display:flex;flex-wrap:wrap;gap:5px}
+.badge{font-size:13px;font-weight:800;padding:3px 9px;border-radius:12px;background:light-dark(#f6ede6,#2c2420)}
+.badge.med{background:light-dark(#fde3e1,#3d1714);color:var(--red)}
+.status{float:right;font-size:13px;font-weight:900;padding:3px 10px;border-radius:12px;margin-left:8px}
+.status.ok{background:var(--ok);color:#fff}.status.change{background:var(--red);color:#fff}
+.star{color:var(--gold);font-weight:900;font-size:13px}
+details{margin-top:10px}
+summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center;color:var(--red)}
+h3{font-size:15px;margin:12px 0 4px;font-weight:900}
+ul,ol{margin:0;padding-left:20px}li{margin:2px 0}
+.note{background:light-dark(#fbf5e6,#2a2414);border-radius:10px;padding:8px 10px;font-size:15px;margin-top:10px}
+.rev{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.rev .btn{flex:1}
+.btn.okb[aria-pressed=true]{background:var(--ok);color:#fff;border-color:var(--ok)}
+.btn.chb[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
+textarea{width:100%;min-height:70px;margin-top:8px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:8px 10px;font-size:16px}
+.saved{font-size:13px;color:var(--soft);min-height:18px}
+#copybox{margin-top:30px;border-top:1px solid var(--line);padding-top:16px}
+#empty{display:none;color:var(--soft);padding:30px 0}
+@media (prefers-reduced-motion:no-preference){article{transition:border-color .2s}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Afiyet recipes: your review</h1>
+  <p>Pick a cuisine and start with its 6-recipe sample. Open a card, read it, then tap <b>OK</b> or <b>Change</b> and write what to fix. Claude reads your marks and notes directly, so there's nothing to copy back.</p>
+  <div class="prog"><span><b id="pDone">0</b> of <span id="pAll">0</span> reviewed in this cuisine</span><span><b id="pOk">0</b> OK</span><span><b id="pCh">0</b> to change</span></div>
+  <div class="bar"><i id="bOk" style="background:#5fd38a;width:0"></i><i id="bCh" style="background:#ffd27a;width:0"></i></div>
+</header>
+<div class="tools">
+  <select id="cuisine" aria-label="Cuisine"></select>
+  <div class="chips" id="views">
+    <button class="chip" data-v="sample" aria-pressed="true">Sample (6)</button>
+    <button class="chip" data-v="all" aria-pressed="false">All</button>
+    <button class="chip" data-v="todo" aria-pressed="false">Not reviewed</button>
+    <button class="chip" data-v="change" aria-pressed="false">To change</button>
+  </div>
+  <select id="course" aria-label="Course"><option value="">All courses</option><option value="starter">Starters</option><option value="main">Mains</option><option value="dessert">Desserts</option></select>
+  <select id="diet" aria-label="Diet"><option value="">All diets</option></select>
+  <select id="meal" aria-label="Meal"><option value="">All meals</option><option value="breakfast">Breakfast</option><option value="lunch">Lunch</option><option value="dinner">Dinner</option></select>
+  <input type="search" id="q" placeholder="Search a dish or ingredient" aria-label="Search">
+  <button class="chip" id="lang" aria-pressed="false">Türkçe</button>
+</div>
+<main>
+  <p class="info" id="info">Loading recipes…</p>
+  <div id="list"></div>
+  <p id="empty">No recipes match these filters.</p>
+  <div id="copybox">
+    <p class="info" id="store">Connecting to the review database…</p>
+    <button class="btn" id="copy">Copy all my feedback as text</button> <span class="saved" id="copied"></span>
+  </div>
+</main>
+<script>
+{
+const SAMPLES = {Turkish:['tr-zeytinyagli-enginar','tr-bulgurlu-sarma','tr-kuzu-kapama-hafif','tr-badem-unlu-ekmek','tr-incir-uyutmasi','tr-sekersiz-firin-balkabagi'],Mediterranean:['it-carciofi-romana','gr-fasolada','it-pasta-integrale-broccoli','gr-arni-lemonato-hafif','it-macedonia','es-merluza-salsa-verde']};
+const SAMPLE = Object.values(SAMPLES).flat();
+const NEWEST = 'Mediterranean';
+const CUISINE_TR = {Turkish:'Türk',Mediterranean:'Akdeniz',Mexican:'Meksika',Indian:'Hint',French:'Fransız',Asian:'Asya',African:'Afrika',Americas:'Amerikalar',Eurasian:'Avrasya'};
+const DIETS = {chemo:'GI / chemo',hypoglycemia:'Hypoglycaemia',diabetes:'Diabetes',heart:'Heart',gout:'Gout',tuberculosis:'TB recovery',hashimoto:'Hashimoto',iodine:'Iodine goiter',Vegan:'Vegan',Vegetarian:'Vegetarian',Pescetarian:'Pescetarian','Gluten-free':'Gluten-free','Lactose-free':'Lactose-free',Keto:'Keto','Glucose-free':'Glucose-free'};
+const MED = ['chemo','hypoglycemia','diabetes','heart','gout','tuberculosis','hashimoto','iodine'];
+const COURSE = {starter:['Starter','Başlangıç'],main:['Main','Ana yemek'],dessert:['Dessert','Tatlı']};
+const MEAL = {breakfast:['Breakfast','Kahvaltı'],lunch:['Lunch','Öğle'],dinner:['Dinner','Akşam']};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let R = [], rev = {}, view = 'sample', lang = 'en', db = null, open = new Set();
+const LS = 'afiyet-review-v1';
+try { rev = JSON.parse(localStorage.getItem(LS) || '{}'); } catch (e) {}
+
+$('diet').innerHTML += Object.entries(DIETS).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+
+function card(r) {
+  const L = lang, rv = rev[r.id] || {}, st = rv.status || '';
+  const name = r.name[L], native = r.native && r.native !== name ? r.native : (L === 'tr' ? r.name.en : '');
+  const meals = r.meals.map(m => MEAL[m][L === 'en' ? 0 : 1]).join(', ');
+  const t = (r.prep || 0) + (r.cook || 0);
+  return `<article id="c-${esc(r.id)}" class="${st}">
+    ${st ? `<span class="status ${st}">${st === 'ok' ? 'OK' : 'Change'}</span>` : ''}
+    ${SAMPLE.includes(r.id) ? '<div class="star">In the sample</div>' : ''}
+    <h2>${esc(name)}</h2>${native ? `<div class="native">${esc(native)}</div>` : ''}
+    <div class="meta">${COURSE[r.course][L === 'en' ? 0 : 1]} · ${meals} · ${t} min · serves ${r.serves}${r.fried ? ' · fried' : ''}${r.older ? ' · older draft' : ''}</div>
+    <p class="desc">${esc(r.desc[L])}</p>
+    <div class="badges">${r.diets.map(d => `<span class="badge${MED.includes(d) ? ' med' : ''}">${DIETS[d]}</span>`).join('')}</div>
+    <details data-id="${esc(r.id)}"${open.has(r.id) ? ' open' : ''}><summary>${L === 'en' ? 'Read the recipe' : 'Tarifi oku'}</summary>
+      <h3>${L === 'en' ? 'Ingredients' : 'Malzemeler'} (${r.serves})</h3><ul>${r.ing[L].map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+      <h3>${L === 'en' ? 'Steps' : 'Yapılışı'}</h3><ol>${r.steps[L].map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+      ${r.notes ? `<div class="note">${esc(r.notes[L])}</div>` : ''}
+      ${r.tags.length ? `<p class="meta">Tags: ${esc(r.tags.join(', '))}</p>` : ''}
+    </details>
+    <div class="rev">
+      <button class="btn okb" data-act="ok" data-id="${esc(r.id)}" aria-pressed="${st === 'ok'}">OK</button>
+      <button class="btn chb" data-act="change" data-id="${esc(r.id)}" aria-pressed="${st === 'change'}">Change</button>
+    </div>
+    <textarea id="n-${esc(r.id)}" data-id="${esc(r.id)}" placeholder="What should change? (amounts, taste, a step, the diets it fits…)">${esc(rv.note || '')}</textarea>
+    <div class="saved" id="s-${esc(r.id)}"></div>
+  </article>`;
+}
+
+function visible() {
+  const cu = $('cuisine').value, c = $('course').value, d = $('diet').value, m = $('meal').value, q = $('q').value.trim().toLowerCase();
+  return R.filter(r => {
+    if (cu && r.cuisine !== cu) return false;
+    if (view === 'sample' && !SAMPLE.includes(r.id)) return false;
+    if (view === 'todo' && rev[r.id]?.status) return false;
+    if (view === 'change' && rev[r.id]?.status !== 'change') return false;
+    if (c && r.course !== c) return false;
+    if (d && !r.diets.includes(d)) return false;
+    if (m && !r.meals.includes(m)) return false;
+    if (q && !(r.name.en + ' ' + r.name.tr + ' ' + r.native + ' ' + r.ing.en.join(' ') + ' ' + r.ing.tr.join(' ')).toLowerCase().includes(q)) return false;
+    return true;
+  }).sort((a, b) => view === 'sample' ? SAMPLE.indexOf(a.id) - SAMPLE.indexOf(b.id) : 0);
+}
+
+function render() {
+  const v = visible();
+  $('list').innerHTML = v.map(card).join('');
+  $('empty').style.display = v.length ? 'none' : 'block';
+  $('info').textContent = `${v.length} recipe${v.length === 1 ? '' : 's'} shown. All are drafts, not yet checked by a dietitian. Diet badges come from the ingredient rules.`;
+  progress();
+}
+
+function progress() {
+  const cu = $('cuisine').value, P = cu ? R.filter(r => r.cuisine === cu) : R;
+  try { localStorage.setItem(LS + '-cuisine', cu); } catch (e) {}
+  const n = P.length, ok = P.filter(r => rev[r.id]?.status === 'ok').length, ch = P.filter(r => rev[r.id]?.status === 'change').length;
+  $('pAll').textContent = n; $('pDone').textContent = ok + ch; $('pOk').textContent = ok; $('pCh').textContent = ch;
+  $('bOk').style.width = (n ? ok / n * 100 : 0) + '%'; $('bCh').style.width = (n ? ch / n * 100 : 0) + '%';
+}
+
+async function save(id) {
+  const r = R.find(x => x.id === id), v = rev[id];
+  v.at = new Date().toISOString(); v.name = r.name.en;
+  try { localStorage.setItem(LS, JSON.stringify(rev)); } catch (e) {}
+  const s = $('s-' + id);
+  if (!db) { if (s) s.textContent = 'Saved in this browser only'; return; }
+  try { await db.doc('reviews/' + id).set({ status: v.status || '', note: v.note || '', name: v.name, at: v.at }); if (s) s.textContent = 'Saved'; }
+  catch (e) { if (s) s.textContent = 'Could not save to the database. Kept in this browser.'; }
+}
+
+function refreshCard(id) {
+  const el = $('c-' + id), r = R.find(x => x.id === id);
+  if (!el || !r) return;
+  const det = el.querySelector('details'); if (det?.open) open.add(id);
+  const ta = el.querySelector('textarea'), focused = document.activeElement === ta;
+  const tmp = document.createElement('div'); tmp.innerHTML = card(r); const nu = tmp.firstElementChild;
+  if (focused) { nu.querySelector('textarea').replaceWith(ta); }
+  el.replaceWith(nu); if (focused) ta.focus();
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]');
+  if (b) {
+    const id = b.dataset.id, v = rev[id] || (rev[id] = {});
+    v.status = v.status === b.dataset.act ? '' : b.dataset.act;
+    const ta = $('n-' + id); if (ta) v.note = ta.value;
+    save(id); refreshCard(id); progress();
+    if (v.status === 'change' && ta) ta.focus();
+    return;
+  }
+  const c = e.target.closest('#views .chip');
+  if (c) { view = c.dataset.v; for (const x of document.querySelectorAll('#views .chip')) x.setAttribute('aria-pressed', x === c); render(); }
+});
+document.addEventListener('toggle', e => { const d = e.target; if (d.tagName === 'DETAILS') d.open ? open.add(d.dataset.id) : open.delete(d.dataset.id); }, true);
+document.addEventListener('change', e => {
+  if (e.target.tagName === 'TEXTAREA') { const id = e.target.dataset.id, v = rev[id] || (rev[id] = {}); v.note = e.target.value; if (v.note && !v.status) v.status = 'change'; save(id); refreshCard(id); progress(); }
+});
+for (const id of ['cuisine', 'course', 'diet', 'meal']) $(id).addEventListener('change', render);
+$('q').addEventListener('input', render);
+$('lang').addEventListener('click', () => { lang = lang === 'en' ? 'tr' : 'en'; $('lang').textContent = lang === 'en' ? 'Türkçe' : 'English'; $('lang').setAttribute('aria-pressed', lang === 'tr'); render(); });
+
+function feedbackText() {
+  const rows = R.filter(r => rev[r.id]?.status || rev[r.id]?.note);
+  return rows.map(r => `${r.id} (${r.name.en}): ${rev[r.id].status === 'ok' ? 'OK' : 'CHANGE'}${rev[r.id].note ? ' - ' + rev[r.id].note : ''}`).join('\n') || 'No feedback yet.';
+}
+$('copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(feedbackText()); $('copied').textContent = 'Copied'; } catch (e) { $('copied').textContent = 'Copy was blocked; select the text from the cards instead.'; } });
+
+addEventListener('claude:export', e => e.detail.setRows('#list', R.map(r => ({ Cuisine: r.cuisine, Recipe: r.name.en, Turkish: r.name.tr, Course: r.course, Diets: r.diets.map(d => DIETS[d]).join(', '), Review: rev[r.id]?.status || '', Note: rev[r.id]?.note || '' }))));
+
+fetch('recipes.json').then(x => x.json()).then(d => { R = d; const cs = [...new Set(d.map(r => r.cuisine))]; let last = ''; try { last = localStorage.getItem(LS + '-cuisine') || ''; } catch (e) {} $('cuisine').innerHTML = cs.map(c => `<option value="${esc(c)}">${esc(c)} (${d.filter(r => r.cuisine === c).length})</option>`).join(''); $('cuisine').value = cs.includes(last) ? last : (cs.includes(NEWEST) ? NEWEST : cs[0]); render(); }).catch(() => { $('info').textContent = 'Could not load the recipes. Reload the page.'; });
+
+(async () => {
+  const t = setTimeout(() => { if (!db) $('store').textContent = 'Saving in this browser only. When you finish, use the button below and paste the text to Claude.'; }, 10000);
+  try { db = await window.claude?.use?.('db'); } catch (e) { db = null; }
+  clearTimeout(t);
+  if (!db) { $('store').textContent = 'Saving in this browser only. When you finish, use the button below and paste the text to Claude.'; return; }
+  $('store').textContent = 'Your marks save to the review database, where Claude can read them.';
+  try {
+    const snap = await db.collection('reviews').get();
+    for (const s of snap.docs) { const v = s.data(); rev[s.id] = { ...(rev[s.id] || {}), ...v }; }
+    if (R.length) render();
+  } catch (e) {}
+})();
+}
+</script>
+</body>
+</html>

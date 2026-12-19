@@ -1,0 +1,96 @@
+import { r } from '../../lib.mjs';
+export default [
+
+r('tr-tavuklu-bulgur-pilavi','main','LD',4,15,35,'',
+ ['Chicken & Bulgur Pilaf','Coarse bulgur cooked with chicken, tomato, pepper and onion, a one-pot lokanta favourite.'],
+ ['Tavuklu Bulgur Pilavı','Tavuk, domates, biber ve soğanla pişen pilavlık bulgur; tek tencere lokanta klasiği.'],
+ 'chicken-thigh 400 g; bulgur 250 g; onion 1 pc; green-pepper 2 pc; tomato 2 pc; tomato-paste 1 tbsp; olive-oil 3 tbsp; water 550 ml; black-pepper - taste; salt - taste',
+ ['Cut the chicken into small pieces and brown it in the olive oil.','Add the chopped onion and peppers and cook 5 minutes, then the paste and grated tomato.','Stir in the rinsed bulgur, hot water, salt and pepper.','Cover and cook on low heat for 15-18 minutes, until the water is absorbed. Rest 10 minutes before serving.'],
+ ['Tavuğu küçük doğrayıp zeytinyağında kavurun.','Doğranmış soğan ve biberleri ekleyip 5 dakika, ardından salça ve rendelenmiş domatesi ekleyin.','Yıkanmış bulgur, sıcak su, tuz ve karabiberi ekleyin.','Kapağı kapalı kısık ateşte 15-18 dakika, suyunu çekene kadar pişirin. Servisten önce 10 dakika dinlendirin.']),
+
+r('tr-hindi-sote','main','LD',4,15,25,'',
+ ['Turkey Sauté with Mushrooms','Lean turkey breast sautéed with mushrooms, peppers, onion and tomato.'],
+ ['Mantarlı Hindi Sote','Mantar, biber, soğan ve domatesle sotelenen yağsız hindi göğsü.'],
+ 'turkey-breast 500 g; mushroom 250 g; onion 1 pc; green-pepper 2 pc; tomato 2 pc; olive-oil 2 tbsp; thyme 1 tsp; black-pepper - taste; salt - taste',
+ ['Cut the turkey into strips and sear in the olive oil over high heat.','Add the sliced mushrooms and onion and cook until the mushrooms release and lose their liquid.','Add the peppers and grated tomato and simmer 10 minutes.','Season with thyme, salt and pepper.'],
+ ['Hindiyi şerit doğrayıp zeytinyağında yüksek ateşte mühürleyin.','Dilimlenmiş mantar ve soğanı ekleyip mantarlar suyunu salıp çekene kadar pişirin.','Biber ve rendelenmiş domatesi ekleyip 10 dakika pişirin.','Kekik, tuz ve karabiberle tatlandırın.']),
+
+r('tr-hindi-sote-hafif','main','LD',4,10,25,'',
+ ['Gentle Turkey with Zucchini & Tomato','Turkey breast simmered with peeled zucchini and tomato, finished with dill. No onion, garlic or pepper.'],
+ ['Hafif Kabaklı Hindi','Soyulmuş kabak ve domatesle pişen hindi göğsü, dereotuyla. Soğan, sarımsak, biber yok.'],
+ 'turkey-breast 400 g; zucchini 2 pc; tomato 2 pc; olive-oil 1 tbsp; water 150 ml; dill 0.5 bunch; salt - taste',
+ ['Cut the turkey into small cubes. Peel the zucchini and dice it. Peel and grate the tomatoes.','Cook the turkey gently in the olive oil until white all over, without browning.','Add the tomato, zucchini, water and a little salt. Cover and simmer for 20 minutes.','Stir in the dill and serve warm.'],
+ ['Hindiyi küçük küp doğrayın. Kabakları soyup küp doğrayın. Domatesleri soyup rendeleyin.','Hindiyi zeytinyağında kızartmadan, her yanı beyazlayana kadar hafifçe pişirin.','Domates, kabak, su ve az tuz ekleyin. Kapağı kapalı 20 dakika pişirin.','Dereotunu ekleyip ılık servis edin.'],
+ ['Written for the GI-sensitive mode.','GI-hassas mod için yazıldı.']),
+
+r('tr-hindili-firin-musakka','main','LD',4,20,50,'',
+ ['Baked Aubergine Musakka with Turkey','A lighter musakka: oven-roasted aubergine slices layered with turkey mince and tomato.'],
+ ['Hindi Kıymalı Fırın Musakka','Hafif bir musakka: fırında pişmiş patlıcan dilimleri, hindi kıyması ve domatesle kat kat.'],
+ 'aubergine 3 pc; turkey-mince 400 g; onion 1 pc; green-pepper 2 pc; tomato 3 pc; tomato-paste 1 tbsp; olive-oil 3 tbsp; water 150 ml; black-pepper - taste; salt - taste',
+ ['Slice the aubergines, brush with 2 tbsp olive oil and roast at 210°C for 20 minutes, turning once.','Cook the turkey mince and onion in the remaining oil until browned, then add the peppers, one grated tomato and the paste.','Layer the aubergine and turkey in a dish and top with tomato slices.','Add the water, season and bake at 190°C for 25 minutes.'],
+ ['Patlıcanları dilimleyip 2 yemek kaşığı zeytinyağı sürün, bir kez çevirerek 210°C fırında 20 dakika pişirin.','Hindi kıymasını soğanla kalan yağda kavurun; biber, bir rendelenmiş domates ve salçayı ekleyin.','Patlıcan ve kıymayı kaba kat kat dizip üzerini domates dilimleriyle kapatın.','Suyu ekleyip tuz-karabiber serpin ve 190°C fırında 25 dakika pişirin.'],
+ ['The aubergine is roasted, not fried, so it fits heart menus.','Patlıcan kızartılmaz, fırınlanır; kalp menülerine uyar.']),
+
+r('tr-bulgurlu-hindi-dolmasi','main','LD',4,25,45,'',
+ ['Peppers Stuffed with Turkey & Bulgur','Bell peppers filled with turkey mince, bulgur, tomato and mint, baked in tomato broth.'],
+ ['Hindi Kıymalı Bulgurlu Biber Dolması','Hindi kıyması, bulgur, domates ve naneyle doldurulup domatesli suda fırınlanan biberler.'],
+ 'bell-pepper 4 pc; green-pepper 4 pc; turkey-mince 300 g; bulgur 100 g; onion 1 pc; tomato 2 pc; tomato-paste 1 tbsp; dried-mint 1 tsp; olive-oil 2 tbsp; water 400 ml; salt - taste',
+ ['Cut the tops off the peppers and remove the seeds.','Mix the turkey mince, rinsed bulgur, grated onion and one grated tomato, mint, olive oil and salt.','Fill the peppers loosely and stand them in a baking dish.','Mix the water with the paste and the second grated tomato, pour around the peppers, cover with foil and bake at 190°C for 45 minutes.'],
+ ['Biberlerin şapkalarını kesip çekirdeklerini çıkarın.','Hindi kıyması, yıkanmış bulgur, rendelenmiş soğan ve bir rendelenmiş domates, nane, zeytinyağı ve tuzu karıştırın.','Biberleri gevşekçe doldurup fırın kabına dik dizin.','Suyu salça ve ikinci rendelenmiş domatesle karıştırıp biberlerin etrafına dökün, folyoyla kapatıp 190°C fırında 45 dakika pişirin.']),
+
+r('tr-firinda-sebzeli-tavuk','main','LD',4,15,45,'',
+ ['Roast Chicken with Vegetables','Chicken thighs roasted on a tray of zucchini, peppers, tomato and onion with thyme.'],
+ ['Fırında Sebzeli Tavuk','Kabak, biber, domates ve soğan yatağında kekikle fırınlanan tavuk but.'],
+ 'chicken-thigh 700 g; zucchini 2 pc; bell-pepper 1 pc; green-pepper 2 pc; tomato 2 pc; onion 1 pc; olive-oil 3 tbsp; thyme 1 tsp; garlic 2 clove; salt - taste',
+ ['Heat the oven to 200°C. Cut the vegetables into large chunks.','Toss the chicken and vegetables with the olive oil, crushed garlic, thyme and salt.','Spread on a tray with the chicken on top.','Roast for 40-45 minutes, until the chicken is golden and cooked through.'],
+ ['Fırını 200°C\'ye ısıtın. Sebzeleri iri doğrayın.','Tavuk ve sebzeleri zeytinyağı, ezilmiş sarımsak, kekik ve tuzla harmanlayın.','Tavuklar üstte kalacak şekilde tepsiye yayın.','Tavuk kızarıp iyice pişene kadar 40-45 dakika pişirin.']),
+
+r('tr-turlu','main','LD',4,20,45,'',
+ ['Türlü (Summer Vegetable Stew)','A mix of summer vegetables slowly cooked in olive oil and tomato until soft and sweet.'],
+ ['Zeytinyağlı Türlü','Yaz sebzeleri zeytinyağı ve domatesle yumuşayıp tatlanana kadar ağır ateşte pişer.'],
+ 'aubergine 1 pc; zucchini 2 pc; green-beans 200 g; okra 150 g; green-pepper 2 pc; potato 1 pc; onion 1 pc; tomato 3 pc; tomato-paste 1 tbsp; olive-oil 5 tbsp; water 300 ml; salt - taste',
+ ['Cut all the vegetables into similar chunks. Salt the aubergine for 15 minutes, then rinse.','Soften the onion in the olive oil, add the paste and the grated tomatoes and cook 3 minutes.','Layer the firmer vegetables (potato, beans) at the bottom and the softer ones on top.','Add the water and salt, cover and simmer gently for 40 minutes without stirring.'],
+ ['Tüm sebzeleri benzer boyutta doğrayın. Patlıcanı 15 dakika tuzlayıp yıkayın.','Soğanı zeytinyağında yumuşatın, salça ve rendelenmiş domatesi ekleyip 3 dakika pişirin.','Sert sebzeleri (patates, fasulye) alta, yumuşakları üste dizin.','Su ve tuzu ekleyin, kapağı kapalı hafif ateşte karıştırmadan 40 dakika pişirin.']),
+
+r('tr-ispanak-yemegi','main','LD',4,15,20,'',
+ ['Spinach with Onion & Tomato','Spinach wilted with onion and tomato paste in olive oil, a humble home dish.'],
+ ['Zeytinyağlı Ispanak','Soğan ve salçayla zeytinyağında pişen ıspanak; mütevazı bir ev yemeği.'],
+ 'spinach 1000 g; onion 1 pc; tomato-paste 1 tbsp; olive-oil 3 tbsp; water 100 ml; lemon 1 pc; salt - taste',
+ ['Wash the spinach well and chop roughly.','Soften the onion in the olive oil and stir in the paste.','Add the spinach in handfuls as it wilts, then the water and salt.','Cover and cook 10 minutes. Serve with lemon.'],
+ ['Ispanağı iyice yıkayıp iri doğrayın.','Soğanı zeytinyağında yumuşatıp salçayı ekleyin.','Ispanağı söndükçe avuç avuç ekleyin, ardından su ve tuzu ekleyin.','Kapağı kapalı 10 dakika pişirin. Limonla servis edin.'],
+ ['The usual spoonful of rice is left out so it fits heart and diabetes menus.','Kalp ve diyabet menülerine uysun diye her zamanki bir kaşık pirinç konmadı.']),
+
+r('tr-yesil-mercimek-yemegi','main','LD',4,10,40,'',
+ ['Green Lentils with Bulgur','Green lentils and bulgur cooked with onion, tomato paste and dried mint. Hearty and cheap.'],
+ ['Bulgurlu Yeşil Mercimek','Soğan, salça ve kuru naneyle pişen yeşil mercimek ve bulgur. Doyurucu ve ekonomik.'],
+ 'green-lentil 250 g; bulgur 3 tbsp; onion 1 pc; tomato-paste 1 tbsp; olive-oil 3 tbsp; water 1000 ml; dried-mint 1 tsp; pul-biber 1 tsp; salt - taste',
+ ['Rinse the lentils.','Soften the onion in the olive oil and stir in the paste.','Add the lentils and water and simmer for 25 minutes. Add the bulgur and salt and cook 10 minutes more.','Finish with mint and pepper flakes.'],
+ ['Mercimeği yıkayın.','Soğanı zeytinyağında yumuşatıp salçayı ekleyin.','Mercimek ve suyu ekleyip 25 dakika pişirin. Bulgur ve tuzu ekleyip 10 dakika daha pişirin.','Nane ve pul biberle bitirin.']),
+
+r('tr-nohutlu-ispanak-hafif','main','LD',4,10,20,'',
+ ['Chickpeas with Spinach & Cumin','Cooked chickpeas and spinach in tomato and olive oil, warmed with cumin. Naturally gluten-free.'],
+ ['Kimyonlu Nohutlu Ispanak','Domates ve zeytinyağında pişen nohut ve ıspanak, kimyonla. Doğal olarak glutensiz.'],
+ 'chickpeas 200 g; spinach 500 g; onion 1 pc; tomato 2 pc; olive-oil 3 tbsp; cumin 1 tsp; lemon 1 pc; salt - taste',
+ ['Soak the chickpeas overnight and simmer for about 60 minutes, until tender. Drain.','Soften the onion in the olive oil, add the cumin and the grated tomato and cook 5 minutes.','Add the chickpeas and spinach, cover and cook 8 minutes.','Season with salt and finish with lemon.'],
+ ['Nohudu bir gece ıslatıp yaklaşık 60 dakika yumuşayana kadar haşlayın, süzün.','Soğanı zeytinyağında yumuşatın, kimyon ve rendelenmiş domatesi ekleyip 5 dakika pişirin.','Nohut ve ıspanağı ekleyin, kapağı kapalı 8 dakika pişirin.','Tuzunu ayarlayıp limonla bitirin.']),
+
+r('tr-kabak-musakka-hindi','main','LD',4,15,35,'',
+ ['Zucchini Musakka with Turkey','Zucchini rounds layered with turkey mince and tomato, baked until tender.'],
+ ['Hindi Kıymalı Kabak Musakka','Halka kabaklar hindi kıyması ve domatesle kat kat dizilip yumuşayana kadar fırınlanır.'],
+ 'zucchini 4 pc; turkey-mince 350 g; onion 1 pc; tomato 3 pc; tomato-paste 1 tbsp; olive-oil 2 tbsp; dill 0.5 bunch; water 150 ml; salt - taste',
+ ['Cut the zucchini into thick rounds.','Cook the turkey mince with the onion in the olive oil, then add the paste and one grated tomato.','Layer zucchini and mince in a dish, finishing with tomato slices.','Add the water and bake at 190°C for 30-35 minutes. Scatter with dill.'],
+ ['Kabakları kalın halka doğrayın.','Hindi kıymasını soğanla zeytinyağında kavurun, salça ve bir rendelenmiş domatesi ekleyin.','Kaba kabak ve kıymayı kat kat dizip domates dilimleriyle bitirin.','Suyu ekleyip 190°C fırında 30-35 dakika pişirin. Dereotu serpin.'])
+];
+export const tags = {
+ 'tr-tavuklu-bulgur-pilavi':'comfort,hearty,warm',
+ 'tr-hindi-sote':'quick,warm',
+ 'tr-hindi-sote-hafif':'mild,warm,herby',
+ 'tr-hindili-firin-musakka':'baked,hearty',
+ 'tr-bulgurlu-hindi-dolmasi':'baked,comfort,herby',
+ 'tr-firinda-sebzeli-tavuk':'baked,herby',
+ 'tr-turlu':'stew,zeytinyagli,warm',
+ 'tr-ispanak-yemegi':'zeytinyagli,quick,warm',
+ 'tr-yesil-mercimek-yemegi':'stew,hearty,comfort',
+ 'tr-nohutlu-ispanak-hafif':'stew,hearty,warm',
+ 'tr-kabak-musakka-hindi':'baked,mild,herby'
+};

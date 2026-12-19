@@ -1,0 +1,7923 @@
+{
+ "recipes": [
+  {
+   "id": "it-minestrone",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Minestrone",
+   "name": {
+    "en": "Minestrone",
+    "tr": "Minestrone Çorbası"
+   },
+   "desc": {
+    "en": "A thick Italian vegetable soup with beans, celery, carrot, zucchini and tomato, finished with olive oil.",
+    "tr": "Fasulye, sap kereviz, havuç, kabak ve domatesle koyu İtalyan sebze çorbası, zeytinyağıyla."
+   },
+   "serves": 6,
+   "prep": 20,
+   "cook": 45,
+   "traits": [],
+   "tags": [
+    "soup",
+    "warm",
+    "hearty",
+    "comfort"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "carrot",
+     2,
+     "pc"
+    ],
+    [
+     "celery",
+     2,
+     "pc"
+    ],
+    [
+     "zucchini",
+     1,
+     "pc"
+    ],
+    [
+     "green-beans",
+     100,
+     "g"
+    ],
+    [
+     "canned-tomato",
+     400,
+     "g"
+    ],
+    [
+     "white-beans",
+     150,
+     "g"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "water",
+     1500,
+     "ml"
+    ],
+    [
+     "basil",
+     0.25,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soak the beans overnight and simmer for 60 minutes until tender, or use ready-cooked beans.",
+     "Soften the chopped onion, carrot and celery in the olive oil for 8 minutes.",
+     "Add the tomatoes, water, diced zucchini and green beans and simmer 25 minutes. Add the beans for the last 10 minutes.",
+     "Season with salt and serve with torn basil and a drizzle of olive oil."
+    ],
+    "tr": [
+     "Fasulyeyi bir gece ıslatıp 60 dakika yumuşayana kadar haşlayın veya haşlanmış fasulye kullanın.",
+     "Doğranmış soğan, havuç ve sap kerevizi zeytinyağında 8 dakika yumuşatın.",
+     "Domates, su, küp kabak ve taze fasulyeyi ekleyip 25 dakika pişirin. Fasulyeyi son 10 dakikada ekleyin.",
+     "Tuzunu ayarlayıp elle koparılmış fesleğen ve zeytinyağıyla servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-pasta-e-ceci",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Pasta e ceci",
+   "name": {
+    "en": "Pasta e Ceci",
+    "tr": "Nohutlu Makarna Çorbası (Pasta e Ceci)"
+   },
+   "desc": {
+    "en": "Roman chickpea and pasta soup with rosemary and garlic, half blended until creamy.",
+    "tr": "Biberiye ve sarımsaklı Roma usulü nohut-makarna çorbası; yarısı kremamsı olana kadar çekilir."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 30,
+   "traits": [],
+   "tags": [
+    "soup",
+    "warm",
+    "hearty",
+    "comfort"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "chickpeas",
+     200,
+     "g"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "rosemary",
+     1,
+     "tsp"
+    ],
+    [
+     "canned-tomato",
+     200,
+     "g"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "pasta",
+     150,
+     "g"
+    ],
+    [
+     "water",
+     1200,
+     "ml"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soak the chickpeas overnight and simmer for about 60 minutes until soft. Keep the cooking water.",
+     "Warm the garlic and rosemary in the olive oil, add the tomatoes and cook 5 minutes.",
+     "Add the chickpeas and 1 litre of cooking water, then blend half of the soup and return it.",
+     "Add the pasta and cook until tender, adding water if needed. Season and finish with olive oil."
+    ],
+    "tr": [
+     "Nohudu bir gece ıslatıp yaklaşık 60 dakika yumuşayana kadar haşlayın. Haşlama suyunu saklayın.",
+     "Sarımsak ve biberiyeyi zeytinyağında ısıtın, domatesi ekleyip 5 dakika pişirin.",
+     "Nohut ve 1 litre haşlama suyunu ekleyin; çorbanın yarısını blenderdan geçirip geri koyun.",
+     "Makarnayı ekleyip yumuşayana kadar pişirin, gerekirse su ekleyin. Tuzlayıp zeytinyağıyla bitirin."
+    ]
+   }
+  },
+  {
+   "id": "it-zuppa-di-lenticchie",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Zuppa di lenticchie",
+   "name": {
+    "en": "Umbrian Lentil Soup",
+    "tr": "Umbria Usulü Mercimek Çorbası"
+   },
+   "desc": {
+    "en": "Small brown lentils simmered with carrot, celery, onion and a little tomato.",
+    "tr": "Havuç, sap kereviz, soğan ve biraz domatesle pişen küçük kahverengi mercimek."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 40,
+   "traits": [],
+   "tags": [
+    "soup",
+    "warm",
+    "hearty"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "brown-lentil",
+     250,
+     "g"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "carrot",
+     1,
+     "pc"
+    ],
+    [
+     "celery",
+     1,
+     "pc"
+    ],
+    [
+     "garlic",
+     1,
+     "clove"
+    ],
+    [
+     "tomato-paste",
+     1,
+     "tbsp"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "water",
+     1300,
+     "ml"
+    ],
+    [
+     "bay-leaf",
+     1,
+     "pc"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Chop the onion, carrot, celery and garlic finely.",
+     "Soften them in the olive oil for 8 minutes, then stir in the tomato paste.",
+     "Add the rinsed lentils, water and bay leaf and simmer for 35 minutes, until soft.",
+     "Season with salt and serve with a thread of olive oil."
+    ],
+    "tr": [
+     "Soğan, havuç, sap kereviz ve sarımsağı ince doğrayın.",
+     "Zeytinyağında 8 dakika yumuşatıp salçayı ekleyin.",
+     "Yıkanmış mercimek, su ve defne yaprağını ekleyip 35 dakika yumuşayana kadar pişirin.",
+     "Tuzunu ayarlayıp üzerine zeytinyağı gezdirerek servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-stracciatella",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Stracciatella alla romana",
+   "name": {
+    "en": "Stracciatella (Egg-drop Soup)",
+    "tr": "Stracciatella (Yumurtalı Çorba)"
+   },
+   "desc": {
+    "en": "Hot broth with eggs, Parmesan and parsley whisked in so they form soft ribbons.",
+    "tr": "Sıcak suya yumurta, parmesan ve maydanoz çırpılarak eklenir; yumuşak şeritler oluşur."
+   },
+   "serves": 4,
+   "prep": 5,
+   "cook": 15,
+   "traits": [],
+   "tags": [
+    "soup",
+    "warm",
+    "mild",
+    "quick"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "chicken-stock",
+     1200,
+     "ml"
+    ],
+    [
+     "egg",
+     3,
+     "pc"
+    ],
+    [
+     "parmesan",
+     40,
+     "g"
+    ],
+    [
+     "parsley",
+     0.25,
+     "bunch"
+    ],
+    [
+     "nutmeg",
+     1,
+     "pinch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Bring the stock to a simmer.",
+     "Beat the eggs with the grated Parmesan, chopped parsley and nutmeg.",
+     "Pour the eggs into the simmering stock while stirring with a fork, and cook for 2 minutes until fully set.",
+     "Season with salt and serve at once."
+    ],
+    "tr": [
+     "Tavuk suyunu kaynama noktasına getirin.",
+     "Yumurtaları rendelenmiş parmesan, kıyılmış maydanoz ve muskatla çırpın.",
+     "Yumurtalı karışımı çatalla karıştırarak kaynayan suya dökün, tamamen pişene kadar 2 dakika pişirin.",
+     "Tuzunu ayarlayıp hemen servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-caprese",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Caprese",
+   "name": {
+    "en": "Caprese Salad",
+    "tr": "Caprese Salatası"
+   },
+   "desc": {
+    "en": "Ripe tomato and fresh mozzarella with basil, olive oil and salt.",
+    "tr": "Olgun domates ve taze mozzarella; fesleğen, zeytinyağı ve tuzla."
+   },
+   "serves": 2,
+   "prep": 10,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "salad",
+    "fresh",
+    "cold"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "tomato",
+     2,
+     "pc",
+     "raw"
+    ],
+    [
+     "mozzarella",
+     1,
+     "pc"
+    ],
+    [
+     "basil",
+     0.25,
+     "bunch"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Slice the tomatoes and mozzarella.",
+     "Arrange them overlapping on a plate with basil leaves.",
+     "Season with salt and dress with olive oil just before serving."
+    ],
+    "tr": [
+     "Domates ve mozzarellayı dilimleyin.",
+     "Fesleğen yapraklarıyla birlikte tabağa üst üste dizin.",
+     "Tuzlayıp servisten hemen önce zeytinyağı gezdirin."
+    ]
+   }
+  },
+  {
+   "id": "it-bruschetta",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Bruschetta al pomodoro",
+   "name": {
+    "en": "Tomato Bruschetta",
+    "tr": "Domatesli Bruschetta"
+   },
+   "desc": {
+    "en": "Toasted sourdough rubbed with garlic and topped with chopped tomato, basil and olive oil.",
+    "tr": "Sarımsakla ovulmuş kızarmış ekşi maya ekmeği; doğranmış domates, fesleğen ve zeytinyağıyla."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 5,
+   "traits": [],
+   "tags": [
+    "fresh",
+    "crispy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "sourdough",
+     4,
+     "pc"
+    ],
+    [
+     "tomato",
+     3,
+     "pc",
+     "raw"
+    ],
+    [
+     "garlic",
+     1,
+     "clove",
+     "raw"
+    ],
+    [
+     "basil",
+     0.25,
+     "bunch"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Dice the tomatoes and mix with torn basil, 2 tbsp olive oil and salt.",
+     "Toast or grill the bread slices.",
+     "Rub each slice lightly with the cut garlic clove.",
+     "Spoon over the tomatoes and drizzle with the rest of the oil."
+    ],
+    "tr": [
+     "Domatesleri küp doğrayıp elle koparılmış fesleğen, 2 yemek kaşığı zeytinyağı ve tuzla karıştırın.",
+     "Ekmek dilimlerini kızartın.",
+     "Her dilimi kesilmiş sarımsakla hafifçe ovun.",
+     "Domatesleri üzerine koyup kalan yağı gezdirin."
+    ]
+   }
+  },
+  {
+   "id": "it-finocchi-arance",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Insalata di finocchi e arance",
+   "name": {
+    "en": "Fennel & Orange Salad",
+    "tr": "Rezene ve Portakal Salatası"
+   },
+   "desc": {
+    "en": "Thinly shaved raw fennel with orange segments, black olives and olive oil, a Sicilian winter salad.",
+    "tr": "İnce dilimlenmiş çiğ rezene, portakal dilimleri, siyah zeytin ve zeytinyağı; bir Sicilya kış salatası."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "salad",
+    "fresh",
+    "tangy",
+    "crunchy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "fennel",
+     2,
+     "pc",
+     "raw"
+    ],
+    [
+     "orange",
+     3,
+     "pc"
+    ],
+    [
+     "olives",
+     40,
+     "g"
+    ],
+    [
+     "red-onion",
+     0.5,
+     "pc",
+     "raw"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Slice the fennel and red onion very thinly.",
+     "Peel the oranges with a knife, removing all the pith, and slice into rounds.",
+     "Arrange the fennel, orange and onion on a plate and scatter with olives.",
+     "Season with salt and dress with olive oil."
+    ],
+    "tr": [
+     "Rezene ve kırmızı soğanı incecik dilimleyin.",
+     "Portakalları bıçakla beyaz zarı tamamen kalacak şekilde soyup halka dilimleyin.",
+     "Rezene, portakal ve soğanı tabağa dizip zeytin serpin.",
+     "Tuzlayıp zeytinyağı gezdirin."
+    ]
+   }
+  },
+  {
+   "id": "it-carciofi-romana",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Carciofi alla romana",
+   "name": {
+    "en": "Roman-style Braised Artichokes",
+    "tr": "Roma Usulü Enginar"
+   },
+   "desc": {
+    "en": "Artichokes braised in olive oil and water with garlic, mint and parsley, until tender.",
+    "tr": "Sarımsak, nane ve maydanozla zeytinyağı ve suda yumuşayana kadar pişen enginar."
+   },
+   "serves": 4,
+   "prep": 25,
+   "cook": 30,
+   "traits": [],
+   "tags": [
+    "soft",
+    "herby"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "artichoke",
+     6,
+     "pc"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "fresh-mint",
+     0.25,
+     "bunch"
+    ],
+    [
+     "parsley",
+     0.25,
+     "bunch"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     5,
+     "tbsp"
+    ],
+    [
+     "water",
+     300,
+     "ml"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Rub the artichoke hearts with lemon.",
+     "Chop the garlic, mint and parsley together with a pinch of salt and press a little into each artichoke.",
+     "Stand them in a snug pot, add the olive oil and water, cover and simmer for 25-30 minutes.",
+     "Serve warm or at room temperature with their juices."
+    ],
+    "tr": [
+     "Enginar çanaklarını limonla ovun.",
+     "Sarımsak, nane ve maydanozu bir tutam tuzla birlikte kıyıp her enginarın içine biraz bastırın.",
+     "Dar bir tencereye dik dizin, zeytinyağı ve suyu ekleyip kapağı kapalı 25-30 dakika pişirin.",
+     "Suyuyla birlikte ılık veya oda sıcaklığında servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-caponata",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Caponata",
+   "name": {
+    "en": "Caponata",
+    "tr": "Caponata"
+   },
+   "desc": {
+    "en": "Sicilian sweet-and-sour aubergine stew with celery, tomato, olives and capers.",
+    "tr": "Sap kereviz, domates, zeytin ve kapariyle Sicilya usulü tatlı-ekşi patlıcan yemeği."
+   },
+   "serves": 6,
+   "prep": 20,
+   "cook": 40,
+   "traits": [],
+   "tags": [
+    "tangy",
+    "sweet",
+    "cold"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "aubergine",
+     2,
+     "pc"
+    ],
+    [
+     "celery",
+     2,
+     "pc"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "canned-tomato",
+     400,
+     "g"
+    ],
+    [
+     "olives",
+     50,
+     "g"
+    ],
+    [
+     "capers",
+     1,
+     "tbsp"
+    ],
+    [
+     "vinegar",
+     3,
+     "tbsp"
+    ],
+    [
+     "sugar",
+     1,
+     "tbsp"
+    ],
+    [
+     "olive-oil",
+     5,
+     "tbsp"
+    ],
+    [
+     "basil",
+     0.25,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Cube the aubergines and cook them in 3 tbsp olive oil until golden. Set aside.",
+     "Soften the onion and sliced celery in the remaining oil for 8 minutes.",
+     "Add the tomatoes, olives and capers and simmer 15 minutes, then the aubergine, vinegar and sugar for 5 minutes more.",
+     "Cool to room temperature and serve with basil."
+    ],
+    "tr": [
+     "Patlıcanları küp doğrayıp 3 yemek kaşığı zeytinyağında altın rengi olana kadar pişirin, kenara alın.",
+     "Soğan ve dilimlenmiş sap kerevizi kalan yağda 8 dakika yumuşatın.",
+     "Domates, zeytin ve kapariyi ekleyip 15 dakika, ardından patlıcan, sirke ve şekeri ekleyip 5 dakika daha pişirin.",
+     "Oda sıcaklığına gelince fesleğenle servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-fagioli-uccelletto",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Fagioli all'uccelletto",
+   "name": {
+    "en": "Tuscan Beans with Sage & Tomato",
+    "tr": "Adaçaylı Domatesli Toskana Fasulyesi"
+   },
+   "desc": {
+    "en": "White beans simmered with garlic, sage and tomato, a Florentine side dish.",
+    "tr": "Sarımsak, adaçayı ve domatesle pişen kuru fasulye; Floransa usulü."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 20,
+   "traits": [],
+   "tags": [
+    "hearty",
+    "herby",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "white-beans",
+     250,
+     "g"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "sage",
+     0.25,
+     "bunch"
+    ],
+    [
+     "canned-tomato",
+     300,
+     "g"
+    ],
+    [
+     "olive-oil",
+     4,
+     "tbsp"
+    ],
+    [
+     "black-pepper",
+     null,
+     "taste"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soak the beans overnight and simmer for about 60 minutes until tender. Drain, keeping a cup of water.",
+     "Warm the garlic and sage leaves gently in the olive oil.",
+     "Add the tomatoes and simmer 8 minutes, then the beans and a splash of their water.",
+     "Cook 10 minutes until thick. Season with salt and pepper."
+    ],
+    "tr": [
+     "Fasulyeyi bir gece ıslatıp yaklaşık 60 dakika yumuşayana kadar haşlayın. Bir bardak suyunu ayırıp süzün.",
+     "Sarımsak ve adaçayı yapraklarını zeytinyağında hafifçe ısıtın.",
+     "Domatesi ekleyip 8 dakika pişirin, ardından fasulye ve biraz haşlama suyunu ekleyin.",
+     "Koyulaşana kadar 10 dakika pişirin. Tuz ve karabiberle tatlandırın."
+    ]
+   }
+  },
+  {
+   "id": "it-peperonata",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Peperonata",
+   "name": {
+    "en": "Peperonata",
+    "tr": "Peperonata"
+   },
+   "desc": {
+    "en": "Sweet peppers and onion stewed slowly in olive oil and tomato.",
+    "tr": "Tatlı biber ve soğanın zeytinyağı ve domatesle ağır ağır pişirilmesi."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 30,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "bell-pepper",
+     4,
+     "pc"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "tomato",
+     2,
+     "pc"
+    ],
+    [
+     "garlic",
+     1,
+     "clove"
+    ],
+    [
+     "olive-oil",
+     4,
+     "tbsp"
+    ],
+    [
+     "basil",
+     0.25,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Cut the peppers into strips and slice the onion.",
+     "Cook them gently in the olive oil with the garlic for 15 minutes.",
+     "Add the chopped tomatoes and salt, cover and simmer 15 minutes, until very soft.",
+     "Serve warm or cold with basil."
+    ],
+    "tr": [
+     "Biberleri şerit, soğanı piyazlık doğrayın.",
+     "Sarımsakla birlikte zeytinyağında hafif ateşte 15 dakika pişirin.",
+     "Doğranmış domates ve tuzu ekleyip kapağı kapalı 15 dakika, iyice yumuşayana kadar pişirin.",
+     "Ilık veya soğuk olarak fesleğenle servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-insalata-farro",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Insalata di farro",
+   "name": {
+    "en": "Farro Salad with Tomato & Herbs",
+    "tr": "Farro Salatası"
+   },
+   "desc": {
+    "en": "Nutty farro with cherry tomatoes, cucumber, basil and parsley in a lemon dressing.",
+    "tr": "Çeri domates, salatalık, fesleğen ve maydanozla fındıksı farro; limonlu sosla."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 30,
+   "traits": [],
+   "tags": [
+    "salad",
+    "fresh",
+    "herby"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "farro",
+     200,
+     "g"
+    ],
+    [
+     "cherry-tomato",
+     200,
+     "g",
+     "raw"
+    ],
+    [
+     "cucumber",
+     1,
+     "pc",
+     "raw"
+    ],
+    [
+     "basil",
+     0.25,
+     "bunch"
+    ],
+    [
+     "parsley",
+     0.25,
+     "bunch"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Simmer the farro in salted water for 25-30 minutes until tender but chewy. Drain and cool.",
+     "Halve the tomatoes and dice the cucumber.",
+     "Toss the farro with the vegetables, chopped herbs, lemon juice, olive oil and salt."
+    ],
+    "tr": [
+     "Farroyu tuzlu suda 25-30 dakika, yumuşak ama dişe gelir olana kadar haşlayın. Süzüp soğutun.",
+     "Domatesleri ikiye bölün, salatalığı küp doğrayın.",
+     "Farroyu sebzeler, kıyılmış yeşillikler, limon suyu, zeytinyağı ve tuzla harmanlayın."
+    ]
+   }
+  },
+  {
+   "id": "it-zucchine-trifolate",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Zucchine trifolate",
+   "name": {
+    "en": "Gentle Zucchini with Parsley",
+    "tr": "Hafif Maydanozlu Kabak"
+   },
+   "desc": {
+    "en": "Zucchini slices cooked slowly in olive oil until soft, with parsley. The classic adds garlic; this mild version leaves it out.",
+    "tr": "Zeytinyağında yumuşayana kadar ağır ağır pişen kabak dilimleri, maydanozla. Klasiğinde sarımsak olur; bu hafif tarifte yoktur."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 15,
+   "traits": [],
+   "tags": [
+    "mild",
+    "herby",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "zucchini",
+     4,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "parsley",
+     0.25,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Slice the zucchini thinly.",
+     "Cook in the olive oil over low heat, covered, for 10 minutes, stirring now and then.",
+     "Uncover and cook 5 minutes more, until soft and lightly golden.",
+     "Season with a little salt and stir in the chopped parsley."
+    ],
+    "tr": [
+     "Kabakları ince dilimleyin.",
+     "Zeytinyağında kısık ateşte, kapağı kapalı, ara ara karıştırarak 10 dakika pişirin.",
+     "Kapağı açıp yumuşayıp hafif kızarana kadar 5 dakika daha pişirin.",
+     "Az tuz ekleyip kıyılmış maydanozu karıştırın."
+    ]
+   }
+  },
+  {
+   "id": "it-arancini",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Arancini",
+   "name": {
+    "en": "Arancini",
+    "tr": "Arancini"
+   },
+   "desc": {
+    "en": "Sicilian fried rice balls with a melting mozzarella centre and a crisp crumb coat.",
+    "tr": "Ortası eriyen mozzarellalı, çıtır galeta kaplı Sicilya usulü kızarmış pirinç topları."
+   },
+   "serves": 8,
+   "prep": 40,
+   "cook": 30,
+   "traits": [
+    "fried"
+   ],
+   "tags": [
+    "crispy",
+    "comfort",
+    "cheesy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "arborio-rice",
+     300,
+     "g"
+    ],
+    [
+     "chicken-stock",
+     900,
+     "ml"
+    ],
+    [
+     "saffron",
+     1,
+     "pinch"
+    ],
+    [
+     "parmesan",
+     40,
+     "g"
+    ],
+    [
+     "mozzarella",
+     1,
+     "pc"
+    ],
+    [
+     "egg",
+     2,
+     "pc"
+    ],
+    [
+     "flour",
+     50,
+     "g"
+    ],
+    [
+     "breadcrumbs",
+     120,
+     "g"
+    ],
+    [
+     "sunflower-oil",
+     600,
+     "ml"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Cook the rice in the stock with the saffron until thick and fully absorbed, about 18 minutes. Stir in the Parmesan, spread on a tray and cool completely.",
+     "Shape into 8 balls, pressing a cube of mozzarella into the middle of each.",
+     "Roll in flour, then beaten egg, then breadcrumbs.",
+     "Fry in hot oil for 4-5 minutes until deep golden. Drain and serve hot."
+    ],
+    "tr": [
+     "Pirinci safranla birlikte et suyunda, suyunu tamamen çekip koyulaşana kadar yaklaşık 18 dakika pişirin. Parmesanı ekleyin, tepsiye yayıp tamamen soğutun.",
+     "8 top yapın, her birinin ortasına bir küp mozzarella yerleştirin.",
+     "Önce una, sonra çırpılmış yumurtaya, sonra galeta ununa bulayın.",
+     "Kızgın yağda 4-5 dakika koyu altın rengi olana kadar kızartın. Süzüp sıcak servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-aglio-olio",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Spaghetti aglio, olio e peperoncino",
+   "name": {
+    "en": "Spaghetti with Garlic, Oil & Chilli",
+    "tr": "Sarımsaklı Zeytinyağlı Spagetti"
+   },
+   "desc": {
+    "en": "Spaghetti tossed with garlic gently warmed in olive oil, chilli flakes and parsley.",
+    "tr": "Zeytinyağında hafifçe ısıtılmış sarımsak, acı pul biber ve maydanozla harmanlanan spagetti."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 12,
+   "traits": [],
+   "tags": [
+    "quick",
+    "spicy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "pasta",
+     200,
+     "g"
+    ],
+    [
+     "garlic",
+     3,
+     "clove"
+    ],
+    [
+     "chili-flakes",
+     0.5,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     4,
+     "tbsp"
+    ],
+    [
+     "parsley",
+     0.25,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Boil the pasta in well-salted water until al dente. Keep a cup of the pasta water.",
+     "Meanwhile warm the sliced garlic and chilli in the olive oil over low heat until the garlic is pale gold.",
+     "Toss the drained pasta in the pan with a splash of pasta water until glossy.",
+     "Add the chopped parsley and serve at once."
+    ],
+    "tr": [
+     "Makarnayı bol tuzlu suda al dente haşlayın. Bir bardak haşlama suyunu ayırın.",
+     "Bu arada dilimlenmiş sarımsak ve pul biberi zeytinyağında kısık ateşte sarımsak açık altın rengi olana kadar ısıtın.",
+     "Süzülmüş makarnayı biraz haşlama suyuyla tavada parlayana kadar harmanlayın.",
+     "Kıyılmış maydanozu ekleyip hemen servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-pasta-norma",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Pasta alla Norma",
+   "name": {
+    "en": "Pasta alla Norma",
+    "tr": "Pasta alla Norma"
+   },
+   "desc": {
+    "en": "Sicilian pasta with fried aubergine, tomato sauce, basil and salted ricotta.",
+    "tr": "Kızarmış patlıcan, domates sosu, fesleğen ve ricottayla Sicilya usulü makarna."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 30,
+   "traits": [
+    "fried"
+   ],
+   "tags": [
+    "comfort",
+    "hearty"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "pasta",
+     350,
+     "g"
+    ],
+    [
+     "aubergine",
+     2,
+     "pc"
+    ],
+    [
+     "canned-tomato",
+     400,
+     "g"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "basil",
+     0.5,
+     "bunch"
+    ],
+    [
+     "sunflower-oil",
+     200,
+     "ml"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "ricotta",
+     100,
+     "g"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Cube the aubergine, fry in hot oil until golden and drain.",
+     "Cook the garlic in the olive oil, add the tomatoes and simmer 15 minutes. Season.",
+     "Boil the pasta until al dente and toss with the sauce and most of the aubergine.",
+     "Serve topped with the remaining aubergine, crumbled ricotta and basil."
+    ],
+    "tr": [
+     "Patlıcanı küp doğrayıp kızgın yağda altın rengi olana kadar kızartın, süzün.",
+     "Sarımsağı zeytinyağında çevirin, domatesi ekleyip 15 dakika pişirin. Tuzlayın.",
+     "Makarnayı al dente haşlayıp sos ve patlıcanın çoğuyla harmanlayın.",
+     "Üzerine kalan patlıcan, ufalanmış ricotta ve fesleğenle servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-pasta-integrale-broccoli",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Pasta integrale con broccoli",
+   "name": {
+    "en": "Whole-wheat Pasta with Broccoli & Chilli",
+    "tr": "Brokolili Tam Buğday Makarna"
+   },
+   "desc": {
+    "en": "Whole-wheat pasta cooked with broccoli in the same pot, tossed with garlic, chilli and olive oil. A Puglian home dish.",
+    "tr": "Brokoliyle aynı tencerede pişen tam buğday makarna; sarımsak, pul biber ve zeytinyağıyla. Puglia ev yemeği."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 15,
+   "traits": [],
+   "tags": [
+    "quick",
+    "hearty",
+    "spicy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "whole-wheat-pasta",
+     300,
+     "g"
+    ],
+    [
+     "broccoli",
+     400,
+     "g"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "chili-flakes",
+     0.5,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     4,
+     "tbsp"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Cut the broccoli into small florets.",
+     "Boil the pasta in salted water, adding the broccoli for the last 5 minutes.",
+     "Warm the garlic and chilli in the olive oil, then add the drained pasta and broccoli with a splash of cooking water.",
+     "Toss until the broccoli breaks up into a sauce. Finish with lemon zest."
+    ],
+    "tr": [
+     "Brokoliyi küçük çiçeklere ayırın.",
+     "Makarnayı tuzlu suda haşlayın, son 5 dakikada brokoliyi ekleyin.",
+     "Sarımsak ve pul biberi zeytinyağında ısıtın, süzülmüş makarna ve brokoliyi biraz haşlama suyuyla ekleyin.",
+     "Brokoli dağılıp sosa dönene kadar harmanlayın. Limon kabuğu rendesiyle bitirin."
+    ]
+   }
+  },
+  {
+   "id": "it-lasagne",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Lasagne alla bolognese",
+   "name": {
+    "en": "Lasagne Bolognese",
+    "tr": "Bolonez Lazanya"
+   },
+   "desc": {
+    "en": "Layers of pasta, slow-cooked beef ragù, béchamel and Parmesan, baked until bubbling.",
+    "tr": "Makarna yaprakları, ağır ateşte pişmiş dana ragu, beşamel ve parmesan; fokurdayana kadar fırınlanır."
+   },
+   "serves": 8,
+   "prep": 40,
+   "cook": 150,
+   "traits": [],
+   "tags": [
+    "baked",
+    "comfort",
+    "hearty",
+    "cheesy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "beef-mince",
+     600,
+     "g"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "carrot",
+     1,
+     "pc"
+    ],
+    [
+     "celery",
+     1,
+     "pc"
+    ],
+    [
+     "canned-tomato",
+     800,
+     "g"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "pasta",
+     300,
+     "g"
+    ],
+    [
+     "butter",
+     60,
+     "g"
+    ],
+    [
+     "flour",
+     60,
+     "g"
+    ],
+    [
+     "milk",
+     800,
+     "ml"
+    ],
+    [
+     "nutmeg",
+     1,
+     "pinch"
+    ],
+    [
+     "parmesan",
+     80,
+     "g"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soften the finely chopped onion, carrot and celery in the olive oil, brown the mince, add the tomatoes and simmer for 90 minutes.",
+     "Make the béchamel: cook the flour in the butter, whisk in the milk until thick and season with nutmeg and salt.",
+     "Layer ragù, lasagne sheets, béchamel and Parmesan in a dish, four times over, ending with béchamel and Parmesan.",
+     "Bake at 190°C for 40 minutes. Rest 15 minutes before cutting."
+    ],
+    "tr": [
+     "İnce doğranmış soğan, havuç ve sap kerevizi zeytinyağında yumuşatın, kıymayı kavurun, domatesi ekleyip 90 dakika pişirin.",
+     "Beşamel yapın: unu tereyağında kavurun, sütü çırparak koyulaştırın, muskat ve tuz ekleyin.",
+     "Fırın kabına ragu, lazanya yaprağı, beşamel ve parmesanı dört kat halinde dizin; beşamel ve parmesanla bitirin.",
+     "190°C fırında 40 dakika pişirin. Kesmeden önce 15 dakika dinlendirin."
+    ]
+   }
+  },
+  {
+   "id": "it-risotto-funghi",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Risotto ai funghi",
+   "name": {
+    "en": "Mushroom Risotto",
+    "tr": "Mantarlı Risotto"
+   },
+   "desc": {
+    "en": "Creamy risotto stirred with mushrooms, stock, butter and Parmesan.",
+    "tr": "Mantar, et suyu, tereyağı ve parmesanla karıştırılarak pişen kremamsı risotto."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 25,
+   "traits": [],
+   "tags": [
+    "creamy",
+    "comfort",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "arborio-rice",
+     300,
+     "g"
+    ],
+    [
+     "mushroom",
+     300,
+     "g"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "chicken-stock",
+     1100,
+     "ml"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "butter",
+     30,
+     "g"
+    ],
+    [
+     "parmesan",
+     50,
+     "g"
+    ],
+    [
+     "parsley",
+     0.25,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Sauté the sliced mushrooms in half the olive oil until golden; set aside. Keep the stock hot.",
+     "Soften the chopped onion in the rest of the oil, add the rice and stir for 2 minutes.",
+     "Add the stock a ladle at a time, stirring, until the rice is creamy and just tender, about 18 minutes.",
+     "Stir in the mushrooms, butter and Parmesan off the heat. Rest 2 minutes and serve with parsley."
+    ],
+    "tr": [
+     "Dilimlenmiş mantarları zeytinyağının yarısında altın rengi olana kadar soteleyip kenara alın. Et suyunu sıcak tutun.",
+     "Doğranmış soğanı kalan yağda yumuşatın, pirinci ekleyip 2 dakika çevirin.",
+     "Et suyunu kepçe kepçe ekleyip karıştırarak, pirinç kremamsı ve tam kıvamında olana kadar yaklaşık 18 dakika pişirin.",
+     "Ocaktan alıp mantar, tereyağı ve parmesanı karıştırın. 2 dakika dinlendirip maydanozla servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-pollo-cacciatora",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Pollo alla cacciatora",
+   "name": {
+    "en": "Chicken Cacciatora",
+    "tr": "Avcı Usulü Tavuk (Cacciatora)"
+   },
+   "desc": {
+    "en": "Chicken braised \"hunter style\" with tomato, peppers, olives, rosemary and garlic.",
+    "tr": "Domates, biber, zeytin, biberiye ve sarımsakla \"avcı usulü\" pişen tavuk."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 45,
+   "traits": [],
+   "tags": [
+    "stew",
+    "hearty",
+    "herby"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "chicken-thigh",
+     800,
+     "g"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "bell-pepper",
+     2,
+     "pc"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "canned-tomato",
+     400,
+     "g"
+    ],
+    [
+     "olives",
+     50,
+     "g"
+    ],
+    [
+     "rosemary",
+     1,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Brown the chicken in the olive oil on both sides and set aside.",
+     "Cook the sliced onion, peppers and garlic in the same pan for 6 minutes.",
+     "Add the tomatoes, rosemary and olives, return the chicken, cover and simmer 35 minutes.",
+     "Season with salt and serve."
+    ],
+    "tr": [
+     "Tavuğu zeytinyağında iki yüzünü kızartıp kenara alın.",
+     "Aynı tavada dilimlenmiş soğan, biber ve sarımsağı 6 dakika pişirin.",
+     "Domates, biberiye ve zeytini ekleyin, tavuğu geri koyup kapağı kapalı 35 dakika pişirin.",
+     "Tuzunu ayarlayıp servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-pollo-limone",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Pollo al limone e rosmarino",
+   "name": {
+    "en": "Roast Chicken with Lemon & Rosemary",
+    "tr": "Limonlu Biberiyeli Fırın Tavuk"
+   },
+   "desc": {
+    "en": "Chicken pieces roasted with lemon, rosemary, garlic and olive oil.",
+    "tr": "Limon, biberiye, sarımsak ve zeytinyağıyla fırınlanan tavuk parçaları."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 40,
+   "traits": [],
+   "tags": [
+    "baked",
+    "herby",
+    "tangy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "chicken-thigh",
+     800,
+     "g"
+    ],
+    [
+     "lemon",
+     2,
+     "pc"
+    ],
+    [
+     "rosemary",
+     1,
+     "tbsp"
+    ],
+    [
+     "garlic",
+     3,
+     "clove"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Heat the oven to 200°C.",
+     "Toss the chicken with the olive oil, juice of one lemon, rosemary, crushed garlic and salt.",
+     "Spread in a dish with the second lemon cut into wedges.",
+     "Roast for 40 minutes, until golden and cooked through."
+    ],
+    "tr": [
+     "Fırını 200°C'ye ısıtın.",
+     "Tavuğu zeytinyağı, bir limonun suyu, biberiye, ezilmiş sarımsak ve tuzla harmanlayın.",
+     "İkinci limonu dilimleyip birlikte kaba yayın.",
+     "Altın rengi olup iyice pişene kadar 40 dakika pişirin."
+    ]
+   }
+  },
+  {
+   "id": "it-orata-acqua-pazza",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Orata all'acqua pazza",
+   "name": {
+    "en": "Sea Bream in \"Crazy Water\"",
+    "tr": "\"Deli Su\"da Çipura (Acqua Pazza)"
+   },
+   "desc": {
+    "en": "Sea bream poached in a light broth of cherry tomatoes, garlic, parsley and olive oil, Amalfi style.",
+    "tr": "Çeri domates, sarımsak, maydanoz ve zeytinyağlı hafif suda pişen çipura, Amalfi usulü."
+   },
+   "serves": 2,
+   "prep": 10,
+   "cook": 20,
+   "traits": [],
+   "tags": [
+    "light",
+    "herby",
+    "soup"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "sea-bream",
+     2,
+     "pc"
+    ],
+    [
+     "cherry-tomato",
+     250,
+     "g"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "parsley",
+     0.5,
+     "bunch"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "water",
+     250,
+     "ml"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Warm the garlic in the olive oil in a wide pan, add the halved tomatoes and cook 3 minutes.",
+     "Add the water and half the parsley and bring to a simmer.",
+     "Lay in the fish, cover and poach gently for 8-10 minutes, spooning the broth over.",
+     "Season, scatter with the rest of the parsley and serve with the broth."
+    ],
+    "tr": [
+     "Geniş tavada sarımsağı zeytinyağında ısıtın, ikiye bölünmüş domatesleri ekleyip 3 dakika pişirin.",
+     "Su ve maydanozun yarısını ekleyip kaynatın.",
+     "Balığı yerleştirin, kapağı kapalı hafif ateşte suyunu üzerine gezdirerek 8-10 dakika pişirin.",
+     "Tuzlayıp kalan maydanozu serpin ve suyuyla servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-branzino-cartoccio",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Branzino al cartoccio",
+   "name": {
+    "en": "Sea Bass in a Parcel with Lemon & Herbs",
+    "tr": "Kağıtta Limonlu Levrek"
+   },
+   "desc": {
+    "en": "Sea bass baked sealed in paper with lemon, parsley and a little olive oil. No garlic or pepper, very gentle.",
+    "tr": "Limon, maydanoz ve biraz zeytinyağıyla kağıtta pişen levrek. Sarımsaksız, biberiz, çok hafif."
+   },
+   "serves": 2,
+   "prep": 10,
+   "cook": 20,
+   "traits": [],
+   "tags": [
+    "steamed",
+    "baked",
+    "mild",
+    "herby"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "sea-bass",
+     2,
+     "pc"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "parsley",
+     0.25,
+     "bunch"
+    ],
+    [
+     "zucchini",
+     1,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     1,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Heat the oven to 200°C. Slice the zucchini very thinly.",
+     "Place each fillet on baking paper on a bed of zucchini with lemon slices and parsley.",
+     "Drizzle with olive oil, season lightly and fold the paper into a sealed parcel.",
+     "Bake for 18-20 minutes, until the fish flakes."
+    ],
+    "tr": [
+     "Fırını 200°C'ye ısıtın. Kabağı incecik dilimleyin.",
+     "Her filetoyu yağlı kağıtta kabak yatağına limon dilimleri ve maydanozla koyun.",
+     "Zeytinyağı gezdirip az tuz serpin, kağıdı kapalı paket yapın.",
+     "Balık kolayca ayrılana kadar 18-20 dakika pişirin."
+    ]
+   }
+  },
+  {
+   "id": "it-polpette-sugo",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Polpette al sugo",
+   "name": {
+    "en": "Meatballs in Tomato Sauce",
+    "tr": "Domates Soslu İtalyan Köfte"
+   },
+   "desc": {
+    "en": "Tender beef meatballs with Parmesan and parsley, simmered in tomato sauce.",
+    "tr": "Parmesan ve maydanozlu yumuşak dana köfteler, domates sosunda pişer."
+   },
+   "serves": 4,
+   "prep": 25,
+   "cook": 40,
+   "traits": [],
+   "tags": [
+    "comfort",
+    "hearty"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "beef-mince",
+     500,
+     "g"
+    ],
+    [
+     "bread",
+     50,
+     "g"
+    ],
+    [
+     "milk",
+     60,
+     "ml"
+    ],
+    [
+     "egg",
+     1,
+     "pc"
+    ],
+    [
+     "parmesan",
+     40,
+     "g"
+    ],
+    [
+     "parsley",
+     0.25,
+     "bunch"
+    ],
+    [
+     "garlic",
+     1,
+     "clove"
+    ],
+    [
+     "canned-tomato",
+     700,
+     "g"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "basil",
+     0.25,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soak the bread in the milk, squeeze and mix with the mince, egg, Parmesan, chopped parsley, crushed garlic and salt.",
+     "Roll into 20 walnut-sized balls.",
+     "Brown them lightly in the olive oil, then add the tomatoes and basil.",
+     "Cover and simmer for 30 minutes, turning once."
+    ],
+    "tr": [
+     "Ekmeği sütte ıslatıp sıkın; kıyma, yumurta, parmesan, kıyılmış maydanoz, ezilmiş sarımsak ve tuzla yoğurun.",
+     "Ceviz büyüklüğünde 20 köfte yapın.",
+     "Zeytinyağında hafifçe kızartın, sonra domates ve fesleğeni ekleyin.",
+     "Kapağı kapalı, bir kez çevirerek 30 dakika pişirin."
+    ]
+   }
+  },
+  {
+   "id": "it-involtini-tacchino",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Involtini di tacchino",
+   "name": {
+    "en": "Turkey Involtini with Spinach",
+    "tr": "Ispanaklı Hindi Rulo (Involtini)"
+   },
+   "desc": {
+    "en": "Thin turkey slices rolled around spinach and ricotta, simmered in a little tomato.",
+    "tr": "Ispanak ve ricottayla sarılan ince hindi dilimleri, biraz domatesle pişer."
+   },
+   "serves": 4,
+   "prep": 20,
+   "cook": 25,
+   "traits": [],
+   "tags": [
+    "comfort",
+    "herby"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "turkey-breast",
+     500,
+     "g"
+    ],
+    [
+     "spinach",
+     200,
+     "g"
+    ],
+    [
+     "ricotta",
+     100,
+     "g"
+    ],
+    [
+     "canned-tomato",
+     300,
+     "g"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "sage",
+     0.25,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Wilt the spinach, squeeze dry, chop and mix with the ricotta and a pinch of salt.",
+     "Pound the turkey into 8 thin slices, spread with the filling, roll up and secure with a toothpick.",
+     "Brown the rolls in the olive oil with the sage.",
+     "Add the tomatoes, cover and simmer 15 minutes."
+    ],
+    "tr": [
+     "Ispanağı söndürün, suyunu sıkıp doğrayın ve ricotta ve bir tutam tuzla karıştırın.",
+     "Hindiyi 8 ince dilim olacak şekilde dövün, içi sürüp sarın ve kürdanla tutturun.",
+     "Ruloları adaçayıyla zeytinyağında kızartın.",
+     "Domatesi ekleyip kapağı kapalı 15 dakika pişirin."
+    ]
+   }
+  },
+  {
+   "id": "it-farrotto-verdure",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Farrotto alle verdure",
+   "name": {
+    "en": "Farro \"Risotto\" with Vegetables",
+    "tr": "Sebzeli Farro Risotto"
+   },
+   "desc": {
+    "en": "Farro cooked like a risotto with zucchini, peas and leek, finished with olive oil and lemon.",
+    "tr": "Kabak, bezelye ve pırasayla risotto gibi pişen farro; zeytinyağı ve limonla."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 35,
+   "traits": [],
+   "tags": [
+    "creamy",
+    "herby",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "farro",
+     300,
+     "g"
+    ],
+    [
+     "leek",
+     1,
+     "pc"
+    ],
+    [
+     "zucchini",
+     1,
+     "pc"
+    ],
+    [
+     "peas",
+     150,
+     "g"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "water",
+     1100,
+     "ml"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "parsley",
+     0.25,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soften the sliced leek in the olive oil, add the farro and stir 2 minutes.",
+     "Add the hot water a ladle at a time, stirring often, for 25 minutes.",
+     "Add the diced zucchini and peas and cook 8 minutes more, until the farro is tender.",
+     "Season and finish with lemon zest, juice and parsley."
+    ],
+    "tr": [
+     "Dilimlenmiş pırasayı zeytinyağında yumuşatın, farroyu ekleyip 2 dakika çevirin.",
+     "Sıcak suyu kepçe kepçe ekleyip sık sık karıştırarak 25 dakika pişirin.",
+     "Küp kabak ve bezelyeyi ekleyip farro yumuşayana kadar 8 dakika daha pişirin.",
+     "Tuzlayıp limon kabuğu, limon suyu ve maydanozla bitirin."
+    ]
+   }
+  },
+  {
+   "id": "it-polenta-funghi",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Polenta con funghi",
+   "name": {
+    "en": "Soft Polenta with Mushrooms",
+    "tr": "Mantarlı Polenta"
+   },
+   "desc": {
+    "en": "Creamy polenta topped with mushrooms sautéed with garlic and thyme.",
+    "tr": "Sarımsak ve kekikle sotelenmiş mantarlı kremamsı polenta."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 30,
+   "traits": [],
+   "tags": [
+    "comfort",
+    "creamy",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "polenta",
+     200,
+     "g"
+    ],
+    [
+     "water",
+     1000,
+     "ml"
+    ],
+    [
+     "mushroom",
+     400,
+     "g"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "thyme",
+     0.5,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "parmesan",
+     40,
+     "g"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Bring the salted water to the boil and whisk in the polenta. Cook on low heat, stirring often, for 25-30 minutes.",
+     "Sauté the sliced mushrooms in the olive oil until golden, adding the garlic and thyme at the end.",
+     "Stir the Parmesan into the polenta.",
+     "Spoon the polenta into bowls and top with the mushrooms."
+    ],
+    "tr": [
+     "Tuzlu suyu kaynatıp polentayı çırparak ekleyin. Kısık ateşte sık sık karıştırarak 25-30 dakika pişirin.",
+     "Dilimlenmiş mantarları zeytinyağında altın rengi olana kadar soteleyin, sonda sarımsak ve kekiği ekleyin.",
+     "Parmesanı polentaya karıştırın.",
+     "Polentayı kaselere koyup üzerine mantarları yerleştirin."
+    ]
+   }
+  },
+  {
+   "id": "it-parmigiana",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Parmigiana di melanzane",
+   "name": {
+    "en": "Aubergine Parmigiana",
+    "tr": "Patlıcan Parmigiana"
+   },
+   "desc": {
+    "en": "Fried aubergine slices layered with tomato sauce, mozzarella, basil and Parmesan, baked until golden.",
+    "tr": "Kızarmış patlıcan dilimleri domates sosu, mozzarella, fesleğen ve parmesanla kat kat dizilip fırınlanır."
+   },
+   "serves": 6,
+   "prep": 30,
+   "cook": 45,
+   "traits": [
+    "fried"
+   ],
+   "tags": [
+    "baked",
+    "cheesy",
+    "comfort"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "aubergine",
+     3,
+     "pc"
+    ],
+    [
+     "sunflower-oil",
+     300,
+     "ml"
+    ],
+    [
+     "canned-tomato",
+     700,
+     "g"
+    ],
+    [
+     "garlic",
+     1,
+     "clove"
+    ],
+    [
+     "olive-oil",
+     1,
+     "tbsp"
+    ],
+    [
+     "mozzarella",
+     2,
+     "pc"
+    ],
+    [
+     "parmesan",
+     80,
+     "g"
+    ],
+    [
+     "basil",
+     0.5,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Slice the aubergines lengthwise, salt for 20 minutes, dry and fry until golden.",
+     "Simmer the tomatoes with the garlic and olive oil for 15 minutes.",
+     "Layer sauce, aubergine, torn mozzarella, basil and Parmesan in a dish, ending with sauce and Parmesan.",
+     "Bake at 190°C for 30 minutes. Rest 15 minutes before serving."
+    ],
+    "tr": [
+     "Patlıcanları boyuna dilimleyip 20 dakika tuzlayın, kurulayıp altın rengi olana kadar kızartın.",
+     "Domatesi sarımsak ve zeytinyağıyla 15 dakika pişirin.",
+     "Kaba sos, patlıcan, elle koparılmış mozzarella, fesleğen ve parmesanı kat kat dizin; sos ve parmesanla bitirin.",
+     "190°C fırında 30 dakika pişirin. Servisten önce 15 dakika dinlendirin."
+    ]
+   }
+  },
+  {
+   "id": "it-pesce-spada",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Pesce spada alla siciliana",
+   "name": {
+    "en": "Sicilian Swordfish with Tomato, Olives & Capers",
+    "tr": "Sicilya Usulü Kılıç Balığı"
+   },
+   "desc": {
+    "en": "Swordfish steaks cooked quickly in a sauce of cherry tomatoes, olives, capers and oregano.",
+    "tr": "Çeri domates, zeytin, kapari ve kekikli sosta hızla pişen kılıç balığı dilimleri."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 15,
+   "traits": [],
+   "tags": [
+    "quick",
+    "tangy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "swordfish",
+     4,
+     "pc"
+    ],
+    [
+     "cherry-tomato",
+     300,
+     "g"
+    ],
+    [
+     "olives",
+     40,
+     "g"
+    ],
+    [
+     "capers",
+     1,
+     "tbsp"
+    ],
+    [
+     "oregano",
+     1,
+     "tsp"
+    ],
+    [
+     "garlic",
+     1,
+     "clove"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Cook the garlic in the olive oil for 1 minute, add the halved tomatoes and cook 5 minutes.",
+     "Add the olives, capers and oregano.",
+     "Lay the swordfish in the sauce, cover and cook 4 minutes per side.",
+     "Season lightly and serve with the sauce."
+    ],
+    "tr": [
+     "Sarımsağı zeytinyağında 1 dakika çevirin, ikiye bölünmüş domatesleri ekleyip 5 dakika pişirin.",
+     "Zeytin, kapari ve kekiği ekleyin.",
+     "Balığı sosa yerleştirin, kapağı kapalı her yüzünü 4 dakika pişirin.",
+     "Az tuz ekleyip sosuyla servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-tiramisu",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Tiramisù",
+   "name": {
+    "en": "Tiramisù",
+    "tr": "Tiramisu"
+   },
+   "desc": {
+    "en": "Coffee-soaked ladyfingers layered with mascarpone cream and dusted with cocoa. Made with cooked eggs.",
+    "tr": "Kahveye batırılmış kedi dili bisküviler mascarpone kremasıyla kat kat dizilir, kakao serpilir. Yumurtalar pişirilerek yapılır."
+   },
+   "serves": 8,
+   "prep": 30,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "creamy",
+    "cold"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "egg",
+     3,
+     "pc"
+    ],
+    [
+     "sugar",
+     90,
+     "g"
+    ],
+    [
+     "mascarpone",
+     400,
+     "g"
+    ],
+    [
+     "ladyfingers",
+     250,
+     "g"
+    ],
+    [
+     "espresso",
+     300,
+     "ml"
+    ],
+    [
+     "cocoa",
+     2,
+     "tbsp"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Whisk the egg yolks and sugar in a bowl over simmering water until thick and hot to the touch (about 70°C). Cool.",
+     "Beat in the mascarpone until smooth.",
+     "Dip the ladyfingers quickly in the coffee and layer them with the cream in a dish, two layers of each.",
+     "Chill for at least 6 hours and dust with cocoa before serving."
+    ],
+    "tr": [
+     "Yumurta sarılarını şekerle kaynayan su üzerindeki bir kapta koyulaşıp ele sıcak gelene kadar (yaklaşık 70°C) çırpın. Soğutun.",
+     "Mascarponeyi ekleyip pürüzsüz olana kadar çırpın.",
+     "Bisküvileri kahveye hızla batırıp kremayla birlikte kaba ikişer kat dizin.",
+     "En az 6 saat soğutun, servisten önce kakao serpin."
+    ]
+   },
+   "notes": {
+    "en": "The yolks are heated so the cream contains no raw egg.",
+    "tr": "Sarılar ısıtıldığı için kremada çiğ yumurta yoktur."
+   }
+  },
+  {
+   "id": "it-panna-cotta-yogurt",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Panna cotta allo yogurt",
+   "name": {
+    "en": "Yogurt Panna Cotta with Berries",
+    "tr": "Yoğurtlu Panna Cotta"
+   },
+   "desc": {
+    "en": "A light panna cotta made with yogurt instead of cream, set with gelatine and served with blueberries.",
+    "tr": "Krema yerine yoğurtla yapılan, jelatinle donan hafif panna cotta; yaban mersiniyle."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 5,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "creamy",
+    "cold",
+    "fruity"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "yogurt",
+     400,
+     "g"
+    ],
+    [
+     "milk",
+     150,
+     "ml"
+    ],
+    [
+     "sugar",
+     50,
+     "g"
+    ],
+    [
+     "gelatin",
+     3,
+     "pc"
+    ],
+    [
+     "vanilla",
+     1,
+     "tsp"
+    ],
+    [
+     "blueberries",
+     120,
+     "g"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soak the gelatine in cold water for 5 minutes.",
+     "Warm the milk with the sugar until it dissolves, then stir in the squeezed gelatine until melted.",
+     "Whisk the warm milk into the yogurt with the vanilla and pour into 4 glasses.",
+     "Chill for 4 hours and top with blueberries."
+    ],
+    "tr": [
+     "Jelatini soğuk suda 5 dakika bekletin.",
+     "Sütü şekerle şeker eriyene kadar ısıtın, sıkılmış jelatini ekleyip eritin.",
+     "Ilık sütü vanilyayla yoğurda çırparak ekleyin ve 4 bardağa paylaştırın.",
+     "4 saat soğutup yaban mersiniyle servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-macedonia",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Macedonia di frutta",
+   "name": {
+    "en": "Macedonia (Italian Fruit Salad)",
+    "tr": "Macedonia (İtalyan Meyve Salatası)"
+   },
+   "desc": {
+    "en": "Strawberries, blueberries, kiwi and a little apple with lemon and mint. Low-sugar fruit only, no added sugar.",
+    "tr": "Limon ve naneyle çilek, yaban mersini, kivi ve biraz elma. Yalnızca az şekerli meyveler, şeker eklenmez."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "fresh",
+    "fruity",
+    "cold"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "strawberries",
+     200,
+     "g"
+    ],
+    [
+     "blueberries",
+     100,
+     "g"
+    ],
+    [
+     "kiwi",
+     2,
+     "pc"
+    ],
+    [
+     "apple",
+     0.5,
+     "pc"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "water",
+     2,
+     "tbsp"
+    ],
+    [
+     "fresh-mint",
+     0.1,
+     "bunch"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Quarter the strawberries, peel and dice the kiwi and dice the apple.",
+     "Mix the juice of half the lemon with the water and pour over the fruit with the blueberries.",
+     "Toss gently, chill for 20 minutes and serve with mint."
+    ],
+    "tr": [
+     "Çilekleri dörde bölün, kiviyi soyup küp doğrayın, elmayı küp doğrayın.",
+     "Yarım limonun suyunu suyla karıştırıp yaban mersiniyle birlikte meyvelerin üzerine dökün.",
+     "Hafifçe karıştırın, 20 dakika soğutup naneyle servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-fragole-balsamico",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Fragole all'aceto balsamico",
+   "name": {
+    "en": "Strawberries with Balsamic & Black Pepper",
+    "tr": "Balzamikli Çilek"
+   },
+   "desc": {
+    "en": "Ripe strawberries tossed with a few drops of balsamic vinegar and black pepper. No added sugar.",
+    "tr": "Birkaç damla balzamik sirke ve karabiberle harmanlanan olgun çilekler. Şeker eklenmez."
+   },
+   "serves": 2,
+   "prep": 10,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "fresh",
+    "fruity",
+    "tangy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "strawberries",
+     300,
+     "g"
+    ],
+    [
+     "balsamic",
+     1,
+     "tbsp"
+    ],
+    [
+     "black-pepper",
+     1,
+     "pinch"
+    ],
+    [
+     "fresh-mint",
+     0.1,
+     "bunch"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Halve the strawberries.",
+     "Toss with the balsamic and a pinch of black pepper.",
+     "Leave for 15 minutes and serve with mint."
+    ],
+    "tr": [
+     "Çilekleri ikiye bölün.",
+     "Balzamik sirke ve bir tutam karabiberle harmanlayın.",
+     "15 dakika bekletip naneyle servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-torta-caprese",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Torta caprese",
+   "name": {
+    "en": "Torta Caprese (Chocolate Almond Cake)",
+    "tr": "Torta Caprese (Çikolatalı Bademli Kek)"
+   },
+   "desc": {
+    "en": "A dense, flourless chocolate and almond cake from Capri.",
+    "tr": "Capri'den yoğun, unsuz çikolatalı bademli kek."
+   },
+   "serves": 10,
+   "prep": 20,
+   "cook": 40,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "baked"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "dark-chocolate",
+     200,
+     "g"
+    ],
+    [
+     "butter",
+     150,
+     "g"
+    ],
+    [
+     "sugar",
+     150,
+     "g"
+    ],
+    [
+     "egg",
+     4,
+     "pc"
+    ],
+    [
+     "almond-flour",
+     200,
+     "g"
+    ],
+    [
+     "cocoa",
+     1,
+     "tbsp"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Heat the oven to 170°C and line a 22 cm tin.",
+     "Melt the chocolate with the butter and cool slightly.",
+     "Beat the eggs with the sugar until pale, fold in the chocolate, then the almond flour.",
+     "Bake for 35-40 minutes. Cool and dust with cocoa."
+    ],
+    "tr": [
+     "Fırını 170°C'ye ısıtıp 22 cm kalıba kağıt serin.",
+     "Çikolatayı tereyağıyla eritip biraz soğutun.",
+     "Yumurtaları şekerle ağarana kadar çırpın, çikolatayı, sonra badem ununu katın.",
+     "35-40 dakika pişirin. Soğutup kakao serpin."
+    ]
+   }
+  },
+  {
+   "id": "it-pesche-forno",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Pesche al forno",
+   "name": {
+    "en": "Baked Peaches with Almonds",
+    "tr": "Bademli Fırın Şeftali"
+   },
+   "desc": {
+    "en": "Peach halves baked until soft with a crumble of almonds and lemon zest. No added sugar.",
+    "tr": "Badem ve limon kabuğu serpilip yumuşayana kadar fırınlanan yarım şeftaliler. Şeker eklenmez."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 25,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "baked",
+    "fruity",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "peach",
+     4,
+     "pc"
+    ],
+    [
+     "almonds",
+     40,
+     "g"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "ricotta",
+     120,
+     "g"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Heat the oven to 180°C. Halve and stone the peaches.",
+     "Chop the almonds and mix with lemon zest.",
+     "Place the peaches cut side up in a dish, fill with the almonds and add a splash of water.",
+     "Bake for 20-25 minutes and serve warm with a spoon of ricotta."
+    ],
+    "tr": [
+     "Fırını 180°C'ye ısıtın. Şeftalileri ikiye bölüp çekirdeklerini çıkarın.",
+     "Bademi doğrayıp limon kabuğu rendesiyle karıştırın.",
+     "Şeftalileri kesik yüzleri üstte kaba dizin, içlerini bademle doldurup biraz su ekleyin.",
+     "20-25 dakika pişirip ılık olarak bir kaşık ricottayla servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-granita-limone",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Granita al limone",
+   "name": {
+    "en": "Lemon Granita",
+    "tr": "Limonlu Granita"
+   },
+   "desc": {
+    "en": "A Sicilian water ice of lemon juice, sweetened with stevia instead of sugar and scraped into icy flakes.",
+    "tr": "Şeker yerine stevia ile tatlanan limon suyundan yapılan, kazınarak buz kristallerine dönüşen Sicilya buzlu tatlısı."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "cold",
+    "tangy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "lemon",
+     4,
+     "pc"
+    ],
+    [
+     "stevia",
+     null,
+     "taste"
+    ],
+    [
+     "water",
+     500,
+     "ml"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Stir stevia into the water to taste (about as sweet as 150 g sugar).",
+     "Add the lemon juice and some grated zest.",
+     "Pour into a shallow tray and freeze, scraping with a fork every 30 minutes for about 3 hours, until flaky. Without sugar it freezes harder, so scrape more often."
+    ],
+    "tr": [
+     "Suya tadına göre stevia karıştırın (yaklaşık 150 g şeker tatlılığında).",
+     "Limon suyunu ve biraz rendelenmiş kabuğu ekleyin.",
+     "Sığ bir kaba döküp dondurun; yaklaşık 3 saat boyunca her 30 dakikada bir çatalla kazıyarak pul pul kristal haline getirin. Şekersiz olduğu için daha sert donar; daha sık kazıyın."
+    ]
+   }
+  },
+  {
+   "id": "it-pere-cotte",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Pere cotte",
+   "name": {
+    "en": "Poached Pears with Lemon",
+    "tr": "Limonlu Haşlanmış Armut"
+   },
+   "desc": {
+    "en": "Whole pears poached gently in water with lemon peel, served cool. No wine and no added sugar.",
+    "tr": "Limon kabuklu suda yavaşça pişen bütün armutlar, serin servis. Şarap ve şeker kullanılmaz."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 25,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "fruity",
+    "mild",
+    "cold"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "pear",
+     4,
+     "pc"
+    ],
+    [
+     "water",
+     800,
+     "ml"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Peel the pears, leaving the stalks on.",
+     "Bring the water and a strip of lemon peel to a simmer.",
+     "Stand the pears in the water and poach for 20-25 minutes, turning, until tender.",
+     "Cool in the liquid and serve with a little of it."
+    ],
+    "tr": [
+     "Armutları saplarını bırakarak soyun.",
+     "Su ve bir şerit limon kabuğunu kaynatın.",
+     "Armutları suya dik yerleştirip çevirerek 20-25 dakika yumuşayana kadar pişirin.",
+     "Suyunda soğutup biraz suyuyla servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-cantucci",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Cantucci",
+   "name": {
+    "en": "Cantucci (Almond Biscotti)",
+    "tr": "Cantucci (Bademli Biscotti)"
+   },
+   "desc": {
+    "en": "Twice-baked Tuscan almond biscuits, crisp and made for dipping.",
+    "tr": "İki kez pişen, çıtır, batırmalık Toskana bademli bisküvisi."
+   },
+   "serves": 20,
+   "prep": 20,
+   "cook": 40,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "baked",
+    "crunchy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "flour",
+     250,
+     "g"
+    ],
+    [
+     "sugar",
+     150,
+     "g"
+    ],
+    [
+     "egg",
+     2,
+     "pc"
+    ],
+    [
+     "almonds",
+     120,
+     "g"
+    ],
+    [
+     "baking-powder",
+     1,
+     "tsp"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Heat the oven to 180°C. Mix the flour, sugar, baking powder and lemon zest, add the eggs and knead in the almonds.",
+     "Shape into two logs and bake for 25 minutes.",
+     "Cool for 10 minutes, slice diagonally into 1.5 cm biscuits and bake 10-12 minutes more, until dry."
+    ],
+    "tr": [
+     "Fırını 180°C'ye ısıtın. Un, şeker, kabartma tozu ve limon kabuğunu karıştırın, yumurtaları ekleyip bademle yoğurun.",
+     "İki rulo yapıp 25 dakika pişirin.",
+     "10 dakika soğutun, çapraz 1,5 cm dilimleyip kuruyana kadar 10-12 dakika daha pişirin."
+    ]
+   }
+  },
+  {
+   "id": "it-frittata-zucchine",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "breakfast",
+    "lunch"
+   ],
+   "nativeName": "Frittata di zucchine",
+   "name": {
+    "en": "Zucchini Frittata",
+    "tr": "Kabaklı Frittata"
+   },
+   "desc": {
+    "en": "A thick Italian omelette with soft zucchini and Parmesan, cooked through and served in wedges.",
+    "tr": "Yumuşak kabak ve parmesanlı kalın İtalyan omleti; tamamen pişirilip dilim dilim servis edilir."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 15,
+   "traits": [],
+   "tags": [
+    "warm",
+    "cheesy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "egg",
+     6,
+     "pc"
+    ],
+    [
+     "zucchini",
+     2,
+     "pc"
+    ],
+    [
+     "parmesan",
+     30,
+     "g"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "basil",
+     0.25,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Slice the zucchini thinly and cook in the olive oil until soft, about 8 minutes.",
+     "Beat the eggs with the Parmesan, torn basil and salt and pour over the zucchini.",
+     "Cook on low heat, covered, for 8-10 minutes until set, or finish under a hot grill.",
+     "Cut into wedges and serve warm or at room temperature."
+    ],
+    "tr": [
+     "Kabakları ince dilimleyip zeytinyağında yaklaşık 8 dakika yumuşayana kadar pişirin.",
+     "Yumurtaları parmesan, elle koparılmış fesleğen ve tuzla çırpıp kabakların üzerine dökün.",
+     "Kısık ateşte kapağı kapalı 8-10 dakika pişene kadar pişirin ya da sıcak ızgara altında bitirin.",
+     "Dilimleyip ılık veya oda sıcaklığında servis edin."
+    ]
+   }
+  },
+  {
+   "id": "it-frittata-erbe-hafif",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "breakfast",
+    "lunch"
+   ],
+   "nativeName": "Frittata semplice alle erbe",
+   "name": {
+    "en": "Gentle Herb Frittata",
+    "tr": "Hafif Yeşillikli Frittata"
+   },
+   "desc": {
+    "en": "Eggs cooked slowly with soft zucchini, parsley and basil. Plain, with no onion or pepper.",
+    "tr": "Yumuşak kabak, maydanoz ve fesleğenle yavaşça pişen yumurta. Sade; soğansız, biberiz."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 12,
+   "traits": [],
+   "tags": [
+    "mild",
+    "herby",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "egg",
+     4,
+     "pc"
+    ],
+    [
+     "zucchini",
+     1,
+     "pc"
+    ],
+    [
+     "parsley",
+     0.25,
+     "bunch"
+    ],
+    [
+     "basil",
+     0.1,
+     "bunch"
+    ],
+    [
+     "olive-oil",
+     1,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Peel and grate the zucchini and cook in the olive oil until soft and dry.",
+     "Beat the eggs with the chopped herbs and a pinch of salt.",
+     "Pour over the zucchini and cook covered on low heat for 8-10 minutes, until completely set."
+    ],
+    "tr": [
+     "Kabağı soyup rendeleyin, zeytinyağında yumuşayıp suyunu çekene kadar pişirin.",
+     "Yumurtaları kıyılmış yeşillikler ve bir tutam tuzla çırpın.",
+     "Kabağın üzerine dökün, kısık ateşte kapağı kapalı 8-10 dakika tamamen pişene kadar pişirin."
+    ]
+   }
+  },
+  {
+   "id": "it-ricotta-miele",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "breakfast"
+   ],
+   "nativeName": "Ricotta, miele e noci",
+   "name": {
+    "en": "Ricotta with Honey & Walnuts",
+    "tr": "Ballı Cevizli Ricotta"
+   },
+   "desc": {
+    "en": "Fresh ricotta drizzled with honey and scattered with walnuts.",
+    "tr": "Bal gezdirilmiş, ceviz serpilmiş taze ricotta."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "creamy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "ricotta",
+     200,
+     "g"
+    ],
+    [
+     "honey",
+     2,
+     "tbsp"
+    ],
+    [
+     "walnut",
+     30,
+     "g"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Spoon the ricotta into two bowls.",
+     "Drizzle with honey.",
+     "Top with chopped walnuts."
+    ],
+    "tr": [
+     "Ricottayı iki kaseye paylaştırın.",
+     "Bal gezdirin.",
+     "Kıyılmış ceviz serpin."
+    ]
+   }
+  },
+  {
+   "id": "it-ricotta-frutti-bosco",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "breakfast"
+   ],
+   "nativeName": "Ricotta con frutti di bosco",
+   "name": {
+    "en": "Ricotta with Berries & Almonds",
+    "tr": "Orman Meyveli Bademli Ricotta"
+   },
+   "desc": {
+    "en": "Fresh ricotta with strawberries, blueberries and toasted almonds. No added sugar.",
+    "tr": "Çilek, yaban mersini ve kavrulmuş bademle taze ricotta. Şeker eklenmez."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "creamy",
+    "fruity",
+    "fresh"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "ricotta",
+     200,
+     "g"
+    ],
+    [
+     "strawberries",
+     100,
+     "g"
+    ],
+    [
+     "blueberries",
+     60,
+     "g"
+    ],
+    [
+     "almonds",
+     20,
+     "g"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Spoon the ricotta into two bowls.",
+     "Top with sliced strawberries and blueberries.",
+     "Scatter with toasted chopped almonds."
+    ],
+    "tr": [
+     "Ricottayı iki kaseye paylaştırın.",
+     "Üzerine dilimlenmiş çilek ve yaban mersini koyun.",
+     "Kavrulmuş kıyılmış badem serpin."
+    ]
+   }
+  },
+  {
+   "id": "it-pane-olio-pomodoro",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "breakfast"
+   ],
+   "nativeName": "Pane, olio e pomodoro",
+   "name": {
+    "en": "Bread with Olive Oil & Tomato",
+    "tr": "Zeytinyağlı Domatesli Ekmek"
+   },
+   "desc": {
+    "en": "Toasted sourdough bread rubbed with ripe tomato, drizzled with olive oil and sprinkled with oregano.",
+    "tr": "Olgun domatesle ovulmuş kızarmış ekşi mayalı ekmek; zeytinyağı ve kekikle."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 3,
+   "traits": [],
+   "tags": [
+    "fresh",
+    "crispy",
+    "quick"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "sourdough",
+     2,
+     "pc"
+    ],
+    [
+     "tomato",
+     1,
+     "pc",
+     "raw"
+    ],
+    [
+     "olive-oil",
+     1,
+     "tbsp"
+    ],
+    [
+     "oregano",
+     0.25,
+     "tsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Toast the bread.",
+     "Halve the tomato and rub the cut side over the warm toast.",
+     "Drizzle with olive oil and sprinkle with oregano and a little salt."
+    ],
+    "tr": [
+     "Ekmeği kızartın.",
+     "Domatesi ikiye bölüp kesik yüzünü sıcak ekmeğe sürün.",
+     "Zeytinyağı gezdirip kekik ve az tuz serpin."
+    ]
+   }
+  },
+  {
+   "id": "gr-horiatiki",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Horiatiki",
+   "name": {
+    "en": "Greek Village Salad",
+    "tr": "Yunan Köy Salatası (Horiatiki)"
+   },
+   "desc": {
+    "en": "Tomato, cucumber, pepper, red onion and olives with a slab of feta, oregano and olive oil.",
+    "tr": "Domates, salatalık, biber, kırmızı soğan ve zeytin; bir dilim beyaz peynir, kekik ve zeytinyağıyla."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "salad",
+    "fresh",
+    "tangy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "tomato",
+     3,
+     "pc",
+     "raw"
+    ],
+    [
+     "cucumber",
+     1,
+     "pc",
+     "raw"
+    ],
+    [
+     "green-pepper",
+     1,
+     "pc",
+     "raw"
+    ],
+    [
+     "red-onion",
+     0.5,
+     "pc",
+     "raw"
+    ],
+    [
+     "olives",
+     50,
+     "g"
+    ],
+    [
+     "feta",
+     150,
+     "g"
+    ],
+    [
+     "oregano",
+     1,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "vinegar",
+     1,
+     "tbsp"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Cut the tomatoes into wedges and slice the cucumber, pepper and onion.",
+     "Toss with the olives, vinegar and half the olive oil.",
+     "Top with the feta, sprinkle with oregano and drizzle with the rest of the oil."
+    ],
+    "tr": [
+     "Domatesleri dilim, salatalık, biber ve soğanı halka doğrayın.",
+     "Zeytin, sirke ve zeytinyağının yarısıyla harmanlayın.",
+     "Üzerine beyaz peyniri koyun, kekik serpip kalan yağı gezdirin."
+    ]
+   }
+  },
+  {
+   "id": "gr-tzatziki",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Tzatziki",
+   "name": {
+    "en": "Tzatziki",
+    "tr": "Tzatziki"
+   },
+   "desc": {
+    "en": "Thick strained yogurt with grated cucumber, garlic, dill and olive oil.",
+    "tr": "Rendelenmiş salatalık, sarımsak, dereotu ve zeytinyağıyla koyu süzme yoğurt."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "meze",
+    "cold",
+    "fresh",
+    "creamy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "strained-yogurt",
+     400,
+     "g"
+    ],
+    [
+     "cucumber",
+     1,
+     "pc",
+     "raw"
+    ],
+    [
+     "garlic",
+     1,
+     "clove",
+     "raw"
+    ],
+    [
+     "dill",
+     0.25,
+     "bunch"
+    ],
+    [
+     "olive-oil",
+     1,
+     "tbsp"
+    ],
+    [
+     "vinegar",
+     1,
+     "tsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Grate the cucumber, salt it and squeeze out the water after 10 minutes.",
+     "Mix the yogurt with the cucumber, crushed garlic, chopped dill, vinegar and salt.",
+     "Chill and serve drizzled with olive oil."
+    ],
+    "tr": [
+     "Salatalığı rendeleyip tuzlayın, 10 dakika sonra suyunu sıkın.",
+     "Yoğurdu salatalık, ezilmiş sarımsak, kıyılmış dereotu, sirke ve tuzla karıştırın.",
+     "Soğutup zeytinyağı gezdirerek servis edin."
+    ]
+   }
+  },
+  {
+   "id": "gr-fasolada",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Fasolada",
+   "name": {
+    "en": "Fasolada (Greek Bean Soup)",
+    "tr": "Fasolada (Yunan Fasulye Çorbası)"
+   },
+   "desc": {
+    "en": "The Greek national soup of white beans, carrot, celery and tomato, rich with olive oil.",
+    "tr": "Kuru fasulye, havuç, sap kereviz ve domatesle bol zeytinyağlı Yunan ulusal çorbası."
+   },
+   "serves": 6,
+   "prep": 15,
+   "cook": 90,
+   "traits": [],
+   "tags": [
+    "soup",
+    "hearty",
+    "comfort",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "white-beans",
+     400,
+     "g"
+    ],
+    [
+     "onion",
+     2,
+     "pc"
+    ],
+    [
+     "carrot",
+     2,
+     "pc"
+    ],
+    [
+     "celery",
+     2,
+     "pc"
+    ],
+    [
+     "tomato-paste",
+     1,
+     "tbsp"
+    ],
+    [
+     "canned-tomato",
+     200,
+     "g"
+    ],
+    [
+     "olive-oil",
+     6,
+     "tbsp"
+    ],
+    [
+     "water",
+     2000,
+     "ml"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soak the beans overnight. Bring to the boil in fresh water, drain, and start again with the measured water.",
+     "Add the chopped onion, sliced carrot and celery, both tomatoes and half the olive oil.",
+     "Simmer for 75-90 minutes, until the beans are creamy. Salt near the end.",
+     "Stir in the remaining olive oil before serving."
+    ],
+    "tr": [
+     "Fasulyeyi bir gece ıslatın. Taze suda bir taşım kaynatıp süzün ve ölçülü suyla yeniden başlayın.",
+     "Doğranmış soğan, halka havuç ve sap kereviz, iki domates türü ve zeytinyağının yarısını ekleyin.",
+     "Fasulyeler kremamsı olana kadar 75-90 dakika pişirin. Tuzu sona doğru ekleyin.",
+     "Servisten önce kalan zeytinyağını karıştırın."
+    ]
+   }
+  },
+  {
+   "id": "gr-gigantes-plaki",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Gigantes plaki",
+   "name": {
+    "en": "Gigantes Plaki (Baked Giant Beans)",
+    "tr": "Gigantes Plaki (Fırında İri Fasulye)"
+   },
+   "desc": {
+    "en": "Giant white beans baked slowly in a tomato, dill and parsley sauce with olive oil.",
+    "tr": "İri kuru fasulye; domates, dereotu ve maydanozlu zeytinyağlı sosta ağır ağır fırınlanır."
+   },
+   "serves": 6,
+   "prep": 15,
+   "cook": 120,
+   "traits": [],
+   "tags": [
+    "baked",
+    "hearty",
+    "herby"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "giant-beans",
+     400,
+     "g"
+    ],
+    [
+     "onion",
+     2,
+     "pc"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "canned-tomato",
+     400,
+     "g"
+    ],
+    [
+     "tomato-paste",
+     1,
+     "tbsp"
+    ],
+    [
+     "dill",
+     0.5,
+     "bunch"
+    ],
+    [
+     "parsley",
+     0.5,
+     "bunch"
+    ],
+    [
+     "olive-oil",
+     6,
+     "tbsp"
+    ],
+    [
+     "water",
+     300,
+     "ml"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soak the beans overnight and simmer for 45 minutes, until almost tender. Drain.",
+     "Soften the onion and garlic in the olive oil, add the tomatoes, paste and water and simmer 10 minutes.",
+     "Mix the beans with the sauce and chopped herbs in a baking dish.",
+     "Bake at 180°C for 60-75 minutes, until the beans are soft and the top is caramelised."
+    ],
+    "tr": [
+     "Fasulyeyi bir gece ıslatıp neredeyse yumuşayana kadar 45 dakika haşlayın. Süzün.",
+     "Soğan ve sarımsağı zeytinyağında yumuşatın, domates, salça ve suyu ekleyip 10 dakika pişirin.",
+     "Fasulyeyi sos ve kıyılmış yeşilliklerle fırın kabında karıştırın.",
+     "180°C fırında fasulyeler yumuşayıp üstü karamelleşene kadar 60-75 dakika pişirin."
+    ]
+   }
+  },
+  {
+   "id": "gr-briam",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Briam",
+   "name": {
+    "en": "Briam (Greek Roasted Vegetables)",
+    "tr": "Briam (Fırında Yunan Sebzesi)"
+   },
+   "desc": {
+    "en": "Potatoes, zucchini, aubergine, peppers and tomato roasted slowly in olive oil with herbs.",
+    "tr": "Patates, kabak, patlıcan, biber ve domates, yeşilliklerle zeytinyağında ağır ağır fırınlanır."
+   },
+   "serves": 4,
+   "prep": 20,
+   "cook": 60,
+   "traits": [],
+   "tags": [
+    "baked",
+    "hearty",
+    "herby"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "potato",
+     2,
+     "pc"
+    ],
+    [
+     "zucchini",
+     2,
+     "pc"
+    ],
+    [
+     "aubergine",
+     1,
+     "pc"
+    ],
+    [
+     "bell-pepper",
+     1,
+     "pc"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "tomato",
+     3,
+     "pc"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "parsley",
+     0.5,
+     "bunch"
+    ],
+    [
+     "oregano",
+     1,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     6,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Heat the oven to 190°C. Slice all the vegetables into thick rounds.",
+     "Toss with the grated tomato, garlic, parsley, oregano, olive oil and salt.",
+     "Spread in a large dish, add a splash of water, cover with foil and bake 40 minutes.",
+     "Uncover and bake 20 minutes more, until soft and browned."
+    ],
+    "tr": [
+     "Fırını 190°C'ye ısıtın. Tüm sebzeleri kalın halka doğrayın.",
+     "Rendelenmiş domates, sarımsak, maydanoz, kekik, zeytinyağı ve tuzla harmanlayın.",
+     "Büyük bir kaba yayın, biraz su ekleyip folyoyla kapatın ve 40 dakika pişirin.",
+     "Folyoyu açıp yumuşayıp kızarana kadar 20 dakika daha pişirin."
+    ]
+   }
+  },
+  {
+   "id": "gr-spanakopita",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Spanakopita",
+   "name": {
+    "en": "Spanakopita (Spinach & Feta Pie)",
+    "tr": "Spanakopita (Ispanaklı Peynirli Börek)"
+   },
+   "desc": {
+    "en": "Crisp layers of phyllo filled with spinach, feta, dill and spring onion.",
+    "tr": "Ispanak, beyaz peynir, dereotu ve taze soğanla doldurulmuş çıtır yufka katları."
+   },
+   "serves": 8,
+   "prep": 30,
+   "cook": 45,
+   "traits": [],
+   "tags": [
+    "pastry",
+    "baked",
+    "cheesy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "spinach",
+     800,
+     "g"
+    ],
+    [
+     "feta",
+     250,
+     "g"
+    ],
+    [
+     "egg",
+     2,
+     "pc"
+    ],
+    [
+     "spring-onion",
+     4,
+     "pc"
+    ],
+    [
+     "dill",
+     1,
+     "bunch"
+    ],
+    [
+     "phyllo",
+     10,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     6,
+     "tbsp"
+    ],
+    [
+     "black-pepper",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Wilt the spinach, squeeze very dry and chop. Mix with the crumbled feta, eggs, chopped spring onion, dill and pepper.",
+     "Brush a dish with olive oil and lay in half the phyllo sheets, brushing each with oil.",
+     "Spread the filling and cover with the remaining sheets, oiling each. Score the top into squares.",
+     "Bake at 180°C for 45 minutes, until golden."
+    ],
+    "tr": [
+     "Ispanağı söndürüp suyunu iyice sıkın ve doğrayın. Ufalanmış peynir, yumurta, kıyılmış taze soğan, dereotu ve karabiberle karıştırın.",
+     "Kabı zeytinyağıyla yağlayıp yufkaların yarısını her birine yağ sürerek dizin.",
+     "İçi yayın, kalan yufkaları yağlayarak üstüne dizin. Üstünü kare kare çizin.",
+     "180°C fırında 45 dakika, altın rengi olana kadar pişirin."
+    ]
+   }
+  },
+  {
+   "id": "gr-moussaka",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Moussaka",
+   "name": {
+    "en": "Moussaka",
+    "tr": "Musakka (Yunan Usulü)"
+   },
+   "desc": {
+    "en": "Layers of roasted aubergine and potato with a cinnamon-scented lamb sauce, under a thick béchamel.",
+    "tr": "Fırınlanmış patlıcan ve patates katları, tarçın kokulu kuzu kıymalı sos ve kalın beşamel."
+   },
+   "serves": 8,
+   "prep": 40,
+   "cook": 90,
+   "traits": [],
+   "tags": [
+    "baked",
+    "hearty",
+    "comfort"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "aubergine",
+     3,
+     "pc"
+    ],
+    [
+     "potato",
+     2,
+     "pc"
+    ],
+    [
+     "lamb-mince",
+     600,
+     "g"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "canned-tomato",
+     400,
+     "g"
+    ],
+    [
+     "cinnamon",
+     0.5,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     4,
+     "tbsp"
+    ],
+    [
+     "butter",
+     60,
+     "g"
+    ],
+    [
+     "flour",
+     60,
+     "g"
+    ],
+    [
+     "milk",
+     700,
+     "ml"
+    ],
+    [
+     "egg",
+     1,
+     "pc"
+    ],
+    [
+     "nutmeg",
+     1,
+     "pinch"
+    ],
+    [
+     "kasar",
+     60,
+     "g"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Slice the aubergines and potatoes, brush with olive oil and roast at 200°C for 25 minutes.",
+     "Brown the mince with the onion, add the tomatoes and cinnamon and simmer 25 minutes.",
+     "Make a béchamel with the butter, flour and milk, then beat in the egg yolk, nutmeg and half the cheese.",
+     "Layer potato, aubergine, meat and béchamel in a dish, top with the rest of the cheese and bake at 180°C for 45 minutes."
+    ],
+    "tr": [
+     "Patlıcan ve patatesleri dilimleyip zeytinyağı sürün, 200°C fırında 25 dakika pişirin.",
+     "Kıymayı soğanla kavurun, domates ve tarçını ekleyip 25 dakika pişirin.",
+     "Tereyağı, un ve sütle beşamel yapın; yumurta sarısı, muskat ve peynirin yarısını çırparak ekleyin.",
+     "Kaba patates, patlıcan, et ve beşamel dizin, kalan peyniri serpip 180°C fırında 45 dakika pişirin."
+    ]
+   }
+  },
+  {
+   "id": "gr-gemista",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Gemista",
+   "name": {
+    "en": "Gemista (Stuffed Tomatoes & Peppers)",
+    "tr": "Gemista (Domates ve Biber Dolması)"
+   },
+   "desc": {
+    "en": "Tomatoes and peppers filled with herby rice and baked with potatoes in olive oil.",
+    "tr": "Yeşillikli pirinçle doldurulup patatesle zeytinyağında fırınlanan domates ve biberler."
+   },
+   "serves": 6,
+   "prep": 30,
+   "cook": 70,
+   "traits": [],
+   "tags": [
+    "baked",
+    "herby",
+    "comfort"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "tomato",
+     6,
+     "pc"
+    ],
+    [
+     "bell-pepper",
+     4,
+     "pc"
+    ],
+    [
+     "rice",
+     250,
+     "g"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "parsley",
+     0.5,
+     "bunch"
+    ],
+    [
+     "fresh-mint",
+     0.25,
+     "bunch"
+    ],
+    [
+     "olive-oil",
+     6,
+     "tbsp"
+    ],
+    [
+     "potato",
+     2,
+     "pc"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Cut the tops off the tomatoes and peppers, scoop out the tomatoes and chop the flesh.",
+     "Mix the rice with the tomato flesh, grated onion, chopped herbs, half the oil and salt.",
+     "Fill the vegetables, replace the tops and place in a dish with the potato wedges between them.",
+     "Drizzle with the remaining oil, add a cup of water and bake at 180°C for 70 minutes."
+    ],
+    "tr": [
+     "Domates ve biberlerin şapkalarını kesin, domateslerin içini oyup doğrayın.",
+     "Pirinci domates içi, rendelenmiş soğan, kıyılmış yeşillikler, zeytinyağının yarısı ve tuzla karıştırın.",
+     "Sebzeleri doldurup şapkalarını kapatın, aralarına elma dilim patatesler koyarak kaba dizin.",
+     "Kalan yağı gezdirin, bir bardak su ekleyip 180°C fırında 70 dakika pişirin."
+    ]
+   }
+  },
+  {
+   "id": "gr-kleftiko",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Kleftiko",
+   "name": {
+    "en": "Kleftiko (Slow-baked Lamb)",
+    "tr": "Kleftiko (Kağıtta Kuzu)"
+   },
+   "desc": {
+    "en": "Lamb baked for hours in a sealed parcel with garlic, lemon, oregano and potatoes.",
+    "tr": "Sarımsak, limon, kekik ve patatesle kapalı pakette saatlerce pişen kuzu."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 180,
+   "traits": [],
+   "tags": [
+    "baked",
+    "hearty"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "lamb",
+     1200,
+     "g"
+    ],
+    [
+     "potato",
+     4,
+     "pc"
+    ],
+    [
+     "garlic",
+     4,
+     "clove"
+    ],
+    [
+     "lemon",
+     2,
+     "pc"
+    ],
+    [
+     "oregano",
+     2,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     4,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Rub the lamb with crushed garlic, lemon juice, oregano, olive oil and salt.",
+     "Place it on the potato chunks on a large sheet of baking paper and foil, and seal tightly.",
+     "Bake at 160°C for 3 hours.",
+     "Open the parcel, raise to 220°C and brown for 15 minutes."
+    ],
+    "tr": [
+     "Kuzuyu ezilmiş sarımsak, limon suyu, kekik, zeytinyağı ve tuzla ovun.",
+     "Büyük bir yağlı kağıt ve folyo üzerine iri doğranmış patateslerin üstüne koyup sıkıca kapatın.",
+     "160°C fırında 3 saat pişirin.",
+     "Paketi açın, ısıyı 220°C'ye çıkarıp 15 dakika kızartın."
+    ]
+   }
+  },
+  {
+   "id": "gr-arni-lemonato-hafif",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Arni lemonato",
+   "name": {
+    "en": "Gentle Lemon Lamb with Zucchini",
+    "tr": "Hafif Limonlu Kuzu"
+   },
+   "desc": {
+    "en": "Lamb braised with lemon and oregano until tender, with zucchini and basmati. A mild version of arni lemonato without garlic or pepper.",
+    "tr": "Limon ve kekikle yumuşayana kadar pişen kuzu, kabak ve basmatiyle. Sarımsaksız, biberiz hafif arni lemonato."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 100,
+   "traits": [],
+   "tags": [
+    "stew",
+    "mild",
+    "tangy",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "lamb",
+     600,
+     "g"
+    ],
+    [
+     "lemon",
+     2,
+     "pc"
+    ],
+    [
+     "oregano",
+     1,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "water",
+     700,
+     "ml"
+    ],
+    [
+     "zucchini",
+     2,
+     "pc"
+    ],
+    [
+     "basmati-rice",
+     200,
+     "g"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Put the lamb, water, olive oil, juice of one lemon and oregano in a pot. Cover and simmer for 80 minutes.",
+     "Add the peeled, chunked zucchini and cook 15 minutes more.",
+     "Meanwhile cook the rinsed basmati in salted water, covered, on low heat for 15 minutes.",
+     "Serve the lamb and zucchini over the rice with the second lemon."
+    ],
+    "tr": [
+     "Kuzu, su, zeytinyağı, bir limonun suyu ve kekiği tencereye koyun. Kapağı kapalı 80 dakika pişirin.",
+     "Soyulup iri doğranmış kabağı ekleyip 15 dakika daha pişirin.",
+     "Bu arada yıkanmış basmatiyi tuzlu suda kapağı kapalı kısık ateşte 15 dakika pişirin.",
+     "Kuzu ve kabağı pilavın üzerinde ikinci limonla servis edin."
+    ]
+   },
+   "notes": {
+    "en": "Written for the GI-sensitive mode (lamb allowed by user decision 2026-12-19).",
+    "tr": "GI-hassas mod için yazıldı (kuzu 19.12.2026 kullanıcı kararıyla serbest)."
+   }
+  },
+  {
+   "id": "gr-psari-plaki",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Psari plaki",
+   "name": {
+    "en": "Psari Plaki (Baked Fish with Tomato)",
+    "tr": "Psari Plaki (Domatesli Fırın Balık)"
+   },
+   "desc": {
+    "en": "White fish baked on a bed of onion, tomato, garlic and parsley in olive oil.",
+    "tr": "Soğan, domates, sarımsak ve maydanoz yatağında zeytinyağıyla fırınlanan beyaz balık."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 35,
+   "traits": [],
+   "tags": [
+    "baked",
+    "herby"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "cod",
+     600,
+     "g"
+    ],
+    [
+     "onion",
+     2,
+     "pc"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "tomato",
+     3,
+     "pc"
+    ],
+    [
+     "parsley",
+     0.5,
+     "bunch"
+    ],
+    [
+     "olive-oil",
+     4,
+     "tbsp"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Heat the oven to 190°C. Soften the sliced onion and garlic in the olive oil for 8 minutes.",
+     "Add the chopped tomatoes and parsley and cook 5 minutes.",
+     "Lay the fish in a dish, spoon the sauce over and add lemon slices.",
+     "Bake for 20-25 minutes, until the fish flakes."
+    ],
+    "tr": [
+     "Fırını 190°C'ye ısıtın. Piyazlık soğan ve sarımsağı zeytinyağında 8 dakika yumuşatın.",
+     "Doğranmış domates ve maydanozu ekleyip 5 dakika pişirin.",
+     "Balığı kaba dizin, sosu üzerine yayıp limon dilimleri ekleyin.",
+     "Balık kolayca ayrılana kadar 20-25 dakika pişirin."
+    ]
+   }
+  },
+  {
+   "id": "gr-fakes",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Fakes",
+   "name": {
+    "en": "Fakes (Greek Lentil Soup)",
+    "tr": "Fakes (Yunan Mercimek Çorbası)"
+   },
+   "desc": {
+    "en": "Brown lentils simmered with garlic, bay and tomato, finished with a splash of vinegar.",
+    "tr": "Sarımsak, defne ve domatesle pişen kahverengi mercimek, bir dokunuş sirkeyle."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 45,
+   "traits": [],
+   "tags": [
+    "soup",
+    "hearty",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "brown-lentil",
+     300,
+     "g"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "carrot",
+     1,
+     "pc"
+    ],
+    [
+     "tomato-paste",
+     1,
+     "tbsp"
+    ],
+    [
+     "bay-leaf",
+     2,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     4,
+     "tbsp"
+    ],
+    [
+     "vinegar",
+     1,
+     "tbsp"
+    ],
+    [
+     "water",
+     1400,
+     "ml"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Rinse the lentils.",
+     "Soften the onion, garlic and carrot in the olive oil, then stir in the tomato paste.",
+     "Add the lentils, water and bay and simmer 40 minutes, until soft.",
+     "Season with salt and add the vinegar just before serving."
+    ],
+    "tr": [
+     "Mercimeği yıkayın.",
+     "Soğan, sarımsak ve havucu zeytinyağında yumuşatıp salçayı ekleyin.",
+     "Mercimek, su ve defneyi ekleyip yumuşayana kadar 40 dakika pişirin.",
+     "Tuzlayıp servisten hemen önce sirkeyi ekleyin."
+    ]
+   }
+  },
+  {
+   "id": "gr-avgolemono",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Kotosoupa avgolemono",
+   "name": {
+    "en": "Avgolemono Chicken Soup",
+    "tr": "Avgolemono (Terbiyeli Tavuk Çorbası)"
+   },
+   "desc": {
+    "en": "Chicken broth with rice, bound with egg and lemon until silky.",
+    "tr": "Pirinçli tavuk suyu; yumurta ve limonla ipeksi kıvamda terbiye edilir."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 60,
+   "traits": [],
+   "tags": [
+    "soup",
+    "comfort",
+    "tangy",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "chicken-whole",
+     600,
+     "g"
+    ],
+    [
+     "water",
+     1800,
+     "ml"
+    ],
+    [
+     "rice",
+     80,
+     "g"
+    ],
+    [
+     "egg",
+     2,
+     "pc"
+    ],
+    [
+     "lemon",
+     2,
+     "pc"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Simmer the chicken in the water for 45 minutes. Lift out and shred, discarding skin and bones.",
+     "Cook the rice in the strained broth for 15 minutes and return the chicken.",
+     "Whisk the eggs with the lemon juice, then slowly whisk in two ladles of hot broth.",
+     "Stir into the pot on low heat until slightly thickened, without boiling. Season."
+    ],
+    "tr": [
+     "Tavuğu suda 45 dakika haşlayın. Çıkarıp derisini ve kemiklerini ayırarak didikleyin.",
+     "Pirinci süzülmüş suda 15 dakika pişirip tavuğu geri koyun.",
+     "Yumurtaları limon suyuyla çırpın, iki kepçe sıcak suyu yavaşça çırparak ekleyin.",
+     "Kısık ateşte kaynatmadan hafifçe koyulaşana kadar tencereye karıştırın. Tuzlayın."
+    ]
+   }
+  },
+  {
+   "id": "gr-psarosoupa-hafif",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Psarosoupa avgolemono",
+   "name": {
+    "en": "Gentle Greek Fish Soup with Egg & Lemon",
+    "tr": "Hafif Yunan Balık Çorbası"
+   },
+   "desc": {
+    "en": "Sea bass poached in a light broth with zucchini and basmati, bound with egg and lemon. Without the usual onion, carrot or potato.",
+    "tr": "Kabak ve basmatiyle hafif suda pişen levrek; yumurta ve limonla terbiye. Her zamanki soğan, havuç ve patates yok."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 30,
+   "traits": [],
+   "tags": [
+    "soup",
+    "mild",
+    "tangy",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "sea-bass",
+     400,
+     "g"
+    ],
+    [
+     "water",
+     1300,
+     "ml"
+    ],
+    [
+     "zucchini",
+     1,
+     "pc"
+    ],
+    [
+     "basmati-rice",
+     60,
+     "g"
+    ],
+    [
+     "egg",
+     1,
+     "pc"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     1,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Poach the fish for 10 minutes, lift out, remove bones and skin and flake. Strain the broth.",
+     "Simmer the basmati and peeled, diced zucchini in the broth for 15 minutes.",
+     "Whisk the egg with the lemon juice, temper with two ladles of broth and stir in. Cook gently for 4 minutes until the egg is cooked.",
+     "Return the fish, add the olive oil and salt and serve warm."
+    ],
+    "tr": [
+     "Balığı 10 dakika haşlayıp çıkarın, kılçık ve derisini ayıklayıp didikleyin. Suyunu süzün.",
+     "Basmati ve soyulup küp doğranmış kabağı bu suda 15 dakika pişirin.",
+     "Yumurtayı limon suyuyla çırpın, iki kepçe suyla ılıştırıp ekleyin. Yumurta pişene kadar hafif ateşte 4 dakika pişirin.",
+     "Balığı geri koyun, zeytinyağı ve tuz ekleyip ılık servis edin."
+    ]
+   }
+  },
+  {
+   "id": "gr-revithada",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Revithada",
+   "name": {
+    "en": "Revithada (Sifnos Baked Chickpeas)",
+    "tr": "Revithada (Fırında Nohut)"
+   },
+   "desc": {
+    "en": "Chickpeas baked slowly for hours in a clay pot with onion, olive oil, lemon and bay.",
+    "tr": "Soğan, zeytinyağı, limon ve defneyle toprak kapta saatlerce fırınlanan nohut."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 180,
+   "traits": [],
+   "tags": [
+    "baked",
+    "hearty",
+    "comfort"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "chickpeas",
+     400,
+     "g"
+    ],
+    [
+     "onion",
+     2,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     6,
+     "tbsp"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "bay-leaf",
+     2,
+     "pc"
+    ],
+    [
+     "rosemary",
+     0.5,
+     "tsp"
+    ],
+    [
+     "water",
+     1200,
+     "ml"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soak the chickpeas overnight and drain.",
+     "Put them in a clay pot or casserole with the sliced onion, olive oil, bay, rosemary, salt and water.",
+     "Cover and bake at 160°C for 3 hours, until creamy and soft.",
+     "Stir in the lemon juice before serving."
+    ],
+    "tr": [
+     "Nohudu bir gece ıslatıp süzün.",
+     "Toprak kaba veya güvece halka soğan, zeytinyağı, defne, biberiye, tuz ve suyla koyun.",
+     "Kapağı kapalı 160°C fırında kremamsı ve yumuşak olana kadar 3 saat pişirin.",
+     "Servisten önce limon suyunu karıştırın."
+    ]
+   }
+  },
+  {
+   "id": "gr-horta",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Horta vrasta",
+   "name": {
+    "en": "Horta (Boiled Greens with Lemon)",
+    "tr": "Horta (Limonlu Haşlanmış Yeşillik)"
+   },
+   "desc": {
+    "en": "Tender greens boiled and dressed warm with olive oil and lemon.",
+    "tr": "Haşlanan körpe yeşillikler; ılıkken zeytinyağı ve limonla."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 10,
+   "traits": [],
+   "tags": [
+    "light",
+    "tangy",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "chard",
+     1,
+     "bunch"
+    ],
+    [
+     "spinach",
+     300,
+     "g"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Wash the greens and trim tough stems.",
+     "Boil in salted water for 5-8 minutes, until tender. Drain well.",
+     "Dress while warm with olive oil, lemon juice and salt."
+    ],
+    "tr": [
+     "Yeşillikleri yıkayıp sert saplarını ayıklayın.",
+     "Tuzlu suda 5-8 dakika yumuşayana kadar haşlayıp iyice süzün.",
+     "Ilıkken zeytinyağı, limon suyu ve tuzla tatlandırın."
+    ]
+   }
+  },
+  {
+   "id": "gr-galaktoboureko",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Galaktoboureko",
+   "name": {
+    "en": "Galaktoboureko",
+    "tr": "Galaktoboureko"
+   },
+   "desc": {
+    "en": "A semolina custard baked between buttered phyllo sheets and soaked in lemon syrup.",
+    "tr": "Tereyağlı yufka katları arasında fırınlanan irmikli muhallebi, limonlu şerbetle ıslatılır."
+   },
+   "serves": 12,
+   "prep": 30,
+   "cook": 50,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "pastry",
+    "creamy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "milk",
+     1000,
+     "ml"
+    ],
+    [
+     "semolina",
+     150,
+     "g"
+    ],
+    [
+     "sugar",
+     350,
+     "g"
+    ],
+    [
+     "egg",
+     4,
+     "pc"
+    ],
+    [
+     "butter",
+     150,
+     "g"
+    ],
+    [
+     "phyllo",
+     12,
+     "pc"
+    ],
+    [
+     "water",
+     250,
+     "ml"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Make a syrup with 200 g sugar, the water and lemon peel; boil 8 minutes and cool.",
+     "Heat the milk with 150 g sugar, whisk in the semolina and cook until thick. Cool slightly and beat in the eggs and 30 g butter.",
+     "Layer half the phyllo in a buttered dish, brushing each sheet, pour in the custard and cover with the rest.",
+     "Bake at 180°C for 45-50 minutes, then pour the cold syrup over the hot pie."
+    ],
+    "tr": [
+     "200 g şeker, su ve limon kabuğuyla şerbet yapın; 8 dakika kaynatıp soğutun.",
+     "Sütü 150 g şekerle ısıtın, irmiği çırparak ekleyip koyulaşana kadar pişirin. Biraz soğutup yumurtaları ve 30 g tereyağını çırparak ekleyin.",
+     "Yufkaların yarısını her birine yağ sürerek yağlanmış kaba dizin, muhallebiyi dökün, kalanıyla kapatın.",
+     "180°C fırında 45-50 dakika pişirin, soğuk şerbeti sıcak tatlının üzerine dökün."
+    ]
+   }
+  },
+  {
+   "id": "gr-loukoumades",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Loukoumades",
+   "name": {
+    "en": "Loukoumades (Honey Doughnuts)",
+    "tr": "Lokma (Loukoumades)"
+   },
+   "desc": {
+    "en": "Small fried yeast doughnuts soaked in warm honey syrup with cinnamon and walnuts.",
+    "tr": "Ilık ballı şerbete batırılan, tarçın ve cevizli küçük mayalı kızartma hamurlar."
+   },
+   "serves": 6,
+   "prep": 20,
+   "cook": 20,
+   "traits": [
+    "fried"
+   ],
+   "tags": [
+    "sweet",
+    "crispy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "flour",
+     250,
+     "g"
+    ],
+    [
+     "yeast",
+     1,
+     "tsp"
+    ],
+    [
+     "water",
+     250,
+     "ml"
+    ],
+    [
+     "sunflower-oil",
+     500,
+     "ml"
+    ],
+    [
+     "honey",
+     150,
+     "g"
+    ],
+    [
+     "cinnamon",
+     0.5,
+     "tsp"
+    ],
+    [
+     "walnut",
+     40,
+     "g"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Mix the flour, yeast, 220 ml warm water and a pinch of salt into a loose batter. Rest 1 hour until bubbly.",
+     "Warm the honey with 30 ml water.",
+     "Drop small spoonfuls of batter into hot oil and fry until golden, about 3 minutes. Drain.",
+     "Pour the honey over and top with cinnamon and chopped walnuts."
+    ],
+    "tr": [
+     "Un, maya, 220 ml ılık su ve bir tutam tuzu akışkan bir hamur olana kadar karıştırın. Kabarcıklanana kadar 1 saat bekletin.",
+     "Balı 30 ml suyla ısıtın.",
+     "Hamuru küçük kaşıklarla kızgın yağa bırakıp altın rengi olana kadar yaklaşık 3 dakika kızartın. Süzün.",
+     "Üzerine balı dökün, tarçın ve kıyılmış ceviz serpin."
+    ]
+   }
+  },
+  {
+   "id": "gr-portokalopita",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Portokalopita",
+   "name": {
+    "en": "Portokalopita (Orange Phyllo Cake)",
+    "tr": "Portokalopita (Portakallı Yufka Keki)"
+   },
+   "desc": {
+    "en": "A syrup-soaked cake made with dried, crumbled phyllo, yogurt and orange.",
+    "tr": "Kurutulup ufalanmış yufka, yoğurt ve portakalla yapılan şerbetli kek."
+   },
+   "serves": 12,
+   "prep": 20,
+   "cook": 45,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "baked",
+    "fruity"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "phyllo",
+     10,
+     "pc"
+    ],
+    [
+     "egg",
+     4,
+     "pc"
+    ],
+    [
+     "sugar",
+     350,
+     "g"
+    ],
+    [
+     "yogurt",
+     200,
+     "g"
+    ],
+    [
+     "olive-oil",
+     100,
+     "ml"
+    ],
+    [
+     "orange",
+     3,
+     "pc"
+    ],
+    [
+     "baking-powder",
+     2,
+     "tsp"
+    ],
+    [
+     "water",
+     250,
+     "ml"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Tear the phyllo and leave it to dry for a few hours, or dry it in a low oven.",
+     "Boil 200 g sugar with the water and the juice of one orange for 8 minutes. Cool.",
+     "Beat the eggs with 150 g sugar, add the yogurt, oil, zest and juice of two oranges and the baking powder, then fold in the phyllo.",
+     "Bake at 180°C for 40-45 minutes and pour the cold syrup over the hot cake."
+    ],
+    "tr": [
+     "Yufkayı parçalayıp birkaç saat kurumaya bırakın veya düşük ısıda fırında kurutun.",
+     "200 g şekeri su ve bir portakalın suyuyla 8 dakika kaynatıp soğutun.",
+     "Yumurtaları 150 g şekerle çırpın; yoğurt, yağ, iki portakalın kabuğu ve suyu ve kabartma tozunu ekleyip yufkayı katın.",
+     "180°C fırında 40-45 dakika pişirip soğuk şerbeti sıcak kekin üzerine dökün."
+    ]
+   }
+  },
+  {
+   "id": "gr-strapatsada",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "breakfast"
+   ],
+   "nativeName": "Strapatsada",
+   "name": {
+    "en": "Strapatsada (Eggs with Tomato & Feta)",
+    "tr": "Strapatsada (Domatesli Peynirli Yumurta)"
+   },
+   "desc": {
+    "en": "Grated tomato cooked down in olive oil with eggs scrambled in and feta crumbled on top.",
+    "tr": "Zeytinyağında pişen rendelenmiş domatese karıştırılan yumurta, üzerine beyaz peynir."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 15,
+   "traits": [],
+   "tags": [
+    "warm",
+    "quick",
+    "cheesy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "tomato",
+     3,
+     "pc"
+    ],
+    [
+     "egg",
+     4,
+     "pc"
+    ],
+    [
+     "feta",
+     60,
+     "g"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "oregano",
+     0.25,
+     "tsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Grate the tomatoes and cook in the olive oil until thick, about 8 minutes.",
+     "Add the beaten eggs and stir gently until fully set.",
+     "Top with crumbled feta and oregano."
+    ],
+    "tr": [
+     "Domatesleri rendeleyip zeytinyağında koyulaşana kadar yaklaşık 8 dakika pişirin.",
+     "Çırpılmış yumurtaları ekleyip tamamen pişene kadar hafifçe karıştırın.",
+     "Ufalanmış peynir ve kekik serpin."
+    ]
+   }
+  },
+  {
+   "id": "gr-yiaourti-fruta",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Yiaourti me meli kai karydia",
+   "name": {
+    "en": "Greek Yogurt with Figs & Walnuts",
+    "tr": "İncirli Cevizli Süzme Yoğurt"
+   },
+   "desc": {
+    "en": "Strained yogurt with fresh figs, walnuts and a little cinnamon.",
+    "tr": "Taze incir, ceviz ve biraz tarçınla süzme yoğurt."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "creamy",
+    "fruity"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "strained-yogurt",
+     300,
+     "g"
+    ],
+    [
+     "fresh-fig",
+     3,
+     "pc"
+    ],
+    [
+     "walnut",
+     30,
+     "g"
+    ],
+    [
+     "cinnamon",
+     0.25,
+     "tsp"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Quarter the figs.",
+     "Spoon the yogurt into two bowls and top with the figs and chopped walnuts.",
+     "Dust with cinnamon."
+    ],
+    "tr": [
+     "İncirleri dörde bölün.",
+     "Yoğurdu iki kaseye paylaştırıp üzerine incir ve kıyılmış ceviz koyun.",
+     "Tarçın serpin."
+    ]
+   }
+  },
+  {
+   "id": "gr-ladenia",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "breakfast",
+    "lunch"
+   ],
+   "nativeName": "Lagana me elaiolado",
+   "name": {
+    "en": "Ladenia (Olive Oil Flatbread)",
+    "tr": "Ladenia (Zeytinyağlı Pide)"
+   },
+   "desc": {
+    "en": "A soft olive oil flatbread from Kimolos topped with tomato, onion and oregano.",
+    "tr": "Domates, soğan ve kekikle kaplı, Kimolos adasından yumuşak zeytinyağlı pide."
+   },
+   "serves": 6,
+   "prep": 30,
+   "cook": 30,
+   "traits": [],
+   "tags": [
+    "baked"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "flour",
+     400,
+     "g"
+    ],
+    [
+     "yeast",
+     1,
+     "tsp"
+    ],
+    [
+     "water",
+     250,
+     "ml"
+    ],
+    [
+     "olive-oil",
+     5,
+     "tbsp"
+    ],
+    [
+     "tomato",
+     2,
+     "pc"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "oregano",
+     1,
+     "tsp"
+    ],
+    [
+     "salt",
+     1,
+     "tsp"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Knead the flour, yeast, water, 2 tbsp olive oil and salt into a soft dough. Rest 1 hour.",
+     "Press it into an oiled tray and top with sliced tomato and onion.",
+     "Drizzle with the rest of the oil and sprinkle with oregano.",
+     "Bake at 210°C for 25-30 minutes, until golden underneath."
+    ],
+    "tr": [
+     "Un, maya, su, 2 yemek kaşığı zeytinyağı ve tuzu yumuşak bir hamur olana kadar yoğurun. 1 saat dinlendirin.",
+     "Yağlanmış tepsiye bastırıp üzerine dilimlenmiş domates ve soğan dizin.",
+     "Kalan yağı gezdirip kekik serpin.",
+     "210°C fırında altı kızarana kadar 25-30 dakika pişirin."
+    ]
+   }
+  },
+  {
+   "id": "es-tortilla",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Tortilla española",
+   "name": {
+    "en": "Spanish Tortilla",
+    "tr": "İspanyol Tortillası"
+   },
+   "desc": {
+    "en": "A thick omelette of potatoes and onion slowly cooked in olive oil, set all the way through.",
+    "tr": "Zeytinyağında yavaşça pişen patates ve soğanla kalın, tamamen pişmiş omlet."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 35,
+   "traits": [],
+   "tags": [
+    "comfort",
+    "warm",
+    "hearty"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "potato",
+     4,
+     "pc"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "egg",
+     6,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     6,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Slice the potatoes and onion thinly and cook gently in the olive oil, covered, for 20 minutes, until soft but not browned. Drain off most of the oil.",
+     "Beat the eggs with salt and mix in the potatoes. Rest 5 minutes.",
+     "Pour into a hot oiled pan and cook on low heat for 6-8 minutes.",
+     "Turn it over with the help of a plate and cook 4-5 minutes more, until set in the middle."
+    ],
+    "tr": [
+     "Patates ve soğanı ince dilimleyip zeytinyağında kapağı kapalı, kızartmadan yumuşayana kadar 20 dakika pişirin. Yağın çoğunu süzün.",
+     "Yumurtaları tuzla çırpıp patatesleri karıştırın. 5 dakika bekletin.",
+     "Kızgın yağlı tavaya dökün, kısık ateşte 6-8 dakika pişirin.",
+     "Bir tabak yardımıyla çevirip ortası pişene kadar 4-5 dakika daha pişirin."
+    ]
+   }
+  },
+  {
+   "id": "es-pan-con-tomate",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "breakfast",
+    "lunch"
+   ],
+   "nativeName": "Pan con tomate",
+   "name": {
+    "en": "Pan con Tomate",
+    "tr": "Domatesli Ekmek (Pan con Tomate)"
+   },
+   "desc": {
+    "en": "Toasted bread rubbed with garlic and ripe tomato, finished with olive oil and salt.",
+    "tr": "Sarımsak ve olgun domatesle ovulmuş kızarmış ekmek; zeytinyağı ve tuzla."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 3,
+   "traits": [],
+   "tags": [
+    "fresh",
+    "crispy",
+    "quick"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "sourdough",
+     2,
+     "pc"
+    ],
+    [
+     "tomato",
+     1,
+     "pc",
+     "raw"
+    ],
+    [
+     "garlic",
+     1,
+     "clove",
+     "raw"
+    ],
+    [
+     "olive-oil",
+     1,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Toast the bread.",
+     "Rub lightly with the cut garlic, then grate the tomato over the toast.",
+     "Drizzle with olive oil and sprinkle with salt."
+    ],
+    "tr": [
+     "Ekmeği kızartın.",
+     "Kesilmiş sarımsakla hafifçe ovun, sonra domatesi ekmeğin üzerine rendeleyin.",
+     "Zeytinyağı gezdirip tuz serpin."
+    ]
+   }
+  },
+  {
+   "id": "es-salmorejo",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Salmorejo",
+   "name": {
+    "en": "Salmorejo",
+    "tr": "Salmorejo"
+   },
+   "desc": {
+    "en": "A thick, cold Córdoba tomato and bread soup topped with chopped egg.",
+    "tr": "Kurdoba usulü, doğranmış yumurtayla servis edilen koyu, soğuk domates-ekmek çorbası."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "soup",
+    "cold",
+    "fresh"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "tomato",
+     6,
+     "pc",
+     "raw"
+    ],
+    [
+     "bread",
+     100,
+     "g"
+    ],
+    [
+     "garlic",
+     1,
+     "clove",
+     "raw"
+    ],
+    [
+     "olive-oil",
+     6,
+     "tbsp"
+    ],
+    [
+     "vinegar",
+     1,
+     "tbsp"
+    ],
+    [
+     "egg",
+     2,
+     "pc"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Hard-boil the eggs for 10 minutes, cool and chop.",
+     "Blend the tomatoes, bread, garlic, vinegar and salt until smooth, then blend in the olive oil.",
+     "Chill for at least 1 hour.",
+     "Serve cold topped with the chopped egg and a drizzle of oil."
+    ],
+    "tr": [
+     "Yumurtaları 10 dakika katı haşlayıp soğutun ve doğrayın.",
+     "Domates, ekmek, sarımsak, sirke ve tuzu pürüzsüz olana kadar çekin, ardından zeytinyağını ekleyerek çekmeye devam edin.",
+     "En az 1 saat soğutun.",
+     "Doğranmış yumurta ve biraz zeytinyağıyla soğuk servis edin."
+    ]
+   }
+  },
+  {
+   "id": "es-paella",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Paella valenciana",
+   "name": {
+    "en": "Paella Valenciana",
+    "tr": "Valensiya Paellası"
+   },
+   "desc": {
+    "en": "Saffron rice cooked in a wide pan with chicken, green beans and large white beans, without stirring, until a crust forms.",
+    "tr": "Geniş tavada tavuk, taze fasulye ve iri fasulyeyle karıştırılmadan pişen safranlı pirinç; altında kıtır tabaka oluşur."
+   },
+   "serves": 6,
+   "prep": 20,
+   "cook": 45,
+   "traits": [],
+   "tags": [
+    "hearty",
+    "smoky",
+    "comfort"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "chicken-thigh",
+     700,
+     "g"
+    ],
+    [
+     "green-beans",
+     200,
+     "g"
+    ],
+    [
+     "giant-beans",
+     150,
+     "g"
+    ],
+    [
+     "tomato",
+     2,
+     "pc"
+    ],
+    [
+     "paella-rice",
+     400,
+     "g"
+    ],
+    [
+     "saffron",
+     1,
+     "pinch"
+    ],
+    [
+     "smoked-paprika",
+     1,
+     "tsp"
+    ],
+    [
+     "rosemary",
+     0.5,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     5,
+     "tbsp"
+    ],
+    [
+     "water",
+     1300,
+     "ml"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soak the giant beans overnight and simmer for 60 minutes until tender.",
+     "Brown the chicken in the olive oil in a wide pan. Add the green beans, then the grated tomato and paprika.",
+     "Add the water, saffron, rosemary and salt and boil for 10 minutes. Scatter in the rice and cooked beans evenly.",
+     "Cook 18-20 minutes without stirring, until the rice is tender and a crust forms. Rest 5 minutes under a cloth."
+    ],
+    "tr": [
+     "İri fasulyeyi bir gece ıslatıp 60 dakika yumuşayana kadar haşlayın.",
+     "Tavuğu geniş tavada zeytinyağında kızartın. Taze fasulyeyi, sonra rendelenmiş domates ve kırmızı biberi ekleyin.",
+     "Su, safran, biberiye ve tuzu ekleyip 10 dakika kaynatın. Pirinci ve haşlanmış fasulyeyi eşit şekilde serpin.",
+     "Karıştırmadan 18-20 dakika, pirinç yumuşayıp altı kıtırlaşana kadar pişirin. Bir bez altında 5 dakika dinlendirin."
+    ]
+   }
+  },
+  {
+   "id": "es-gambas-ajillo",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Gambas al ajillo",
+   "name": {
+    "en": "Garlic Prawns (Gambas al Ajillo)",
+    "tr": "Sarımsaklı Karides (Gambas al Ajillo)"
+   },
+   "desc": {
+    "en": "Prawns sizzled in olive oil with plenty of garlic, chilli and parsley.",
+    "tr": "Bol sarımsak, acı biber ve maydanozla zeytinyağında cızırdayan karides."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 6,
+   "traits": [],
+   "tags": [
+    "quick",
+    "spicy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "shrimp",
+     400,
+     "g"
+    ],
+    [
+     "garlic",
+     5,
+     "clove"
+    ],
+    [
+     "chili-flakes",
+     0.5,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     5,
+     "tbsp"
+    ],
+    [
+     "parsley",
+     0.25,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Warm the sliced garlic and chilli in the olive oil until the garlic just turns gold.",
+     "Add the prawns and salt and cook 2-3 minutes, until pink.",
+     "Sprinkle with parsley and serve sizzling."
+    ],
+    "tr": [
+     "Dilimlenmiş sarımsak ve acı biberi zeytinyağında sarımsak altın rengine dönene kadar ısıtın.",
+     "Karides ve tuzu ekleyip pembeleşene kadar 2-3 dakika pişirin.",
+     "Maydanoz serpip cızırdarken servis edin."
+    ]
+   }
+  },
+  {
+   "id": "es-pisto",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Pisto manchego",
+   "name": {
+    "en": "Pisto (Spanish Ratatouille)",
+    "tr": "Pisto (İspanyol Sebze Yemeği)"
+   },
+   "desc": {
+    "en": "Zucchini, peppers, onion and tomato cooked slowly in olive oil until jammy.",
+    "tr": "Kabak, biber, soğan ve domates zeytinyağında reçel kıvamına gelene kadar ağır ağır pişer."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 40,
+   "traits": [],
+   "tags": [
+    "stew",
+    "warm",
+    "sweet"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "zucchini",
+     2,
+     "pc"
+    ],
+    [
+     "bell-pepper",
+     1,
+     "pc"
+    ],
+    [
+     "green-pepper",
+     2,
+     "pc"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "canned-tomato",
+     400,
+     "g"
+    ],
+    [
+     "olive-oil",
+     4,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Dice all the vegetables.",
+     "Cook the onion and garlic in the olive oil for 8 minutes, then the peppers for 8 minutes.",
+     "Add the zucchini and cook 8 minutes, then the tomatoes.",
+     "Simmer 15 minutes, until thick and soft. Season."
+    ],
+    "tr": [
+     "Tüm sebzeleri küp doğrayın.",
+     "Soğan ve sarımsağı zeytinyağında 8 dakika, ardından biberleri 8 dakika pişirin.",
+     "Kabağı ekleyip 8 dakika pişirin, sonra domatesi ekleyin.",
+     "Koyulaşıp yumuşayana kadar 15 dakika pişirin. Tuzlayın."
+    ]
+   }
+  },
+  {
+   "id": "es-escalivada",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Escalivada",
+   "name": {
+    "en": "Escalivada (Catalan Roasted Vegetables)",
+    "tr": "Escalivada (Katalan Közlenmiş Sebze)"
+   },
+   "desc": {
+    "en": "Aubergine, red pepper and onion roasted whole, peeled and dressed with olive oil.",
+    "tr": "Bütün halinde közlenip soyulan patlıcan, kırmızı biber ve soğan; zeytinyağıyla."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 45,
+   "traits": [],
+   "tags": [
+    "smoky",
+    "cold"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "aubergine",
+     2,
+     "pc"
+    ],
+    [
+     "bell-pepper",
+     2,
+     "pc"
+    ],
+    [
+     "onion",
+     2,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     4,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Rub the whole vegetables with a little olive oil and roast at 200°C for 45 minutes, turning, until soft.",
+     "Cover and leave to steam for 10 minutes, then peel.",
+     "Tear the flesh into strips.",
+     "Dress with olive oil and salt and serve at room temperature."
+    ],
+    "tr": [
+     "Sebzeleri bütün halinde biraz zeytinyağıyla ovup 200°C fırında çevirerek yumuşayana kadar 45 dakika közleyin.",
+     "Üzerini kapatıp 10 dakika terletin, sonra soyun.",
+     "Etlerini şerit şerit ayırın.",
+     "Zeytinyağı ve tuzla tatlandırıp oda sıcaklığında servis edin."
+    ]
+   }
+  },
+  {
+   "id": "es-lentejas",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Lentejas estofadas",
+   "name": {
+    "en": "Spanish Lentil Stew",
+    "tr": "İspanyol Mercimek Yahnisi"
+   },
+   "desc": {
+    "en": "Brown lentils stewed with potato, carrot, pepper and smoked paprika. A meat-free version of the home classic.",
+    "tr": "Patates, havuç, biber ve isli kırmızı biberle pişen kahverengi mercimek. Ev klasiğinin etsiz hali."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 50,
+   "traits": [],
+   "tags": [
+    "stew",
+    "hearty",
+    "smoky",
+    "comfort"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "brown-lentil",
+     300,
+     "g"
+    ],
+    [
+     "potato",
+     2,
+     "pc"
+    ],
+    [
+     "carrot",
+     1,
+     "pc"
+    ],
+    [
+     "green-pepper",
+     1,
+     "pc"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "smoked-paprika",
+     1,
+     "tsp"
+    ],
+    [
+     "bay-leaf",
+     1,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "water",
+     1400,
+     "ml"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soften the onion, garlic, pepper and carrot in the olive oil for 8 minutes. Stir in the paprika.",
+     "Add the lentils, water and bay and simmer 25 minutes.",
+     "Add the diced potato and cook 20 minutes more, until thick.",
+     "Season and serve."
+    ],
+    "tr": [
+     "Soğan, sarımsak, biber ve havucu zeytinyağında 8 dakika yumuşatın. Kırmızı biberi karıştırın.",
+     "Mercimek, su ve defneyi ekleyip 25 dakika pişirin.",
+     "Küp patatesi ekleyip koyulaşana kadar 20 dakika daha pişirin.",
+     "Tuzlayıp servis edin."
+    ]
+   }
+  },
+  {
+   "id": "es-pollo-ajillo",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Pollo al ajillo",
+   "name": {
+    "en": "Garlic Chicken (Pollo al Ajillo)",
+    "tr": "Sarımsaklı Tavuk (Pollo al Ajillo)"
+   },
+   "desc": {
+    "en": "Chicken pieces browned and braised with whole garlic cloves, bay and a little stock.",
+    "tr": "Bütün sarımsak dişleri, defne ve biraz tavuk suyuyla kızartılıp pişirilen tavuk."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 35,
+   "traits": [],
+   "tags": [
+    "warm",
+    "hearty"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "chicken-thigh",
+     800,
+     "g"
+    ],
+    [
+     "garlic",
+     10,
+     "clove"
+    ],
+    [
+     "bay-leaf",
+     2,
+     "pc"
+    ],
+    [
+     "chicken-stock",
+     200,
+     "ml"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "parsley",
+     0.25,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Season the chicken and brown well in the olive oil.",
+     "Add the lightly crushed garlic cloves and bay and cook 3 minutes.",
+     "Add the stock, cover and simmer 25 minutes.",
+     "Uncover to reduce the sauce and serve with parsley."
+    ],
+    "tr": [
+     "Tavuğu tuzlayıp zeytinyağında iyice kızartın.",
+     "Hafifçe ezilmiş sarımsak dişleri ve defneyi ekleyip 3 dakika pişirin.",
+     "Tavuk suyunu ekleyip kapağı kapalı 25 dakika pişirin.",
+     "Kapağı açıp sosu koyulaştırın, maydanozla servis edin."
+    ]
+   }
+  },
+  {
+   "id": "es-merluza-salsa-verde",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Merluza en salsa verde",
+   "name": {
+    "en": "Hake in Green Sauce",
+    "tr": "Yeşil Soslu Berlam (Merluza en Salsa Verde)"
+   },
+   "desc": {
+    "en": "Basque-style hake simmered in a light parsley and garlic sauce, thickened only by shaking the pan, with no flour.",
+    "tr": "Bask usulü; hafif maydanozlu, sarımsaklı sosta pişen berlam. Sos un yerine tava sallanarak koyulaşır."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 15,
+   "traits": [],
+   "tags": [
+    "herby",
+    "light"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "hake",
+     4,
+     "pc"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "parsley",
+     1,
+     "bunch"
+    ],
+    [
+     "olive-oil",
+     4,
+     "tbsp"
+    ],
+    [
+     "water",
+     150,
+     "ml"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Warm the chopped garlic gently in the olive oil in a wide clay or heavy pan without letting it brown.",
+     "Add the fish skin side up, the water and half the chopped parsley.",
+     "Cook on low heat for 6-8 minutes, shaking the pan in small circles the whole time: the gelatine from the fish skin binds the oil and water into a light green sauce.",
+     "Season and finish with the rest of the parsley."
+    ],
+    "tr": [
+     "Kıyılmış sarımsağı geniş toprak ya da kalın bir tavada zeytinyağında kızartmadan hafifçe ısıtın.",
+     "Balığı derisi üstte gelecek şekilde, suyu ve maydanozun yarısını ekleyin.",
+     "Kısık ateşte tavayı sürekli küçük daireler çizerek sallayarak 6-8 dakika pişirin: balık derisindeki jelatin yağ ve suyu hafif yeşil bir sosa bağlar.",
+     "Tuzlayıp kalan maydanozla bitirin."
+    ]
+   }
+  },
+  {
+   "id": "es-merluza-plancha-hafif",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Merluza a la plancha",
+   "name": {
+    "en": "Gentle Griddled Hake with Lemon",
+    "tr": "Hafif Izgara Berlam"
+   },
+   "desc": {
+    "en": "Hake fillets cooked on a hot griddle with olive oil and salt, served with lemon and soft zucchini.",
+    "tr": "Zeytinyağı ve tuzla kızgın tavada pişen berlam fileto; limon ve yumuşak kabakla."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 10,
+   "traits": [],
+   "tags": [
+    "grilled",
+    "mild",
+    "quick"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "hake",
+     2,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "zucchini",
+     1,
+     "pc"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "parsley",
+     0.1,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Peel and slice the zucchini and cook gently in 1 tbsp olive oil for 8 minutes until soft.",
+     "Brush the fish with the remaining oil and salt lightly.",
+     "Cook on a hot griddle for 3-4 minutes per side, until cooked through.",
+     "Serve with the zucchini, parsley and lemon."
+    ],
+    "tr": [
+     "Kabağı soyup dilimleyin, 1 yemek kaşığı zeytinyağında hafif ateşte 8 dakika yumuşatın.",
+     "Balığa kalan yağı sürüp hafifçe tuzlayın.",
+     "Kızgın tavada her yüzünü 3-4 dakika tamamen pişene kadar pişirin.",
+     "Kabak, maydanoz ve limonla servis edin."
+    ]
+   }
+  },
+  {
+   "id": "es-espinacas-garbanzos",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Espinacas con garbanzos",
+   "name": {
+    "en": "Seville Spinach with Chickpeas",
+    "tr": "Sevilla Usulü Nohutlu Ispanak"
+   },
+   "desc": {
+    "en": "Chickpeas and spinach cooked with garlic, cumin and smoked paprika, thickened with toasted bread.",
+    "tr": "Sarımsak, kimyon ve isli kırmızı biberle pişen nohut ve ıspanak; kızarmış ekmekle koyulaştırılır."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 20,
+   "traits": [],
+   "tags": [
+    "stew",
+    "hearty",
+    "smoky"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "chickpeas",
+     250,
+     "g"
+    ],
+    [
+     "spinach",
+     500,
+     "g"
+    ],
+    [
+     "garlic",
+     3,
+     "clove"
+    ],
+    [
+     "bread",
+     40,
+     "g"
+    ],
+    [
+     "cumin",
+     1,
+     "tsp"
+    ],
+    [
+     "smoked-paprika",
+     1,
+     "tsp"
+    ],
+    [
+     "vinegar",
+     1,
+     "tbsp"
+    ],
+    [
+     "olive-oil",
+     4,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soak the chickpeas overnight and simmer for about 60 minutes until tender.",
+     "Fry the bread and garlic in the olive oil until golden, then pound with the cumin, paprika and vinegar into a paste.",
+     "Wilt the spinach in the pan, add the chickpeas, the paste and a splash of water.",
+     "Simmer 8 minutes and season."
+    ],
+    "tr": [
+     "Nohudu bir gece ıslatıp yaklaşık 60 dakika yumuşayana kadar haşlayın.",
+     "Ekmek ve sarımsağı zeytinyağında altın rengi olana kadar kızartıp kimyon, kırmızı biber ve sirkeyle döverek ezme yapın.",
+     "Ispanağı tavada söndürün, nohut, ezme ve biraz su ekleyin.",
+     "8 dakika pişirip tuzlayın."
+    ]
+   }
+  },
+  {
+   "id": "es-pulpo-gallega",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Pulpo a la gallega",
+   "name": {
+    "en": "Galician Octopus",
+    "tr": "Galiçya Usulü Ahtapot"
+   },
+   "desc": {
+    "en": "Tender boiled octopus on sliced potato, with olive oil, smoked paprika and salt.",
+    "tr": "Dilimlenmiş patates üzerinde yumuşacık haşlanmış ahtapot; zeytinyağı, isli kırmızı biber ve tuzla."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 60,
+   "traits": [],
+   "tags": [
+    "smoky",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "octopus",
+     1000,
+     "g"
+    ],
+    [
+     "potato",
+     3,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     4,
+     "tbsp"
+    ],
+    [
+     "smoked-paprika",
+     1,
+     "tsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Simmer the octopus in unsalted water for 50-60 minutes, until a knife slides in easily.",
+     "Boil the potatoes in the same water until tender and slice them.",
+     "Cut the octopus into rounds with scissors and arrange on the potatoes.",
+     "Drizzle with olive oil and sprinkle with paprika and salt."
+    ],
+    "tr": [
+     "Ahtapotu tuzsuz suda bıçak kolayca girene kadar 50-60 dakika haşlayın.",
+     "Patatesleri aynı suda yumuşayana kadar haşlayıp dilimleyin.",
+     "Ahtapotu makasla halka halka kesip patateslerin üzerine dizin.",
+     "Zeytinyağı gezdirip isli kırmızı biber ve tuz serpin."
+    ]
+   }
+  },
+  {
+   "id": "es-crema-catalana",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Crema catalana",
+   "name": {
+    "en": "Crema Catalana",
+    "tr": "Crema Catalana"
+   },
+   "desc": {
+    "en": "A lemon and cinnamon custard with a crackling caramelised sugar top.",
+    "tr": "Limon ve tarçın kokulu muhallebi, üzerinde çıtır karamelize şeker."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 15,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "creamy",
+    "milky"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "milk",
+     500,
+     "ml"
+    ],
+    [
+     "egg",
+     4,
+     "pc"
+    ],
+    [
+     "sugar",
+     120,
+     "g"
+    ],
+    [
+     "cornstarch",
+     2,
+     "tbsp"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "cinnamon-stick",
+     1,
+     "pc"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Heat the milk with the lemon peel and cinnamon stick, then remove them.",
+     "Whisk the yolks with 80 g sugar and the cornstarch, pour in the hot milk and cook, stirring, until thick.",
+     "Pour into shallow dishes and chill for 3 hours.",
+     "Sprinkle with the remaining sugar and caramelise with a hot iron or blowtorch."
+    ],
+    "tr": [
+     "Sütü limon kabuğu ve çubuk tarçınla ısıtıp bunları çıkarın.",
+     "Sarıları 80 g şeker ve nişastayla çırpın, sıcak sütü ekleyip karıştırarak koyulaşana kadar pişirin.",
+     "Sığ kaselere döküp 3 saat soğutun.",
+     "Kalan şekeri serpip kızgın demir veya şaloma ile karamelize edin."
+    ]
+   }
+  },
+  {
+   "id": "es-arroz-con-leche",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Arroz con leche",
+   "name": {
+    "en": "Arroz con Leche",
+    "tr": "Arroz con Leche (İspanyol Sütlacı)"
+   },
+   "desc": {
+    "en": "Slow-cooked rice pudding with lemon peel and cinnamon.",
+    "tr": "Limon kabuğu ve tarçınla ağır ağır pişen sütlaç."
+   },
+   "serves": 6,
+   "prep": 5,
+   "cook": 45,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "creamy",
+    "milky",
+    "comfort"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "rice",
+     120,
+     "g"
+    ],
+    [
+     "milk",
+     1200,
+     "ml"
+    ],
+    [
+     "sugar",
+     120,
+     "g"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "cinnamon-stick",
+     1,
+     "pc"
+    ],
+    [
+     "cinnamon",
+     0.5,
+     "tsp"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Simmer the rice in water for 5 minutes and drain.",
+     "Add the milk, lemon peel and cinnamon stick and cook on low heat, stirring often, for 35-40 minutes.",
+     "Stir in the sugar and cook 5 minutes more. Remove the peel and stick.",
+     "Serve warm or cold dusted with cinnamon."
+    ],
+    "tr": [
+     "Pirinci suda 5 dakika haşlayıp süzün.",
+     "Süt, limon kabuğu ve çubuk tarçını ekleyip kısık ateşte sık sık karıştırarak 35-40 dakika pişirin.",
+     "Şekeri ekleyip 5 dakika daha pişirin. Kabuk ve tarçını çıkarın.",
+     "Ilık veya soğuk olarak tarçın serpip servis edin."
+    ]
+   }
+  },
+  {
+   "id": "es-membrillo",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "breakfast"
+   ],
+   "nativeName": "Membrillo",
+   "name": {
+    "en": "Membrillo (Quince Paste)",
+    "tr": "Membrillo (Ayva Ezmesi)"
+   },
+   "desc": {
+    "en": "Quince cooked with sugar and lemon into a firm, sliceable paste. Traditionally eaten at breakfast.",
+    "tr": "Ayva şeker ve limonla pişirilip dilimlenebilir sert bir ezmeye dönüşür. Geleneksel olarak kahvaltıda yenir."
+   },
+   "serves": 12,
+   "prep": 15,
+   "cook": 90,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "fruity"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "quince",
+     3,
+     "pc"
+    ],
+    [
+     "sugar",
+     500,
+     "g"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "water",
+     300,
+     "ml"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Peel, core and chop the quinces and simmer in the water for 25 minutes until soft. Purée.",
+     "Weigh the purée and add the same weight of sugar (about 500 g) and the lemon juice.",
+     "Cook on low heat, stirring often, for 50-60 minutes, until deep orange and very thick.",
+     "Pour into a lined tin, cool and leave to set for a day before slicing."
+    ],
+    "tr": [
+     "Ayvaları soyup çekirdeklerini çıkarın, doğrayıp suda 25 dakika yumuşayana kadar pişirin. Püre yapın.",
+     "Püreyi tartıp aynı ağırlıkta şeker (yaklaşık 500 g) ve limon suyunu ekleyin.",
+     "Kısık ateşte sık sık karıştırarak koyu turuncu ve çok koyu olana kadar 50-60 dakika pişirin.",
+     "Kağıt serili kalıba döküp soğutun ve dilimlemeden önce bir gün dinlendirin."
+    ]
+   }
+  },
+  {
+   "id": "lev-tabbouleh",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Tabbouleh",
+   "name": {
+    "en": "Tabbouleh",
+    "tr": "Tabule"
+   },
+   "desc": {
+    "en": "A Lebanese parsley salad with a little fine bulgur, tomato, mint, lemon and olive oil.",
+    "tr": "Biraz ince bulgur, domates, nane, limon ve zeytinyağıyla Lübnan usulü maydanoz salatası."
+   },
+   "serves": 4,
+   "prep": 20,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "salad",
+    "fresh",
+    "herby",
+    "tangy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "parsley",
+     3,
+     "bunch"
+    ],
+    [
+     "fresh-mint",
+     0.5,
+     "bunch"
+    ],
+    [
+     "bulgur",
+     40,
+     "g"
+    ],
+    [
+     "tomato",
+     2,
+     "pc",
+     "raw"
+    ],
+    [
+     "spring-onion",
+     3,
+     "pc",
+     "raw"
+    ],
+    [
+     "lemon",
+     2,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     4,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Rinse the bulgur and soak in the lemon juice for 15 minutes.",
+     "Chop the parsley and mint very finely and dice the tomatoes and spring onions.",
+     "Mix everything with the olive oil and salt just before serving."
+    ],
+    "tr": [
+     "Bulguru yıkayıp limon suyunda 15 dakika bekletin.",
+     "Maydanoz ve naneyi çok ince kıyın, domates ve taze soğanı küçük doğrayın.",
+     "Servisten hemen önce hepsini zeytinyağı ve tuzla karıştırın."
+    ]
+   }
+  },
+  {
+   "id": "lev-fattoush",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Fattoush",
+   "name": {
+    "en": "Fattoush",
+    "tr": "Fattuş"
+   },
+   "desc": {
+    "en": "A crunchy salad of lettuce, cucumber, tomato, fresh herbs and toasted pita, dressed with sumac and lemon.",
+    "tr": "Marul, salatalık, domates, yeşillik ve kızarmış pideyle çıtır salata; sumak ve limonla."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 8,
+   "traits": [],
+   "tags": [
+    "salad",
+    "fresh",
+    "crunchy",
+    "tangy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "pita",
+     2,
+     "pc"
+    ],
+    [
+     "lettuce",
+     1,
+     "pc"
+    ],
+    [
+     "cucumber",
+     1,
+     "pc",
+     "raw"
+    ],
+    [
+     "tomato",
+     2,
+     "pc",
+     "raw"
+    ],
+    [
+     "spring-onion",
+     3,
+     "pc",
+     "raw"
+    ],
+    [
+     "parsley",
+     0.5,
+     "bunch"
+    ],
+    [
+     "fresh-mint",
+     0.25,
+     "bunch"
+    ],
+    [
+     "sumac",
+     1,
+     "tbsp"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     4,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Cut the pita into squares and toast in the oven until crisp.",
+     "Chop the lettuce, cucumber, tomato, spring onion and herbs.",
+     "Whisk the lemon juice, olive oil, sumac and salt.",
+     "Toss everything with the pita just before serving."
+    ],
+    "tr": [
+     "Pideyi kare kesip fırında çıtırlaşana kadar kızartın.",
+     "Marul, salatalık, domates, taze soğan ve yeşillikleri doğrayın.",
+     "Limon suyu, zeytinyağı, sumak ve tuzu çırpın.",
+     "Servisten hemen önce hepsini pideyle harmanlayın."
+    ]
+   }
+  },
+  {
+   "id": "lev-mujaddara",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Mujaddara",
+   "name": {
+    "en": "Mujaddara",
+    "tr": "Mücedere"
+   },
+   "desc": {
+    "en": "Brown lentils and rice cooked together with cumin, topped with deeply caramelised onions.",
+    "tr": "Kimyonla birlikte pişen kahverengi mercimek ve pirinç, üzerinde iyice karamelize soğan."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 45,
+   "traits": [],
+   "tags": [
+    "hearty",
+    "comfort",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "brown-lentil",
+     200,
+     "g"
+    ],
+    [
+     "rice",
+     150,
+     "g"
+    ],
+    [
+     "onion",
+     3,
+     "pc"
+    ],
+    [
+     "cumin",
+     1,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     5,
+     "tbsp"
+    ],
+    [
+     "water",
+     900,
+     "ml"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Simmer the lentils in the water for 15 minutes.",
+     "Meanwhile cook the sliced onions slowly in the olive oil for 25-30 minutes, until deep brown.",
+     "Add the rinsed rice, cumin, salt and half the onions to the lentils, cover and cook on low heat for 18 minutes.",
+     "Serve topped with the remaining onions."
+    ],
+    "tr": [
+     "Mercimeği suda 15 dakika pişirin.",
+     "Bu arada piyazlık soğanları zeytinyağında 25-30 dakika, koyu kahverengi olana kadar ağır ağır pişirin.",
+     "Mercimeğe yıkanmış pirinç, kimyon, tuz ve soğanların yarısını ekleyip kapağı kapalı kısık ateşte 18 dakika pişirin.",
+     "Kalan soğanlarla servis edin."
+    ]
+   }
+  },
+  {
+   "id": "lev-shorbat-adas",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Shorbat adas",
+   "name": {
+    "en": "Lebanese Lemony Lentil Soup",
+    "tr": "Lübnan Usulü Limonlu Mercimek Çorbası"
+   },
+   "desc": {
+    "en": "Red lentil soup with cumin, served with plenty of lemon.",
+    "tr": "Kimyonlu kırmızı mercimek çorbası, bol limonla."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 30,
+   "traits": [],
+   "tags": [
+    "soup",
+    "warm",
+    "tangy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "red-lentil",
+     250,
+     "g"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "carrot",
+     1,
+     "pc"
+    ],
+    [
+     "garlic",
+     1,
+     "clove"
+    ],
+    [
+     "cumin",
+     1,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "water",
+     1300,
+     "ml"
+    ],
+    [
+     "lemon",
+     2,
+     "pc"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soften the onion, carrot and garlic in the olive oil, add the cumin.",
+     "Add the lentils and water and simmer 25 minutes.",
+     "Blend smooth and season.",
+     "Serve with lemon wedges to squeeze generously."
+    ],
+    "tr": [
+     "Soğan, havuç ve sarımsağı zeytinyağında yumuşatın, kimyonu ekleyin.",
+     "Mercimek ve suyu ekleyip 25 dakika pişirin.",
+     "Pürüzsüz çekip tuzlayın.",
+     "Bolca sıkmak için limon dilimleriyle servis edin."
+    ]
+   }
+  },
+  {
+   "id": "lev-falafel",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Falafel",
+   "name": {
+    "en": "Falafel",
+    "tr": "Falafel"
+   },
+   "desc": {
+    "en": "Crisp fried chickpea fritters with herbs and cumin, served with tahini sauce.",
+    "tr": "Yeşillik ve kimyonlu çıtır nohut köftesi, tahin sosuyla."
+   },
+   "serves": 4,
+   "prep": 25,
+   "cook": 15,
+   "traits": [
+    "fried"
+   ],
+   "tags": [
+    "crispy",
+    "herby"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "chickpeas",
+     250,
+     "g"
+    ],
+    [
+     "onion",
+     1,
+     "pc"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "parsley",
+     1,
+     "bunch"
+    ],
+    [
+     "cumin",
+     1,
+     "tsp"
+    ],
+    [
+     "baking-powder",
+     0.5,
+     "tsp"
+    ],
+    [
+     "sunflower-oil",
+     500,
+     "ml"
+    ],
+    [
+     "tahini",
+     4,
+     "tbsp"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soak the dried chickpeas overnight (do not cook them) and drain well.",
+     "Pulse with the onion, garlic, parsley, cumin, baking powder and salt to a coarse paste.",
+     "Shape into small patties and fry in hot oil for 3-4 minutes until deep golden.",
+     "Whisk the tahini with lemon juice and water into a sauce and serve."
+    ],
+    "tr": [
+     "Kuru nohudu bir gece ıslatın (haşlamayın) ve iyice süzün.",
+     "Soğan, sarımsak, maydanoz, kimyon, kabartma tozu ve tuzla robotta iri bir hamur yapın.",
+     "Küçük köfteler yapıp kızgın yağda 3-4 dakika koyu altın rengi olana kadar kızartın.",
+     "Tahini limon suyu ve suyla çırpıp sos yapın ve servis edin."
+    ]
+   }
+  },
+  {
+   "id": "lev-shish-taouk",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Shish taouk",
+   "name": {
+    "en": "Shish Taouk",
+    "tr": "Şiş Tavuk (Shish Taouk)"
+   },
+   "desc": {
+    "en": "Chicken marinated in yogurt, lemon, garlic and paprika, grilled on skewers.",
+    "tr": "Yoğurt, limon, sarımsak ve kırmızı biberle marine edilip şişte ızgara edilen tavuk."
+   },
+   "serves": 4,
+   "prep": 20,
+   "cook": 15,
+   "traits": [],
+   "tags": [
+    "grilled",
+    "tangy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "chicken-breast",
+     600,
+     "g"
+    ],
+    [
+     "yogurt",
+     100,
+     "g"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "garlic",
+     3,
+     "clove"
+    ],
+    [
+     "paprika",
+     1,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Cube the chicken.",
+     "Mix the yogurt, lemon juice, crushed garlic, paprika, olive oil and salt and marinate the chicken for 2 hours.",
+     "Thread onto skewers and grill for 10-12 minutes, turning, until cooked through."
+    ],
+    "tr": [
+     "Tavuğu küp doğrayın.",
+     "Yoğurt, limon suyu, ezilmiş sarımsak, kırmızı biber, zeytinyağı ve tuzu karıştırıp tavuğu 2 saat marine edin.",
+     "Şişlere dizip çevirerek 10-12 dakika iyice pişene kadar ızgara yapın."
+    ]
+   }
+  },
+  {
+   "id": "lev-samke-harra",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Samke harra",
+   "name": {
+    "en": "Samke Harra (Spiced Baked Fish)",
+    "tr": "Samke Harra (Baharatlı Fırın Balık)"
+   },
+   "desc": {
+    "en": "White fish baked under a tahini, lemon and herb sauce with walnuts and chilli.",
+    "tr": "Tahin, limon, yeşillik, ceviz ve acı biberli sosla fırınlanan beyaz balık."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 25,
+   "traits": [],
+   "tags": [
+    "baked",
+    "spicy"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "cod",
+     600,
+     "g"
+    ],
+    [
+     "tahini",
+     4,
+     "tbsp"
+    ],
+    [
+     "lemon",
+     2,
+     "pc"
+    ],
+    [
+     "garlic",
+     2,
+     "clove"
+    ],
+    [
+     "walnut",
+     40,
+     "g"
+    ],
+    [
+     "parsley",
+     0.5,
+     "bunch"
+    ],
+    [
+     "chili-flakes",
+     0.5,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Heat the oven to 190°C. Lay the fish in an oiled dish and season.",
+     "Whisk the tahini with lemon juice, crushed garlic and water until pourable.",
+     "Spread the sauce over the fish and scatter with walnuts, chilli and parsley.",
+     "Bake for 20-25 minutes."
+    ],
+    "tr": [
+     "Fırını 190°C'ye ısıtın. Balığı yağlanmış kaba dizip tuzlayın.",
+     "Tahini limon suyu, ezilmiş sarımsak ve suyla dökülebilir kıvama gelene kadar çırpın.",
+     "Sosu balığın üzerine yayıp ceviz, acı biber ve maydanoz serpin.",
+     "20-25 dakika pişirin."
+    ]
+   }
+  },
+  {
+   "id": "lev-foul",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "breakfast"
+   ],
+   "nativeName": "Foul medames",
+   "name": {
+    "en": "Foul Medames",
+    "tr": "Ful Medames"
+   },
+   "desc": {
+    "en": "Slow-cooked fava beans mashed with garlic, lemon, cumin and olive oil, a Levantine breakfast.",
+    "tr": "Sarımsak, limon, kimyon ve zeytinyağıyla ezilen ağır ateşte pişmiş kuru bakla; bir Levant kahvaltısı."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 90,
+   "traits": [],
+   "tags": [
+    "hearty",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "fava-beans-dried",
+     250,
+     "g"
+    ],
+    [
+     "garlic",
+     2,
+     "clove",
+     "raw"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "cumin",
+     0.5,
+     "tsp"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "parsley",
+     0.25,
+     "bunch"
+    ],
+    [
+     "tomato",
+     1,
+     "pc",
+     "raw"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Soak the beans overnight and simmer for 75-90 minutes until very soft.",
+     "Mash roughly with the crushed garlic, lemon juice, cumin and salt.",
+     "Serve topped with olive oil, chopped parsley and diced tomato."
+    ],
+    "tr": [
+     "Baklaları bir gece ıslatıp iyice yumuşayana kadar 75-90 dakika haşlayın.",
+     "Ezilmiş sarımsak, limon suyu, kimyon ve tuzla kabaca ezin.",
+     "Üzerine zeytinyağı, kıyılmış maydanoz ve küp domates koyarak servis edin."
+    ]
+   }
+  },
+  {
+   "id": "lev-labneh",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Labneh",
+   "name": {
+    "en": "Labneh with Olive Oil & Za'atar",
+    "tr": "Zeytinyağlı Zahterli Labne"
+   },
+   "desc": {
+    "en": "Thick strained yogurt cheese spread on a plate with olive oil, za'atar and mint.",
+    "tr": "Zeytinyağı, zahter ve naneyle tabağa yayılmış koyu labne."
+   },
+   "serves": 4,
+   "prep": 5,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "meze",
+    "creamy",
+    "herby"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "labneh",
+     300,
+     "g"
+    ],
+    [
+     "olive-oil",
+     2,
+     "tbsp"
+    ],
+    [
+     "zaatar",
+     1,
+     "tsp"
+    ],
+    [
+     "dried-mint",
+     0.5,
+     "tsp"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Spread the labneh on a plate, making swirls with a spoon.",
+     "Fill the swirls with olive oil.",
+     "Sprinkle with za'atar and dried mint."
+    ],
+    "tr": [
+     "Labneyi kaşıkla kıvrımlar yaparak tabağa yayın.",
+     "Kıvrımları zeytinyağıyla doldurun.",
+     "Zahter ve kuru nane serpin."
+    ]
+   }
+  },
+  {
+   "id": "lev-manakish",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "breakfast"
+   ],
+   "nativeName": "Manakish za'atar",
+   "name": {
+    "en": "Manakish Za'atar",
+    "tr": "Zahterli Manakiş"
+   },
+   "desc": {
+    "en": "Soft flatbreads spread with za'atar and olive oil, baked very hot.",
+    "tr": "Zahter ve zeytinyağı sürülüp çok sıcak fırında pişen yumuşak pideler."
+   },
+   "serves": 6,
+   "prep": 30,
+   "cook": 10,
+   "traits": [],
+   "tags": [
+    "baked",
+    "herby"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "flour",
+     400,
+     "g"
+    ],
+    [
+     "yeast",
+     1,
+     "tsp"
+    ],
+    [
+     "water",
+     250,
+     "ml"
+    ],
+    [
+     "salt",
+     1,
+     "tsp"
+    ],
+    [
+     "zaatar",
+     5,
+     "tbsp"
+    ],
+    [
+     "olive-oil",
+     6,
+     "tbsp"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Knead the flour, yeast, water, salt and 1 tbsp olive oil into a soft dough. Rest 1 hour.",
+     "Divide into 6 and roll each into a thin round.",
+     "Mix the za'atar with the remaining oil and spread over the rounds.",
+     "Bake at 250°C for 7-9 minutes, until golden underneath."
+    ],
+    "tr": [
+     "Un, maya, su, tuz ve 1 yemek kaşığı zeytinyağını yumuşak bir hamur olana kadar yoğurun. 1 saat dinlendirin.",
+     "6'ya bölüp her birini ince yuvarlak açın.",
+     "Zahteri kalan yağla karıştırıp hamurlara sürün.",
+     "250°C fırında altları kızarana kadar 7-9 dakika pişirin."
+    ]
+   }
+  },
+  {
+   "id": "lev-bayd-zaatar-hafif",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "breakfast"
+   ],
+   "nativeName": "Bayd bil za'atar",
+   "name": {
+    "en": "Boiled Eggs with Za'atar & Olive Oil",
+    "tr": "Zahterli Haşlanmış Yumurta"
+   },
+   "desc": {
+    "en": "Hard-boiled eggs dressed with olive oil and za'atar. Simple and gentle.",
+    "tr": "Zeytinyağı ve zahterle tatlandırılmış katı haşlanmış yumurta. Sade ve hafif."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 10,
+   "traits": [],
+   "tags": [
+    "mild",
+    "herby",
+    "quick"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "egg",
+     4,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     1,
+     "tbsp"
+    ],
+    [
+     "zaatar",
+     1,
+     "tsp"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Boil the eggs for 10 minutes, cool in cold water and peel.",
+     "Halve them and arrange on a plate.",
+     "Drizzle with olive oil and sprinkle with za'atar and a little salt."
+    ],
+    "tr": [
+     "Yumurtaları 10 dakika haşlayın, soğuk suda soğutup soyun.",
+     "İkiye bölüp tabağa dizin.",
+     "Zeytinyağı gezdirip zahter ve az tuz serpin."
+    ]
+   },
+   "notes": {
+    "en": "Za'atar here is the herb and sesame blend; check the label has no chilli for GI-sensitive menus.",
+    "tr": "Buradaki zahter, kekik ve susam karışımıdır; GI-hassas menüler için etikette acı biber olmadığını kontrol edin."
+   }
+  },
+  {
+   "id": "es-revuelto-calabacin",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "breakfast"
+   ],
+   "nativeName": "Revuelto de calabacín",
+   "name": {
+    "en": "Soft Scrambled Eggs with Zucchini",
+    "tr": "Kabaklı Yumuşak Yumurta (Revuelto)"
+   },
+   "desc": {
+    "en": "Spanish revuelto: eggs scrambled slowly with soft zucchini in olive oil.",
+    "tr": "İspanyol revueltosu: zeytinyağında yumuşak kabakla yavaşça karıştırılarak pişen yumurta."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 12,
+   "traits": [],
+   "tags": [
+    "mild",
+    "warm",
+    "quick"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "zucchini",
+     1,
+     "pc"
+    ],
+    [
+     "egg",
+     4,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     1,
+     "tbsp"
+    ],
+    [
+     "parsley",
+     0.1,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Peel and dice the zucchini and cook in the olive oil for 8 minutes until soft.",
+     "Add the beaten eggs with a pinch of salt.",
+     "Stir slowly over low heat until fully set but still soft. Sprinkle with parsley."
+    ],
+    "tr": [
+     "Kabağı soyup küp doğrayın, zeytinyağında 8 dakika yumuşayana kadar pişirin.",
+     "Bir tutam tuzla çırpılmış yumurtaları ekleyin.",
+     "Kısık ateşte yavaşça karıştırarak tamamen pişene ama yumuşak kalana kadar pişirin. Maydanoz serpin."
+    ]
+   }
+  },
+  {
+   "id": "med-melone-menta",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Melone e menta",
+   "name": {
+    "en": "Melon with Mint & Lime",
+    "tr": "Naneli Limonlu Kavun"
+   },
+   "desc": {
+    "en": "Chilled melon cubes with lime and torn mint. No added sugar.",
+    "tr": "Misket limonu ve naneyle soğuk kavun küpleri. Şeker eklenmez."
+   },
+   "serves": 4,
+   "prep": 5,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "fresh",
+    "fruity",
+    "cold"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "melon",
+     600,
+     "g"
+    ],
+    [
+     "lime",
+     1,
+     "pc"
+    ],
+    [
+     "fresh-mint",
+     0.1,
+     "bunch"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Peel, seed and cube the melon.",
+     "Squeeze over the lime and toss with torn mint.",
+     "Chill and serve."
+    ],
+    "tr": [
+     "Kavunu soyup çekirdeklerini çıkarın ve küp doğrayın.",
+     "Misket limonunu sıkıp elle koparılmış naneyle harmanlayın.",
+     "Soğutup servis edin."
+    ]
+   }
+  },
+  {
+   "id": "gr-portokalia-kanela",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Portokalia me kanela",
+   "name": {
+    "en": "Oranges with Cinnamon & Pistachio",
+    "tr": "Tarçınlı Fıstıklı Portakal"
+   },
+   "desc": {
+    "en": "Sliced oranges with a dusting of cinnamon and chopped pistachios, a light Greek dessert. No added sugar.",
+    "tr": "Tarçın ve kıyılmış fıstık serpilmiş portakal dilimleri; hafif bir Yunan tatlısı. Şeker eklenmez."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "fresh",
+    "fruity"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "orange",
+     4,
+     "pc"
+    ],
+    [
+     "cinnamon",
+     0.25,
+     "tsp"
+    ],
+    [
+     "pistachio",
+     20,
+     "g"
+    ],
+    [
+     "orange-blossom-water",
+     1,
+     "tsp"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Peel the oranges with a knife, removing the pith, and slice into rounds.",
+     "Arrange on a plate and sprinkle with the orange blossom water.",
+     "Dust with cinnamon and scatter with pistachios."
+    ],
+    "tr": [
+     "Portakalları bıçakla beyaz zarı kalmayacak şekilde soyup halka dilimleyin.",
+     "Tabağa dizip portakal çiçeği suyunu serpin.",
+     "Tarçın ve fıstık serpin."
+    ]
+   }
+  },
+  {
+   "id": "med-yogurt-orange",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "breakfast",
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Strained yogurt with orange",
+   "name": {
+    "en": "Strained Yogurt with Walnuts & Orange",
+    "tr": "Portakallı Cevizli Süzme Yoğurt"
+   },
+   "desc": {
+    "en": "Strained yogurt with orange segments, walnuts and a few drops of orange blossom water. No added sugar.",
+    "tr": "Portakal dilimleri, ceviz ve birkaç damla portakal çiçeği suyuyla süzme yoğurt. Şeker eklenmez."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 0,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "creamy",
+    "fruity"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "strained-yogurt",
+     300,
+     "g"
+    ],
+    [
+     "orange",
+     1,
+     "pc"
+    ],
+    [
+     "walnut",
+     30,
+     "g"
+    ],
+    [
+     "orange-blossom-water",
+     0.5,
+     "tsp"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Segment the orange.",
+     "Spoon the yogurt into bowls and stir in the orange blossom water.",
+     "Top with orange and chopped walnuts."
+    ],
+    "tr": [
+     "Portakalı dilimlerine ayırın.",
+     "Yoğurdu kaselere koyup portakal çiçeği suyunu karıştırın.",
+     "Üzerine portakal ve kıyılmış ceviz koyun."
+    ]
+   }
+  },
+  {
+   "id": "med-baked-pears-tahini",
+   "cuisine": "Mediterranean",
+   "course": "dessert",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Baked pears with tahini",
+   "name": {
+    "en": "Baked Pears with Tahini & Almonds",
+    "tr": "Tahinli Bademli Fırın Armut"
+   },
+   "desc": {
+    "en": "Pear halves baked soft, drizzled with tahini and scattered with toasted almonds. No added sugar.",
+    "tr": "Yumuşayana kadar fırınlanan yarım armutlar; tahin ve kavrulmuş bademle. Şeker eklenmez."
+   },
+   "serves": 4,
+   "prep": 10,
+   "cook": 30,
+   "traits": [],
+   "tags": [
+    "sweet",
+    "baked",
+    "fruity",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "pear",
+     4,
+     "pc"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "tahini",
+     2,
+     "tbsp"
+    ],
+    [
+     "almonds",
+     30,
+     "g"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Heat the oven to 180°C. Halve and core the pears.",
+     "Place cut side up in a dish with a squeeze of lemon and a splash of water.",
+     "Bake for 25-30 minutes, until tender.",
+     "Drizzle with tahini and scatter with toasted chopped almonds."
+    ],
+    "tr": [
+     "Fırını 180°C'ye ısıtın. Armutları ikiye bölüp çekirdek yuvalarını oyun.",
+     "Kesik yüzleri üstte, biraz limon ve suyla kaba dizin.",
+     "Yumuşayana kadar 25-30 dakika pişirin.",
+     "Tahin gezdirip kavrulmuş kıyılmış badem serpin."
+    ]
+   }
+  },
+  {
+   "id": "gr-kolokythakia-vrasta",
+   "cuisine": "Mediterranean",
+   "course": "starter",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Kolokythakia vrasta",
+   "name": {
+    "en": "Boiled Zucchini with Lemon & Olive Oil",
+    "tr": "Limonlu Zeytinyağlı Haşlanmış Kabak"
+   },
+   "desc": {
+    "en": "Young zucchini boiled until tender and dressed warm with olive oil, lemon and salt, as served in Greek tavernas.",
+    "tr": "Yumuşayana kadar haşlanan körpe kabaklar; ılıkken zeytinyağı, limon ve tuzla, Yunan tavernalarındaki gibi."
+   },
+   "serves": 4,
+   "prep": 5,
+   "cook": 10,
+   "traits": [],
+   "tags": [
+    "mild",
+    "tangy",
+    "warm"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "zucchini",
+     4,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "lemon",
+     1,
+     "pc"
+    ],
+    [
+     "dill",
+     0.1,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Trim the zucchini and cut into thick pieces.",
+     "Boil in salted water for 8-10 minutes, until tender. Drain.",
+     "Dress while warm with olive oil, lemon juice and dill."
+    ],
+    "tr": [
+     "Kabakların uçlarını kesip kalın parçalara bölün.",
+     "Tuzlu suda 8-10 dakika yumuşayana kadar haşlayıp süzün.",
+     "Ilıkken zeytinyağı, limon suyu ve dereotuyla tatlandırın."
+    ]
+   }
+  },
+  {
+   "id": "gr-arni-fasolakia-hafif",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "lunch",
+    "dinner"
+   ],
+   "nativeName": "Arni me fasolakia",
+   "name": {
+    "en": "Gentle Lamb with Green Beans & Tomato",
+    "tr": "Hafif Taze Fasulyeli Kuzu"
+   },
+   "desc": {
+    "en": "Lamb braised until tender with green beans and peeled tomato. A mild version of the Greek classic, without onion or garlic.",
+    "tr": "Taze fasulye ve soyulmuş domatesle yumuşayana kadar pişen kuzu. Soğansız, sarımsaksız hafif bir Yunan klasiği."
+   },
+   "serves": 4,
+   "prep": 15,
+   "cook": 100,
+   "traits": [],
+   "tags": [
+    "stew",
+    "mild",
+    "warm",
+    "comfort"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "lamb",
+     600,
+     "g"
+    ],
+    [
+     "green-beans",
+     500,
+     "g"
+    ],
+    [
+     "tomato",
+     3,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     3,
+     "tbsp"
+    ],
+    [
+     "water",
+     600,
+     "ml"
+    ],
+    [
+     "parsley",
+     0.25,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Simmer the lamb in the water with 1 tbsp olive oil, covered, for 60 minutes.",
+     "Peel and grate the tomatoes.",
+     "Add the green beans, tomato and the rest of the oil and cook 35-40 minutes more, until the beans are very soft.",
+     "Season with salt and finish with parsley."
+    ],
+    "tr": [
+     "Kuzuyu 1 yemek kaşığı zeytinyağıyla suda kapağı kapalı 60 dakika pişirin.",
+     "Domatesleri soyup rendeleyin.",
+     "Taze fasulye, domates ve kalan yağı ekleyip fasulyeler iyice yumuşayana kadar 35-40 dakika daha pişirin.",
+     "Tuzlayıp maydanozla bitirin."
+    ]
+   },
+   "notes": {
+    "en": "Written for the GI-sensitive mode (lamb allowed by user decision 2026-12-19).",
+    "tr": "GI-hassas mod için yazıldı (kuzu 19.12.2026 kullanıcı kararıyla serbest)."
+   }
+  },
+  {
+   "id": "gr-avga-domata-hafif",
+   "cuisine": "Mediterranean",
+   "course": "main",
+   "meals": [
+    "breakfast"
+   ],
+   "nativeName": "Avga me domata",
+   "name": {
+    "en": "Gentle Eggs in Tomato",
+    "tr": "Hafif Domatesli Yumurta"
+   },
+   "desc": {
+    "en": "Peeled, grated tomato cooked down in olive oil with eggs set in it until fully cooked. Plain, with no onion or pepper.",
+    "tr": "Zeytinyağında koyulaşan soyulmuş, rendelenmiş domatese kırılan yumurtalar tamamen pişer. Sade; soğansız, biberiz."
+   },
+   "serves": 2,
+   "prep": 5,
+   "cook": 15,
+   "traits": [],
+   "tags": [
+    "mild",
+    "warm",
+    "quick"
+   ],
+   "status": "draft",
+   "ingredients": [
+    [
+     "tomato",
+     3,
+     "pc"
+    ],
+    [
+     "egg",
+     4,
+     "pc"
+    ],
+    [
+     "olive-oil",
+     1,
+     "tbsp"
+    ],
+    [
+     "parsley",
+     0.1,
+     "bunch"
+    ],
+    [
+     "salt",
+     null,
+     "taste"
+    ]
+   ],
+   "steps": {
+    "en": [
+     "Peel and grate the tomatoes.",
+     "Cook in the olive oil for 8-10 minutes, until thick.",
+     "Crack in the eggs, cover and cook on low heat for 6-7 minutes, until whites and yolks are set.",
+     "Season lightly and sprinkle with parsley."
+    ],
+    "tr": [
+     "Domatesleri soyup rendeleyin.",
+     "Zeytinyağında koyulaşana kadar 8-10 dakika pişirin.",
+     "Yumurtaları kırın, kapağı kapalı kısık ateşte beyazlar ve sarılar pişene kadar 6-7 dakika pişirin.",
+     "Az tuz ekleyip maydanoz serpin."
+    ]
+   }
+  }
+ ]
+}

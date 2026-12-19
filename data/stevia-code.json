@@ -1,0 +1,262 @@
+{
+  "_doc": "The Stevia code (user's name, 2026-12-19): named, researched replacements that keep a dish in its cuisine but let it fit a condition. Each entry replaces one ingredient with another that has a stated ratio, the dish types it works in, the dish types it does not, and the modes it unlocks. Used when writing recipes now; the app may later show these as hints on recipe lines. Ratios are starting points from baking guides (Thrive Market, Big Bolder Baking, Swanson, Fitonapp, Minimalist Baker): test before publishing. Never erythritol blends, never potassium salt substitutes.",
+  "codes": [
+    {
+      "id": "stevia-for-sugar",
+      "replaces": [
+        "sugar",
+        "honey"
+      ],
+      "use": "stevia",
+      "ratio": "to taste; the step states the sugar it stands for",
+      "worksIn": [
+        "pelte",
+        "pudding",
+        "granita",
+        "drinks",
+        "yogurt",
+        "compote"
+      ],
+      "notFor": [
+        "jam",
+        "membrillo",
+        "meringue",
+        "caramel",
+        "syrup-soaked pastry"
+      ],
+      "unlocks": [
+        "chemo",
+        "diabetes",
+        "hypoglycemia",
+        "heart",
+        "gout",
+        "goiter-hashimoto",
+        "Glucose-free",
+        "Keto"
+      ],
+      "note": "Pure stevia only: many stevia and monk fruit blends contain erythritol."
+    },
+    {
+      "id": "almond-for-flour",
+      "replaces": [
+        "flour",
+        "whole-wheat-flour",
+        "semolina"
+      ],
+      "use": "almond-flour",
+      "ratio": "1:1 by weight in cakes, quick breads and cookies, plus 1 extra egg per 200 g; up to 1/3 in yeast dough",
+      "worksIn": [
+        "cake",
+        "quick bread",
+        "cookie",
+        "crumble",
+        "coating",
+        "meatball binder"
+      ],
+      "notFor": [
+        "yeast bread on its own",
+        "phyllo",
+        "pasta"
+      ],
+      "unlocks": [
+        "goiter-hashimoto",
+        "Coeliac",
+        "Gluten-free",
+        "Keto",
+        "diabetes",
+        "hypoglycemia",
+        "heart",
+        "chemo"
+      ],
+      "note": "The only flour code that also fits GI/chemo (nuts are allowed; grains and legumes are not)."
+    },
+    {
+      "id": "hazelnut-for-flour",
+      "replaces": [
+        "flour",
+        "whole-wheat-flour"
+      ],
+      "use": "hazelnut-flour",
+      "ratio": "as almond flour; stronger flavour, best in desserts",
+      "worksIn": [
+        "cake",
+        "cookie",
+        "crumble"
+      ],
+      "notFor": [
+        "savoury sauce",
+        "yeast bread"
+      ],
+      "unlocks": [
+        "goiter-hashimoto",
+        "Coeliac",
+        "Gluten-free",
+        "Keto",
+        "diabetes",
+        "hypoglycemia",
+        "chemo"
+      ]
+    },
+    {
+      "id": "chickpea-for-flour",
+      "replaces": [
+        "flour",
+        "whole-wheat-flour"
+      ],
+      "use": "chickpea-flour",
+      "ratio": "3/4 of the wheat weight; or half chickpea, half almond in baking",
+      "worksIn": [
+        "flatbread (socca, farinata)",
+        "fritter",
+        "batter",
+        "pancake",
+        "savoury loaf",
+        "sauce thickener"
+      ],
+      "notFor": [
+        "sweet cake on its own",
+        "yeast bread"
+      ],
+      "unlocks": [
+        "goiter-hashimoto",
+        "Coeliac",
+        "Gluten-free",
+        "diabetes",
+        "hypoglycemia",
+        "heart",
+        "gout",
+        "Vegan (as egg replacer)"
+      ],
+      "note": "Legume: not for GI/chemo."
+    },
+    {
+      "id": "buckwheat-for-flour",
+      "replaces": [
+        "flour",
+        "whole-wheat-flour"
+      ],
+      "use": "buckwheat-flour",
+      "ratio": "1:1 in pancakes and crêpes; at most half of the flour in cakes and breads, mixed with almond or rice flour",
+      "worksIn": [
+        "crêpe (galette)",
+        "pancake",
+        "blini",
+        "noodles",
+        "rustic bread mixed"
+      ],
+      "notFor": [
+        "delicate sponge",
+        "phyllo"
+      ],
+      "unlocks": [
+        "goiter-hashimoto",
+        "Coeliac",
+        "Gluten-free",
+        "diabetes",
+        "hypoglycemia",
+        "heart"
+      ],
+      "note": "Wholegrain and gluten-free. Not for GI/chemo (grain). Coeliac users need a certified gluten-free pack."
+    },
+    {
+      "id": "coconut-for-flour",
+      "replaces": [
+        "flour",
+        "whole-wheat-flour"
+      ],
+      "use": "coconut-flour",
+      "ratio": "1/4-1/3 of the wheat weight, with 1 extra egg and more liquid; very absorbent",
+      "worksIn": [
+        "pancake",
+        "muffin",
+        "cake written for it"
+      ],
+      "notFor": [
+        "sauce",
+        "bread",
+        "pastry"
+      ],
+      "unlocks": [
+        "goiter-hashimoto",
+        "Coeliac",
+        "Gluten-free",
+        "Keto",
+        "diabetes",
+        "hypoglycemia"
+      ],
+      "note": "High in saturated fat: not for heart."
+    },
+    {
+      "id": "wholewheat-for-white",
+      "replaces": [
+        "flour",
+        "pasta",
+        "bread"
+      ],
+      "use": "whole-wheat-flour / whole-wheat-pasta",
+      "ratio": "1:1, with a little more liquid",
+      "worksIn": [
+        "bread",
+        "pasta",
+        "pastry",
+        "flatbread"
+      ],
+      "notFor": [
+        "phyllo",
+        "very light sponge"
+      ],
+      "unlocks": [
+        "diabetes",
+        "hypoglycemia",
+        "heart"
+      ],
+      "note": "Still contains gluten: not for Hashimoto or coeliac."
+    },
+    {
+      "id": "no-flour-thickening",
+      "replaces": [
+        "flour as thickener",
+        "cornstarch"
+      ],
+      "use": "reduction, vegetable purée, egg-lemon, tahini or pan-shaking emulsion",
+      "ratio": "n/a",
+      "worksIn": [
+        "sauce",
+        "soup",
+        "stew"
+      ],
+      "notFor": [],
+      "unlocks": [
+        "goiter-hashimoto",
+        "Coeliac",
+        "Gluten-free",
+        "diabetes",
+        "hypoglycemia",
+        "heart",
+        "gout"
+      ]
+    },
+    {
+      "id": "ginger-for-gi",
+      "replaces": [
+        "spice (GI only)"
+      ],
+      "use": "ginger (fresh only)",
+      "ratio": "a thin slice to 1 tsp grated per portion (roughly 0.5-1 g a day)",
+      "worksIn": [
+        "soup",
+        "compote",
+        "tea",
+        "rice",
+        "fish"
+      ],
+      "notFor": [
+        "fried dishes"
+      ],
+      "unlocks": [
+        "chemo"
+      ],
+      "note": "User decision 2026-12-19: fresh ginger passes GI; ground or dried ginger stays a spice and is blocked. Trials show some benefit for acute chemotherapy nausea."
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+import { R } from '../../lib.mjs';
+export default [
+
+R('Psari plaki','gr-psari-plaki','main','LD',4,15,35,'',
+ ['Psari Plaki (Baked Fish with Tomato)','White fish baked on a bed of onion, tomato, garlic and parsley in olive oil.'],
+ ['Psari Plaki (Domatesli Fırın Balık)','Soğan, domates, sarımsak ve maydanoz yatağında zeytinyağıyla fırınlanan beyaz balık.'],
+ 'cod 600 g; onion 2 pc; garlic 2 clove; tomato 3 pc; parsley 0.5 bunch; olive-oil 4 tbsp; lemon 1 pc; salt - taste',
+ ['Heat the oven to 190°C. Soften the sliced onion and garlic in the olive oil for 8 minutes.','Add the chopped tomatoes and parsley and cook 5 minutes.','Lay the fish in a dish, spoon the sauce over and add lemon slices.','Bake for 20-25 minutes, until the fish flakes.'],
+ ['Fırını 190°C\'ye ısıtın. Piyazlık soğan ve sarımsağı zeytinyağında 8 dakika yumuşatın.','Doğranmış domates ve maydanozu ekleyip 5 dakika pişirin.','Balığı kaba dizin, sosu üzerine yayıp limon dilimleri ekleyin.','Balık kolayca ayrılana kadar 20-25 dakika pişirin.']),
+
+R('Fakes','gr-fakes','starter','LD',4,10,45,'',
+ ['Fakes (Greek Lentil Soup)','Brown lentils simmered with garlic, bay and tomato, finished with a splash of vinegar.'],
+ ['Fakes (Yunan Mercimek Çorbası)','Sarımsak, defne ve domatesle pişen kahverengi mercimek, bir dokunuş sirkeyle.'],
+ 'brown-lentil 300 g; onion 1 pc; garlic 2 clove; carrot 1 pc; tomato-paste 1 tbsp; bay-leaf 2 pc; olive-oil 4 tbsp; vinegar 1 tbsp; water 1400 ml; salt - taste',
+ ['Rinse the lentils.','Soften the onion, garlic and carrot in the olive oil, then stir in the tomato paste.','Add the lentils, water and bay and simmer 40 minutes, until soft.','Season with salt and add the vinegar just before serving.'],
+ ['Mercimeği yıkayın.','Soğan, sarımsak ve havucu zeytinyağında yumuşatıp salçayı ekleyin.','Mercimek, su ve defneyi ekleyip yumuşayana kadar 40 dakika pişirin.','Tuzlayıp servisten hemen önce sirkeyi ekleyin.']),
+
+R('Kotosoupa avgolemono','gr-avgolemono','starter','LD',4,10,60,'',
+ ['Avgolemono Chicken Soup','Chicken broth with rice, bound with egg and lemon until silky.'],
+ ['Avgolemono (Terbiyeli Tavuk Çorbası)','Pirinçli tavuk suyu; yumurta ve limonla ipeksi kıvamda terbiye edilir.'],
+ 'chicken-whole 600 g; water 1800 ml; rice 80 g; egg 2 pc; lemon 2 pc; salt - taste',
+ ['Simmer the chicken in the water for 45 minutes. Lift out and shred, discarding skin and bones.','Cook the rice in the strained broth for 15 minutes and return the chicken.','Whisk the eggs with the lemon juice, then slowly whisk in two ladles of hot broth.','Stir into the pot on low heat until slightly thickened, without boiling. Season.'],
+ ['Tavuğu suda 45 dakika haşlayın. Çıkarıp derisini ve kemiklerini ayırarak didikleyin.','Pirinci süzülmüş suda 15 dakika pişirip tavuğu geri koyun.','Yumurtaları limon suyuyla çırpın, iki kepçe sıcak suyu yavaşça çırparak ekleyin.','Kısık ateşte kaynatmadan hafifçe koyulaşana kadar tencereye karıştırın. Tuzlayın.']),
+
+R('Psarosoupa avgolemono','gr-psarosoupa-hafif','starter','LD',4,15,30,'',
+ ['Gentle Greek Fish Soup with Egg & Lemon','Sea bass poached in a light broth with zucchini and basmati, bound with egg and lemon. Without the usual onion, carrot or potato.'],
+ ['Hafif Yunan Balık Çorbası','Kabak ve basmatiyle hafif suda pişen levrek; yumurta ve limonla terbiye. Her zamanki soğan, havuç ve patates yok.'],
+ 'sea-bass 400 g; water 1300 ml; zucchini 1 pc; basmati-rice 60 g; egg 1 pc; lemon 1 pc; olive-oil 1 tbsp; salt - taste',
+ ['Poach the fish for 10 minutes, lift out, remove bones and skin and flake. Strain the broth.','Simmer the basmati and peeled, diced zucchini in the broth for 15 minutes.','Whisk the egg with the lemon juice, temper with two ladles of broth and stir in. Cook gently for 4 minutes until the egg is cooked.','Return the fish, add the olive oil and salt and serve warm.'],
+ ['Balığı 10 dakika haşlayıp çıkarın, kılçık ve derisini ayıklayıp didikleyin. Suyunu süzün.','Basmati ve soyulup küp doğranmış kabağı bu suda 15 dakika pişirin.','Yumurtayı limon suyuyla çırpın, iki kepçe suyla ılıştırıp ekleyin. Yumurta pişene kadar hafif ateşte 4 dakika pişirin.','Balığı geri koyun, zeytinyağı ve tuz ekleyip ılık servis edin.']),
+
+R('Revithada','gr-revithada','main','LD',4,15,180,'',
+ ['Revithada (Sifnos Baked Chickpeas)','Chickpeas baked slowly for hours in a clay pot with onion, olive oil, lemon and bay.'],
+ ['Revithada (Fırında Nohut)','Soğan, zeytinyağı, limon ve defneyle toprak kapta saatlerce fırınlanan nohut.'],
+ 'chickpeas 400 g; onion 2 pc; olive-oil 6 tbsp; lemon 1 pc; bay-leaf 2 pc; rosemary 0.5 tsp; water 1200 ml; salt - taste',
+ ['Soak the chickpeas overnight and drain.','Put them in a clay pot or casserole with the sliced onion, olive oil, bay, rosemary, salt and water.','Cover and bake at 160°C for 3 hours, until creamy and soft.','Stir in the lemon juice before serving.'],
+ ['Nohudu bir gece ıslatıp süzün.','Toprak kaba veya güvece halka soğan, zeytinyağı, defne, biberiye, tuz ve suyla koyun.','Kapağı kapalı 160°C fırında kremamsı ve yumuşak olana kadar 3 saat pişirin.','Servisten önce limon suyunu karıştırın.']),
+
+R('Horta vrasta','gr-horta','starter','LD',4,10,10,'',
+ ['Horta (Boiled Greens with Lemon)','Tender greens boiled and dressed warm with olive oil and lemon.'],
+ ['Horta (Limonlu Haşlanmış Yeşillik)','Haşlanan körpe yeşillikler; ılıkken zeytinyağı ve limonla.'],
+ 'chard 1 bunch; spinach 300 g; olive-oil 3 tbsp; lemon 1 pc; salt - taste',
+ ['Wash the greens and trim tough stems.','Boil in salted water for 5-8 minutes, until tender. Drain well.','Dress while warm with olive oil, lemon juice and salt.'],
+ ['Yeşillikleri yıkayıp sert saplarını ayıklayın.','Tuzlu suda 5-8 dakika yumuşayana kadar haşlayıp iyice süzün.','Ilıkken zeytinyağı, limon suyu ve tuzla tatlandırın.']),
+
+R('Galaktoboureko','gr-galaktoboureko','dessert','LD',12,30,50,'',
+ ['Galaktoboureko','A semolina custard baked between buttered phyllo sheets and soaked in lemon syrup.'],
+ ['Galaktoboureko','Tereyağlı yufka katları arasında fırınlanan irmikli muhallebi, limonlu şerbetle ıslatılır.'],
+ 'milk 1000 ml; semolina 150 g; sugar 350 g; egg 4 pc; butter 150 g; phyllo 12 pc; water 250 ml; lemon 1 pc',
+ ['Make a syrup with 200 g sugar, the water and lemon peel; boil 8 minutes and cool.','Heat the milk with 150 g sugar, whisk in the semolina and cook until thick. Cool slightly and beat in the eggs and 30 g butter.','Layer half the phyllo in a buttered dish, brushing each sheet, pour in the custard and cover with the rest.','Bake at 180°C for 45-50 minutes, then pour the cold syrup over the hot pie.'],
+ ['200 g şeker, su ve limon kabuğuyla şerbet yapın; 8 dakika kaynatıp soğutun.','Sütü 150 g şekerle ısıtın, irmiği çırparak ekleyip koyulaşana kadar pişirin. Biraz soğutup yumurtaları ve 30 g tereyağını çırparak ekleyin.','Yufkaların yarısını her birine yağ sürerek yağlanmış kaba dizin, muhallebiyi dökün, kalanıyla kapatın.','180°C fırında 45-50 dakika pişirin, soğuk şerbeti sıcak tatlının üzerine dökün.']),
+
+R('Loukoumades','gr-loukoumades','dessert','LD',6,20,20,'fried',
+ ['Loukoumades (Honey Doughnuts)','Small fried yeast doughnuts soaked in warm honey syrup with cinnamon and walnuts.'],
+ ['Lokma (Loukoumades)','Ilık ballı şerbete batırılan, tarçın ve cevizli küçük mayalı kızartma hamurlar.'],
+ 'flour 250 g; yeast 1 tsp; water 250 ml; sunflower-oil 500 ml; honey 150 g; cinnamon 0.5 tsp; walnut 40 g',
+ ['Mix the flour, yeast, 220 ml warm water and a pinch of salt into a loose batter. Rest 1 hour until bubbly.','Warm the honey with 30 ml water.','Drop small spoonfuls of batter into hot oil and fry until golden, about 3 minutes. Drain.','Pour the honey over and top with cinnamon and chopped walnuts.'],
+ ['Un, maya, 220 ml ılık su ve bir tutam tuzu akışkan bir hamur olana kadar karıştırın. Kabarcıklanana kadar 1 saat bekletin.','Balı 30 ml suyla ısıtın.','Hamuru küçük kaşıklarla kızgın yağa bırakıp altın rengi olana kadar yaklaşık 3 dakika kızartın. Süzün.','Üzerine balı dökün, tarçın ve kıyılmış ceviz serpin.']),
+
+R('Portokalopita','gr-portokalopita','dessert','LD',12,20,45,'',
+ ['Portokalopita (Orange Phyllo Cake)','A syrup-soaked cake made with dried, crumbled phyllo, yogurt and orange.'],
+ ['Portokalopita (Portakallı Yufka Keki)','Kurutulup ufalanmış yufka, yoğurt ve portakalla yapılan şerbetli kek.'],
+ 'phyllo 10 pc; egg 4 pc; sugar 350 g; yogurt 200 g; olive-oil 100 ml; orange 3 pc; baking-powder 2 tsp; water 250 ml',
+ ['Tear the phyllo and leave it to dry for a few hours, or dry it in a low oven.','Boil 200 g sugar with the water and the juice of one orange for 8 minutes. Cool.','Beat the eggs with 150 g sugar, add the yogurt, oil, zest and juice of two oranges and the baking powder, then fold in the phyllo.','Bake at 180°C for 40-45 minutes and pour the cold syrup over the hot cake.'],
+ ['Yufkayı parçalayıp birkaç saat kurumaya bırakın veya düşük ısıda fırında kurutun.','200 g şekeri su ve bir portakalın suyuyla 8 dakika kaynatıp soğutun.','Yumurtaları 150 g şekerle çırpın; yoğurt, yağ, iki portakalın kabuğu ve suyu ve kabartma tozunu ekleyip yufkayı katın.','180°C fırında 40-45 dakika pişirip soğuk şerbeti sıcak kekin üzerine dökün.']),
+
+R('Strapatsada','gr-strapatsada','main','B',2,5,15,'',
+ ['Strapatsada (Eggs with Tomato & Feta)','Grated tomato cooked down in olive oil with eggs scrambled in and feta crumbled on top.'],
+ ['Strapatsada (Domatesli Peynirli Yumurta)','Zeytinyağında pişen rendelenmiş domatese karıştırılan yumurta, üzerine beyaz peynir.'],
+ 'tomato 3 pc; egg 4 pc; feta 60 g; olive-oil 2 tbsp; oregano 0.25 tsp; salt - taste',
+ ['Grate the tomatoes and cook in the olive oil until thick, about 8 minutes.','Add the beaten eggs and stir gently until fully set.','Top with crumbled feta and oregano.'],
+ ['Domatesleri rendeleyip zeytinyağında koyulaşana kadar yaklaşık 8 dakika pişirin.','Çırpılmış yumurtaları ekleyip tamamen pişene kadar hafifçe karıştırın.','Ufalanmış peynir ve kekik serpin.']),
+
+R('Yiaourti me meli kai karydia','gr-yiaourti-fruta','dessert','BLD',2,5,0,'',
+ ['Greek Yogurt with Figs & Walnuts','Strained yogurt with fresh figs, walnuts and a little cinnamon.'],
+ ['İncirli Cevizli Süzme Yoğurt','Taze incir, ceviz ve biraz tarçınla süzme yoğurt.'],
+ 'strained-yogurt 300 g; fresh-fig 3 pc; walnut 30 g; cinnamon 0.25 tsp',
+ ['Quarter the figs.','Spoon the yogurt into two bowls and top with the figs and chopped walnuts.','Dust with cinnamon.'],
+ ['İncirleri dörde bölün.','Yoğurdu iki kaseye paylaştırıp üzerine incir ve kıyılmış ceviz koyun.','Tarçın serpin.']),
+
+R('Lagana me elaiolado','gr-ladenia','starter','BL',6,30,30,'',
+ ['Ladenia (Olive Oil Flatbread)','A soft olive oil flatbread from Kimolos topped with tomato, onion and oregano.'],
+ ['Ladenia (Zeytinyağlı Pide)','Domates, soğan ve kekikle kaplı, Kimolos adasından yumuşak zeytinyağlı pide.'],
+ 'flour 400 g; yeast 1 tsp; water 250 ml; olive-oil 5 tbsp; tomato 2 pc; onion 1 pc; oregano 1 tsp; salt 1 tsp',
+ ['Knead the flour, yeast, water, 2 tbsp olive oil and salt into a soft dough. Rest 1 hour.','Press it into an oiled tray and top with sliced tomato and onion.','Drizzle with the rest of the oil and sprinkle with oregano.','Bake at 210°C for 25-30 minutes, until golden underneath.'],
+ ['Un, maya, su, 2 yemek kaşığı zeytinyağı ve tuzu yumuşak bir hamur olana kadar yoğurun. 1 saat dinlendirin.','Yağlanmış tepsiye bastırıp üzerine dilimlenmiş domates ve soğan dizin.','Kalan yağı gezdirip kekik serpin.','210°C fırında altı kızarana kadar 25-30 dakika pişirin.'])
+];
+export const tags = {
+ 'gr-psari-plaki':'baked,herby',
+ 'gr-fakes':'soup,hearty,warm',
+ 'gr-avgolemono':'soup,comfort,tangy,warm',
+ 'gr-psarosoupa-hafif':'soup,mild,tangy,warm',
+ 'gr-revithada':'baked,hearty,comfort',
+ 'gr-horta':'light,tangy,warm',
+ 'gr-galaktoboureko':'sweet,pastry,creamy',
+ 'gr-loukoumades':'sweet,crispy',
+ 'gr-portokalopita':'sweet,baked,fruity',
+ 'gr-strapatsada':'warm,quick,cheesy',
+ 'gr-yiaourti-fruta':'sweet,creamy,fruity',
+ 'gr-ladenia':'baked'
+};

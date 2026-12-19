@@ -43,4 +43,42 @@ USB through the hub/MacBook cable, so they install the APK file by sending it to
   Mediterranean 100, plus older drafts). Capacitor shell committed (62e57ef); first debug APK built.
 - **Next:** engine wires the catalogue into index.html (user said go ahead), then the UI pass
   (the user has a fix list), then a new APK and phone test, then the other cuisines (French next).
-- Open: 2 "unknown tag lactose-free" check errors wait for the engine's yogurt-swap rule change.
+- Open (engine): none. The yogurt swap, the GI sugar/honey ban and the gout honey ban are in (0c47167). Check: 271 recipes, 0 errors.
+
+### Recipes status (recipes session, 2026-12-19)
+- **Done:** Turkish 138 (`data/recipes/turkish.json`) and Mediterranean 100 (`data/recipes/mediterranean.json`:
+  Italian 43, Greek 26, Spanish 18, Levantine 11). **Uncommitted** (the user hasn't said to commit yet): both recipe
+  files, `data/ingredients-extra.json`, `data/manifest.json`, `data/stevia-code.json`, `docs/substitutions.md`, `tools/recipes/`.
+- **Counts that fit** (total; breakfast S/M/D; lunch-dinner S/M/D), including older drafts:
+  Turkish 158: GI 44 (5/5/8, 11/16/13), hypo 113, diabetes 107, heart 95, gout 98, Hashimoto 113, vegan 77.
+  Mediterranean 110: GI 21 (2/3/3, 5/6/7), hypo 75, diabetes 69, heart 62, gout 71, Hashimoto 76, vegan 52.
+- **Gaps:** Mediterranean GI breakfast starters = 2 (target ≥3 per slot). Strict diets (GI, vegan breakfast mains)
+  use honest counts per the user's decision. Don't pad them with inauthentic dishes.
+- **Next:** French, then Mexican, Indian, Asian, African, Americas, Eurasian (~100 each; natural fits first, then Stevia-code adaptations).
+- **User review:** Turkish and Mediterranean samples reviewed. All of their notes are applied (see Decisions in memory/docs).
+
+### Recipe decisions (user, 2026-12-19)
+- Italian lives under Mediterranean. Honest counts for strict diets. Each cuisine gets a 6-recipe review sample before the next.
+- Yogurt depends on the diet: GI and lactose-free get lactose-free yogurt, then coconut/almond (no soy or pea); vegans get any plant
+  yogurt; everyone else gets normal yogurt. Keep plain `yogurt` in recipes; the engine swaps it.
+- GI: basmati is the only grain, lamb is allowed, no added sugar or honey, no spices (cinnamon included), **fresh ginger allowed**
+  (ingredient `ginger` is tagged herb; `ground-ginger` stays a spice).
+- **The Stevia code** (the user's name): researched safe swaps written explicitly into recipes. Data: `data/stevia-code.json`;
+  readable version: `docs/substitutions.md`. Pure stevia for non-structural sugar; almond flour (the only flour that also
+  fits GI), hazelnut, chickpea, buckwheat, coconut and whole-wheat flours; no-flour thickening. Never erythritol blends,
+  never potassium salt substitutes. The recipes role should propose new researched swaps on its own.
+- Design out small amounts that block a whole diet (e.g. 1 tbsp of flour) where the cuisine allows.
+
+### Recipe workflow (reuse this)
+1. Write a batch as `tools/recipes/src/<cuisine-dir>/NN-name.mjs` with the `R(native, id, course, 'BLD', serves, prep, cook,
+   'fried'|'', [en name, desc], [tr name, desc], 'ingId amt unit [raw]; ...', stepsEn[], stepsTr[], notes?)` helper from `lib.mjs`,
+   plus `export const tags = {id: 'flavour,tags'}` (only js/i18n.js FLAVOURS).
+2. New ingredients: `node tools/recipes/add-ing.mjs new.json` (pc ingredients need "one"; tags only from rules.js TAGS).
+3. `node tools/recipes/build.mjs tools/recipes/src/<dir> <Cuisine> data/recipes/<cuisine>.json`, add the file to the manifest,
+   run `node tools/check-catalogue.mjs` (0 errors; no long dashes or stock words), then `node tools/recipes/stats.mjs . <Cuisine>`
+   (counts per mode per course/meal, after swaps). `blockers.mjs` lists small amounts that block whole diets.
+4. Review page: artifact "Afiyet Turkish recipe review", https://claude.ai/artifact/7og2xWNUsRDbRYhKpoq9VA
+   (slug 371b19cc-935d-4132-93b1-b9c7ba6c33c1; page source `tools/recipes/review/index.html`). Rebuild the data with
+   `node tools/recipes/review-data.mjs . <out>/recipes.json`, add the new cuisine's 6 ids to `SAMPLES` and set `NEWEST`
+   in index.html, then republish both files to that slug. The user's OK/Change marks are saved in its db collection
+   `reviews`, and the user also pastes them as text.
