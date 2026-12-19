@@ -111,7 +111,30 @@ Other 7 cuisines show "Coming soon".
 
 Catalogue now: 158 recipes (27 seed, 125 from the recipe session, 6 converted), 0 errors.
 
-## 6. Still open
-- ⏳ Wire `js/app.js` into `index.html` + single stylesheet + service worker caching `data/`, coordinated with the visual-redesign session, which committed `recipes.js` (10ed5dd) and edits `index.html`.
-- ❗ Choose one catalogue: `data/*.json` (tag-checked) vs `recipes.js` (17 recipes). `recipes.js` recipes can be converted into `data/`.
-- Real-browser click-through after wiring.
+## 6. Diet rules and wiring (third pass, 2026-12-19)
+
+| # | Change | Status |
+|---|---|---|
+| W1 | **Yogurt swap by diet** (0c47167): recipes keep plain `yogurt`; the engine swaps it per diet. GI and Lactose-free get lactose-free yogurt, then coconut or almond yogurt; Vegan gets any plant yogurt; GI + Vegan gets coconut or almond only. Shopping lists use the swapped item. | ✅ checker self-tests |
+| W2 | GI chemo bans added sugar and honey; gout bans honey. GI keeps all spices banned, cinnamon included (user decision); fresh ginger is allowed (tagged herb), ground ginger is not. Basmati is the only grain; lamb is allowed. | ✅ |
+| W3 | **Site wired to the catalogue** (f021d34): `index.html` loads `js/app.js` as a module; no inline script, no inline onclick, no Gemini call in the user path. `recipes.js` removed (and from the build list). | ✅ |
+| W4 | One stylesheet `css/app.css`: warm palette as the base (no override block), old periwinkle rules deleted, every control at least 44px, hover effects only on devices that hover. | ✅ |
+| W5 | Cuisines that cannot build a full menu for the chosen diet are hidden; if none fit, a plain message says so. Missing choices give a toast and a pulse on the control; the Generate button is never disabled. | ✅ |
+| W6 | "Comfort & flavour" chips (soup, mild, herby…) built from the tags recipes actually use. They are a preference: chosen tags are used when a course has matches, otherwise the whole pool. | ✅ |
+| W7 | `sw.js`: relative paths (works from any host or subfolder), cache `afiyet-v3`, app files and `data/*.json` network-first with offline fallback, recipe files pre-cached on install. Website only; the Android app does not need it. | ✅ |
+| W8 | `manifest.json`: name and short name "Afiyet", warm colours, relative start URL and icons, no long dash. | ✅ |
+| W9 | Missing UI string `menuTitle` added (it was used but never defined). | ✅ |
+
+**Test run** (headless Chrome over DevTools, local server): 26 of 26 checks pass, no JavaScript errors. Covered: catalogue load,
+missing-choice toasts, menu with 3 courses, recipe panel, rescaling to 4 people, shopping list, EN/TR switch keeping the menu and the
+weekly plan, saving, weekly plan with a locked day surviving a regenerate, medical mode without a condition, GI hiding French (no GI
+dessert yet), 15 GI menus with no regular dairy in any open recipe, goiter type chips, old AI saved menu opening read-only with its
+text escaped, dark mode, offline reload from the cache, no sideways scroll and all tap targets at least 44px at 360px and 820px.
+One fix came out of it: the top bar toggles were 38-40px, now 44px.
+
+## 7. Still open
+- Recipe content: "Rice & Yogurt Breakfast Soup" is also tagged for dinner, so it shows up in dinner menus. Rename it or drop dinner (recipes session).
+- French has no GI dessert yet, so French is hidden in GI mode. Breakfast gaps remain for strict diets (honest counts, user decision).
+- Your decision: delete `api/generate.js` and the Vercel `GEMINI_API_KEY` once v2.0 is live (the endpoint is still open, S1).
+- Your decision: D2 (TB vitamin C), D3 (positive diet rules not enforced), D4 (Keto is approximate).
+- New APK build and a test on a real phone.

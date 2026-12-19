@@ -41,9 +41,13 @@ USB through the hub/MacBook cable, so they install the APK file by sending it to
 ## Status (update before stopping)
 - 2026-12-19: v2.0 has the warm design, the catalogue engine and 271 draft recipes (Turkish 138,
   Mediterranean 100, plus older drafts). Capacitor shell committed (62e57ef); first debug APK built.
-- **Next:** engine wires the catalogue into index.html (user said go ahead), then the UI pass
-  (the user has a fix list), then a new APK and phone test, then the other cuisines (French next).
-- Open (engine): none. The yogurt swap, the GI sugar/honey ban and the gout honey ban are in (0c47167). Check: 271 recipes, 0 errors.
+- Engine, done: the yogurt swap and the GI sugar/honey and gout honey bans (0c47167). The site is wired to the catalogue (f021d34):
+  module `js/app.js`, one warm touch-first stylesheet `css/app.css` (44px targets), `recipes.js` removed (also from
+  `tools/build-www.mjs`), `sw.js` with relative paths and network-first `data/`, manifest "Afiyet" in warm colours, flavour chips,
+  cuisines hidden per diet. Headless Chrome test: 26/26 pass. Details in FIXLOG.md section 6.
+- **Next:** the UI pass (the user has a fix list), then a new APK and phone test, then the other cuisines (French next).
+- Open (engine): the "Rice & Yogurt Breakfast Soup" is tagged for dinner too (recipes). Deleting `api/generate.js` and the Vercel
+  key after launch is the user's call. Medical questions D2-D4 in FIXLOG.md wait for the user.
 
 ### Recipes status (recipes session, 2026-12-19)
 - **Done:** Turkish 138 (`data/recipes/turkish.json`) and Mediterranean 100 (`data/recipes/mediterranean.json`:
