@@ -71,7 +71,10 @@ USB through the hub/MacBook cable, so they install the APK file by sending it to
   (ğ ş ı İ ç ö ü), easy to read at arm's length while cooking, clear numbers for amounts and timers, a licence that allows use in an app,
   and font files bundled in the app (today they load from Google Fonts, so a phone that is offline can fall back to its own font).
   Style reference the user loves: the book "Dessert Person" by Claire Saffitz (slanted, very round geometric sans; blood orange reds). Three free
-  options, Urbanist, Jost and Josefin Sans + Figtree, are on the "Fonts" page of the mock-up canvas. Waiting for the user to choose.
+  options, Urbanist, Jost and Josefin Sans + Figtree, are on the "Fonts" page of the mock-up canvas. **User chose Urbanist** (2026-12-21): slanted 600 to 700 for titles,
+  dish names and timers, upright for everything people read while cooking. Lists need air: "You need now" uses 20px text and a line per item.
+- **Colour (user, 2026-12-21): pastel blood orange.** It replaces the dark brown header and amber accent once the redesign is built. Values in the
+  mock-up: header #F5A893 with #3B130C text, highlights #FBDDD2, page #FFF8F3, main buttons #B83A26 with white text, text #2E120C.
 - Next for recipes: fill the new `wait` field (60 recipes, syntax in FIXLOG.md section 7).
 
 ### Recipes status (recipes session, 2026-12-21)
