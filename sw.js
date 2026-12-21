@@ -5,7 +5,7 @@
    - Icons and fonts: cache-first. */
 const CACHE = 'afiyet-v5';
 const SHELL = ['./', 'index.html', 'manifest.json', 'css/app.css', 'css/cook.css',
-  'js/app.js', 'js/art.js', 'js/catalogue.js', 'js/cook.js', 'js/data.js', 'js/i18n.js', 'js/need.js', 'js/photo.js', 'js/profile.js', 'js/rules.js', 'js/timers.js',
+  'js/app.js', 'js/art.js', 'js/catalogue.js', 'js/community.js', 'js/cook.js', 'js/data.js', 'js/i18n.js', 'js/need.js', 'js/photo.js', 'js/profile.js', 'js/rules.js', 'js/timers.js',
   'fonts/urbanist.ttf', 'fonts/urbanist-italic.ttf',
   'icons/icon-192.png', 'icons/icon-512.png'];
 

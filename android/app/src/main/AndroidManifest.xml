@@ -35,6 +35,13 @@
         </provider>
     </application>
 
+    <!-- lets the page find the camera app for a dish photo; the photo is taken there, so no camera permission is needed -->
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
+
     <!-- Permissions -->
 
     <uses-permission android:name="android.permission.INTERNET" />

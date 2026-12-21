@@ -11,6 +11,8 @@ import { createCook } from './cook.js';
 import { duration } from './timers.js';
 import { BANS, FILTERS } from './rules.js';
 import { cuisineArt, dishArt } from './art.js';
+import { communityOn } from './profile.js';
+import { createCommunity } from './community.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -68,7 +70,7 @@ const banned = ctx => { const on = BANS.filter(b => state.filters.has(b) && !ctx
 const changedText = ok => t()[ok ? 'menuBanned' : 'recipeChanged'];
 
 const icon = d => `<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${d}"/></svg>`;
-const ICON = { back: icon('M15 5l-7 7 7 7'), next: icon('M9 5l7 7-7 7'),
+const ICON = { me: icon('M12 12a4 4 0 1 0-.01 0M4.5 20.5c.8-4 3.7-6 7.5-6s6.7 2 7.5 6'), back: icon('M15 5l-7 7 7 7'), next: icon('M9 5l7 7-7 7'),
   settings: icon('M4 7h9M19 7h1M4 17h1M11 17h9M16 4a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM8 14a3 3 0 1 0 0 6a3 3 0 1 0 0-6z') };
 
 /* Replacing innerHTML drops keyboard focus, so put it back on the same control. */
@@ -97,7 +99,7 @@ const settingsHTML = () => `<div class="group"><h3 class="group-title">${esc(t()
     <div class="pick-row pick-2" id="langToggle">${chip('lang', 'en', 'English', state.lang === 'en')}${chip('lang', 'tr', 'Türkçe', state.lang === 'tr')}</div></div>
   <div class="group"><h3 class="group-title">${esc(t().ariaTheme)}</h3>
     <div class="pick-row pick-2" id="themeToggle">${chip('theme', 'light', t().light, state.theme === 'light')}${chip('theme', 'dark', t().dark, state.theme === 'dark')}</div></div>`;
-const renderSettings = () => setHTML($('settingsBody'), settingsHTML() + `<p class="fine">${esc(t().disclaimer)}</p>`);
+const renderSettings = () => communityOn() || setHTML($('settingsBody'), settingsHTML() + `<p class="fine">${esc(t().disclaimer)}</p>`);
 
 function applyLang() {
   document.documentElement.lang = state.lang;
@@ -206,7 +208,7 @@ function followDiet() {
   before = null;
   if (!old || !cat || JSON.stringify(old) === JSON.stringify(choices())) return;
   if (missingStep()?.key === 'needGoiter') return showToast(t().needGoiter);
-  if (v?.type !== 'menu' || v.back) return;
+  if (v?.type !== 'menu' || v.back || v.kept) return;
   const ctx = { ...v.ctx, medical: medicalKey(), filters: [...state.filters].sort() }, menu = cat.pickMenu(ctx), undo = snapshot();
   const next = menu ? { type: 'menu', menu, ctx, saved: false } : { type: 'nomenu', ctx };
   if (state.view?.type === 'menu' || (state.view?.type === 'recipe' && state.view.back === 'menu')) showView(next);
@@ -234,7 +236,7 @@ document.querySelectorAll('.sheet').forEach(d => {
 /* ---------- screens and history ---------- */
 const narrow = matchMedia('(max-width:899.98px)');
 const kind = v => v?.type || 'home';
-const LEVEL = { home: 0, menu: 1, nomenu: 1, week: 1, shopping: 1, saved: 1, legacy: 2, recipe: 2 };
+const LEVEL = { home: 0, menu: 1, nomenu: 1, week: 1, shopping: 1, saved: 1, legacy: 2, recipe: 2, me: 3, reviews: 4, rate: 5, join: 6 };
 const scrolls = {};
 const scroller = () => (narrow.matches ? document.scrollingElement : $('panelRight'));
 
@@ -278,13 +280,16 @@ addEventListener('popstate', e => {
 /* Where the back button of the app leads from here: [label, screen] */
 function parentOf(v) {
   const T = t();
+  if (v?.type === 'me') return [T.back, v.ret];
+  if (v?.type === 'reviews') return [v.ret?.type === 'recipe' ? T.recipeBack : T.back, v.ret];
+  if (v?.type === 'rate' || v?.type === 'join') return [T.notNow, v.type === 'join' ? v.ret?.ret : v.ret];
   if (v?.type === 'recipe') return v.back === 'week' ? [T.weekTitle, { type: 'week' }] : [T.yourMenuBack, state.menuView];
   if (v?.type === 'legacy' || v?.back === 'saved') return [T.savedTitle, { type: 'saved' }];
   if (v?.back === 'week') return [T.weekTitle, { type: 'week' }];
   if (v?.type === 'menu' || v?.type === 'nomenu') return [T.changeChoices, null];
   return null;
 }
-const tabOf = v => (v?.type === 'week' || v?.type === 'shopping' ? v.type : v?.type === 'saved' || v?.type === 'legacy' ? 'saved' : v?.type === 'recipe' && v.back === 'week' ? 'week' : 'menu');
+const tabOf = v => (v?.type === 'me' || v?.type === 'join' ? '' : v?.type === 'reviews' || v?.type === 'rate' ? tabOf(v.ret) : v?.type === 'week' || v?.type === 'shopping' ? v.type : v?.type === 'saved' || v?.type === 'legacy' ? 'saved' : v?.type === 'recipe' && v.back === 'week' ? 'week' : 'menu');
 
 function renderChrome() {
   const v = state.view, up = parentOf(v), one = narrow.matches;
@@ -295,15 +300,21 @@ function renderChrome() {
   $('backBtn').hidden = !(one && up);
   $('logo').hidden = !!(one && up);
   if (up) $('backBtn').innerHTML = ICON.back + `<span>${esc(up[0])}</span>`;
-  $('meBtn').innerHTML = ICON.settings + `<span>${esc(t().settings)}</span>`;
-  $('dietBar').hidden = one && ['saved', 'legacy'].includes(kind(v));
+  const meIs = communityOn() ? 'me' : 'settings';
+  $('meBtn').innerHTML = ICON[meIs] + `<span>${esc(t()[meIs])}</span>`;
+  $('meBtn').dataset.action = meIs;
+  $('meBtn').setAttribute('aria-label', t()[meIs]);
+  $('dietBar').hidden = one && ['saved', 'legacy', 'me', 'join', 'rate', 'reviews'].includes(kind(v));
   renderDietBar();
 }
 
 function openTab(tab) {
   if (!cat) return showToast(t().loadFail);
   if (tab !== 'menu') return showView({ type: tab });
-  if (state.view !== state.menuView || !state.view) showView(state.menuView);
+  const v = state.menuView;
+  // a saved menu or a day of the week, reached through this tab, leads back to the choices like any other menu
+  if (v?.back) showView({ ...v, back: undefined, kept: true });
+  else if (state.view !== v || !v) showView(v);
 }
 
 /* Remembers the screen, menu, ticks, plan and saved list; calling the result puts them back. */
@@ -324,6 +335,7 @@ function newMenu(ctx) {
   state.recent = [...state.recent, ...COURSES.map(c => menu[c])].slice(-9);
   state.ticks.clear();
   showView({ type: 'menu', menu, ctx, saved: false });
+  community.count(ctx);
   return true;
 }
 
@@ -355,14 +367,16 @@ function surprise() {
   newMenu(ctxFor());
 }
 
-const RENDER = { menu: menuHTML, recipe: recipeHTML, week: weekHTML, shopping: shoppingHTML, saved: savedHTML, legacy: v => legacyHTML(v.entry), nomenu: v => noMenuHTML(v.ctx) };
+const community = createCommunity({ t, esc, fmt, chip, next: ICON.next, toast: showToast, show: showView, redraw: () => renderView(), view: () => state.view,
+  title: (text, sub) => titleHTML(text, sub), bar: html => barHTML(html), settings: settingsHTML, known: id => !!cat?.byId.get(id), dish: id => (cat?.byId.get(id) ? dishName(cat.byId.get(id)) : '') });
+const RENDER = { menu: menuHTML, recipe: recipeHTML, week: weekHTML, shopping: shoppingHTML, saved: savedHTML, legacy: v => legacyHTML(v.entry), nomenu: v => noMenuHTML(v.ctx), ...community.views };
 function renderView() {
   const v = state.view, el = $('result'), up = parentOf(v);
   renderChrome();
   el.classList.toggle('visible', !!v);
   if (!v || !cat) { el.innerHTML = ''; return; }
   // on wide screens the way back sits above the title; Change choices is not needed there
-  setHTML(el, (up?.[1] ? `<button type="button" class="back-btn view-back" data-action="back">${ICON.back}<span>${esc(up[0])}</span></button>` : '') + RENDER[v.type](v));
+  setHTML(el, (up && (up[1] || LEVEL[v.type] > 2) ? `<button type="button" class="back-btn view-back" data-action="back">${ICON.back}<span>${esc(up[0])}</span></button>` : '') + RENDER[v.type](v));
 }
 
 const titleHTML = (title, sub = '') => `<div class="view-head"><h1 class="view-title" tabindex="-1">${esc(title)}</h1>${sub ? `<p class="view-sub">${esc(sub)}</p>` : ''}</div>`;
@@ -401,7 +415,7 @@ function recipeHTML(v) {
   const fact = (big, small, more = '') => `<div class="fact${more}"><strong>${esc(big)}</strong> <span>${esc(small)}</span></div>`;
   const time = n => duration(n, T.hour, T.min);
   return `<div class="recipe-head">${dishArt(r, cat.ingredients)}<div><h1 class="view-title" tabindex="-1">${esc(dishName(r))}</h1>${nativeName(r) ? `<p class="view-sub">${esc(nativeName(r))}</p>` : ''}</div></div>
-    ${notCheckedHTML(ctx)}${draftHTML(ctx, [r])}
+    ${notCheckedHTML(ctx)}${draftHTML(ctx, [r])}${communityOn() ? community.row(id) : ''}
     <p class="recipe-desc">${esc(r.desc[L])}</p>
     <div class="facts">${fact(time(r.prep), T.toPrepare)}${fact(time(r.cook), T.toCook)}${r.wait ? fact(time(r.wait), T.toWait, ' recipe-wait') : ''}${fact(r.steps[L].length, T.steps)}</div>
     <div class="group"><h2 class="group-title big">${esc(fmt(T.getReady, { people: people(ctx.serves) }))}</h2>
@@ -578,6 +592,7 @@ function openWeek() {
     const days = cat.pickWeek(ctx);
     if (!days) return showView({ type: 'nomenu', ctx });
     week = { ctx, days };
+    community.count(ctx);
   } else week.ctx = ctx;                                    // same diet, but servings or flavours may have changed
   saveWeek();
   showView({ type: 'week' });
@@ -586,6 +601,7 @@ function openWeek() {
 function regenWeek() {
   const undo = snapshot(), ctx = banned(week.ctx);
   week = { ctx, days: cat.pickWeek(ctx, week.days) };
+  community.count(ctx);
   saveWeek(); renderView();
   showToast(t().weekMade, { undo });
 }
@@ -630,18 +646,18 @@ function weekHTML() {
 }
 
 /* ---------- messages ---------- */
-/* need: the missing choice this message is about, see renderHome(). undo: puts things back, shown as a button. */
+/* need: the missing choice this message is about, see renderHome(). undo: puts things back, shown as a button. action: another button, { label, run }. */
 let undoNow = null;
-function showToast(msg, { need, undo } = {}) {
+function showToast(msg, { need, undo, action } = {}) {
   document.querySelector('.toast')?.remove();
-  undoNow = undo || null;
+  undoNow = undo || action?.run || null;
   const el = document.createElement('div');
   el.className = 'toast';
-  el.innerHTML = `<span role="status">${esc(msg)}</span>${undo ? `<button type="button" class="toast-undo" data-action="undo">${esc(t().undo)}</button>` : ''}`;
+  el.innerHTML = `<span role="status">${esc(msg)}</span>${undoNow ? `<button type="button" class="toast-undo" data-action="undo">${esc(action?.label || t().undo)}</button>` : ''}`;
   if (need) el.dataset.need = need;
   ([...document.querySelectorAll('dialog[open]')].at(-1) || document.body).append(el);    // an open sheet would cover it otherwise
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('visible')));
-  setTimeout(() => { el.classList.remove('visible'); setTimeout(() => el.remove(), 300); }, undo ? 7000 : 3500);
+  setTimeout(() => { el.classList.remove('visible'); setTimeout(() => el.remove(), 300); }, undo || action ? 7000 : 3500);
 }
 
 const setActive = (sel, el) => document.querySelectorAll(sel).forEach(b => { b.classList.toggle('active', b === el); b.setAttribute('aria-pressed', b === el); });
@@ -650,7 +666,8 @@ const weekCtx = () => ({ ...banned(week.ctx), serves: state.serves });
 
 const actions = {
   lang:     el => { state.lang = el.dataset.value; savePrefs(); applyLang(); cook.refresh(); },
-  theme:    el => { state.theme = el.dataset.value; savePrefs(); applyTheme(); renderSettings(); },
+  theme:    el => { state.theme = el.dataset.value; savePrefs(); applyTheme(); renderSettings(); if (state.view?.type === 'me') renderView(); },
+  ...community.actions,
   settings: () => openSheet('settingsSheet'),
   diet:     () => openSheet('dietSheet'),
   closeSheet: el => el.closest('dialog').close(),
@@ -708,6 +725,7 @@ document.addEventListener('change', e => {
 narrow.addEventListener('change', () => { renderView(); renderHome(); });
 
 const cook = createCook({ getT: t, getLang: () => state.lang, getCat: () => cat, esc, fmt, toast: showToast,
+  onFinish: id => community.finished(id),
   onStrip: on => document.body.classList.toggle('has-strip', on) });
 
 async function init() {
