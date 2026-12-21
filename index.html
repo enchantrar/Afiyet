@@ -26,15 +26,15 @@
     <span class="topbar-tagline" data-i18n="tagline">Your Daily Food Inspiration</span>
   </div>
   <div class="topbar-controls">
-    <div class="toggle-pill" id="langToggle" role="group" aria-label="Language">
+    <div class="toggle-pill" id="langToggle" role="group" aria-label="Language" data-i18n-label="ariaLanguage">
       <button type="button" data-action="lang" data-value="en">EN</button>
       <button type="button" data-action="lang" data-value="tr">TR</button>
     </div>
-    <div class="toggle-pill" id="themeToggle" role="group" aria-label="Theme">
-      <button type="button" data-action="theme" data-value="light" aria-label="Light">☀️</button>
-      <button type="button" data-action="theme" data-value="dark" aria-label="Dark">🌙</button>
+    <div class="toggle-pill" id="themeToggle" role="group" aria-label="Theme" data-i18n-label="ariaTheme">
+      <button type="button" data-action="theme" data-value="light" aria-label="Light" data-i18n-label="ariaLight">☀️</button>
+      <button type="button" data-action="theme" data-value="dark" aria-label="Dark" data-i18n-label="ariaDark">🌙</button>
     </div>
-    <button type="button" class="saved-disc-btn" data-action="drawer" aria-label="Saved menus" title="Saved menus">
+    <button type="button" class="saved-disc-btn" data-action="drawer" aria-label="Saved menus" title="Saved menus" data-i18n-label="savedMenusTitle">
       🔖<span class="saved-disc-badge" id="savedBadge"></span>
     </button>
   </div>
@@ -43,7 +43,7 @@
 <div class="saved-drawer" id="savedDrawer" role="dialog" aria-labelledby="savedMenusLabel">
   <div class="saved-drawer-header">
     <span class="saved-drawer-title" id="savedMenusLabel" data-i18n="savedMenusTitle">Saved Menus</span>
-    <button type="button" class="saved-drawer-close" data-action="drawer" aria-label="Close">×</button>
+    <button type="button" class="saved-drawer-close" data-action="drawer" aria-label="Close" data-i18n-label="cookClose">×</button>
   </div>
   <div class="saved-menu-list" id="savedMenuList"></div>
 </div>

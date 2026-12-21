@@ -48,6 +48,17 @@ const nativeSuffix = r => (r.nativeName && r.nativeName.toLowerCase() !== dishNa
 const menuTitle = ctx => fmt(t().menuTitle, { meal: t()['meal' + cap(ctx.meal)], n: ctx.serves });
 const recipesOf = (menu, ctx = {}) => COURSES.map(c => cat?.recipeFor(menu[c], ctx));
 
+/* Does this recipe, as this diet cooks it, still pass every rule? */
+const safeFor = (id, ctx) => { const r = cat.recipeFor(id, ctx); return !!r && cat.violations(r, cat.rulesFor(ctx)).length === 0; };
+const menuOk = (menu, ctx) => COURSES.every(c => safeFor(menu[c], ctx));
+
+/* Replacing innerHTML drops keyboard focus, so put it back on the same control. */
+function setHTML(el, html) {
+  const a = document.activeElement, key = el.contains(a) && a.dataset.action ? { ...a.dataset } : null;
+  el.innerHTML = html;
+  if (key) [...el.querySelectorAll('[data-action]')].find(b => b.dataset.action === key.action && b.dataset.value === key.value && !b.disabled)?.focus({ preventScroll: true });
+}
+
 /* ---------- settings ---------- */
 function savePrefs() { store.set('afiyet_prefs', { lang: state.lang, theme: state.theme }); }
 
@@ -60,6 +71,7 @@ function applyLang() {
   document.documentElement.lang = state.lang;
   document.querySelectorAll('#langToggle button').forEach(b => b.classList.toggle('active', b.dataset.value === state.lang));
   document.querySelectorAll('[data-i18n]').forEach(el => { const v = t()[el.dataset.i18n]; if (v !== undefined) el.textContent = v; });
+  document.querySelectorAll('[data-i18n-label]').forEach(el => { const v = t()[el.dataset.i18nLabel]; el.setAttribute('aria-label', v); if (el.title) el.title = v; });
   updateMedicalCards();
   renderCuisines();
   renderFlavours();
@@ -100,26 +112,32 @@ function renderCuisines() {
   if (!cat) { $('cuisineGrid').innerHTML = ''; return; }
   const usable = CUISINES.filter(([c]) => cat.missingCourses(ctxFor(c)).length === 0);
   if (state.cuisine && !usable.some(([c]) => c === state.cuisine)) state.cuisine = null;
-  $('cuisineGrid').innerHTML = usable.length ? usable.map(([c, emoji]) => {
+  setHTML($('cuisineGrid'), usable.length ? usable.map(([c, emoji]) => {
     const sel = state.cuisine === c;
     return `<button type="button" class="cuisine-card${sel ? ' selected' : ''}" data-action="cuisine" data-value="${c}" aria-pressed="${sel}">
       <span class="cuisine-emoji">${emoji}</span><span class="cuisine-name">${esc(T['cuisine' + c])}</span></button>`;
-  }).join('') : `<p class="cuisine-empty">${esc(T.noCuisineFit)}</p>`;
+  }).join('') : `<p class="cuisine-empty">${esc(T.noCuisineFit)}</p>`);
 }
 
 /* Comfort/flavour chips: only tags that some recipe actually has, in FLAVOURS order. */
 function renderFlavours() {
   if (!cat) return;
   const used = new Set(cat.recipes.flatMap(r => r.tags || []));
-  $('flavourGrid').innerHTML = Object.keys(FLAVOURS).filter(k => used.has(k)).map(k => {
+  setHTML($('flavourGrid'), Object.keys(FLAVOURS).filter(k => used.has(k)).map(k => {
     const on = state.flavours.has(k);
     return `<button type="button" class="chip check${on ? ' active' : ''}" data-action="flavour" data-value="${k}" aria-pressed="${on}">${esc(FLAVOURS[k][state.lang])}</button>`;
-  }).join('');
+  }).join(''));
   $('flavourBadge').textContent = state.flavours.size;
   $('flavourBadge').classList.toggle('visible', state.flavours.size > 0);
 }
 
-function refresh() { renderCuisines(); $('generateBtn').classList.toggle('needs-input', !!missingStep()); }
+function refresh() {
+  renderCuisines();
+  $('generateBtn').classList.toggle('needs-input', !!missingStep());
+  // a "missing option" message goes away as soon as it no longer applies
+  const need = document.querySelector('.toast[data-need]');
+  if (need && missingStep()?.key !== need.dataset.need) need.remove();
+}
 
 function missingStep() {
   if (state.mode === 'medical') {
@@ -133,8 +151,8 @@ function missingStep() {
 function checkReady() {
   if (!cat) { showToast(t().loadFail); return false; }
   const m = missingStep();
-  if (!m) return true;
-  showToast(t()[m.key]);
+  if (!m) { document.querySelector('.toast')?.remove(); return true; }
+  showToast(t()[m.key], m.key);
   const el = $(m.el);
   if (m.el === 'medicalSections' && !$('medicalBody').classList.contains('open')) $('medicalHeader').click();
   el.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -148,7 +166,7 @@ function generateMenu() {
   if (!checkReady()) return;
   const ctx = ctxFor();
   const menu = cat.pickMenu(ctx, state.recent);
-  if (!menu) { showToast(fmt(t().noMenu, { missing: cat.missingCourses(ctx).map(c => courseLabel(c, ctx.meal)).join(', ') })); return showView({ type: 'nomenu', ctx }); }
+  if (!menu) { showToast(fmt(t().noMenu, { missing: cat.missingCourses(ctx).map(c => courseLabel(c, ctx.meal)).join(', ') }), 'menu'); return showView({ type: 'nomenu', ctx }); }
   state.recent = [...state.recent, ...COURSES.map(c => menu[c])].slice(-9);
   state.openRecipes.clear();
   showView({ type: 'menu', menu, ctx, saved: false });
@@ -174,12 +192,13 @@ function renderView() {
   const v = state.view, el = $('result');
   el.classList.toggle('visible', !!v);
   if (!v || !cat) { el.innerHTML = ''; return; }
-  el.innerHTML = v.type === 'menu' ? menuHTML(v) : v.type === 'week' ? weekHTML() : v.type === 'legacy' ? legacyHTML(v.entry) : noMenuHTML(v.ctx);
+  setHTML(el, v.type === 'menu' ? menuHTML(v) : v.type === 'week' ? weekHTML() : v.type === 'legacy' ? legacyHTML(v.entry) : noMenuHTML(v.ctx));
 }
 
 function menuHTML(v) {
   const T = t(), { menu, ctx } = v, rs = recipesOf(menu, ctx);
-  if (rs.some(r => !r)) return noMenuHTML(ctx);            // a recipe was removed from the catalogue
+  // a recipe drop can remove a dish or change its ingredients after a menu was saved
+  if (!menuOk(menu, ctx)) return `<div class="message-card"><p class="message-emoji">🧺</p><p>${esc(T.recipeChanged)}</p></div>`;
   const tags = [
     ctx.medical && `<span class="tag tag-med">${esc(T['medLabel_' + ctx.medical])}</span>`,
     ...ctx.filters.map(f => `<span class="tag">${esc(T['filter' + f] || f)}</span>`)
@@ -363,18 +382,19 @@ function shareImage() {
 }
 
 /* ---------- weekly planner ---------- */
+const weekOk = () => week?.days?.length === 7 && week.days.every(d => menuOk(d.menu, week.ctx));
 const saveWeek = () => store.set('afiyet_week_v2', week);
 
 function openWeek() {
   if (!checkReady()) return;
   const ctx = ctxFor();
-  const valid = sameCtx(week?.ctx, ctx) && week.days?.length === 7 && week.days.every(d => COURSES.every(c => cat.byId.has(d.menu[c])));
+  const valid = sameCtx(week?.ctx, ctx) && weekOk();
   if (!valid) {
     const days = cat.pickWeek(ctx);
     if (!days) return showView({ type: 'nomenu', ctx });
     week = { ctx, days };
-    saveWeek();
-  }
+  } else week.ctx = ctx;                                    // same diet, but servings or flavours may have changed
+  saveWeek();
   showView({ type: 'week' });
 }
 
@@ -417,10 +437,12 @@ function weekHTML() {
 }
 
 /* ---------- misc ---------- */
-function showToast(msg) {
+/* need: the missing choice this message is about; see refresh() */
+function showToast(msg, need) {
   document.querySelector('.toast')?.remove();
   const el = Object.assign(document.createElement('div'), { className: 'toast', textContent: msg });
   el.setAttribute('role', 'status');
+  if (need) el.dataset.need = need;
   document.body.appendChild(el);
   requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('visible')));
   setTimeout(() => { el.classList.remove('visible'); setTimeout(() => el.remove(), 300); }, 2800);
@@ -478,9 +500,6 @@ document.addEventListener('keydown', e => {
   if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role="button"]')) { e.preventDefault(); e.target.click(); }
   if (e.key === 'Escape') toggleDrawer(false);
 });
-
-/* Does this recipe, as this diet cooks it, still pass every rule? */
-const safeFor = (id, ctx) => { const r = cat.recipeFor(id, ctx); return !!r && cat.violations(r, cat.rulesFor(ctx)).length === 0; };
 
 const cook = createCook({ getT: t, getLang: () => state.lang, getCat: () => cat, esc, fmt, toast: showToast });
 

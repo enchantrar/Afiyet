@@ -108,6 +108,8 @@ export const i18n = {
     copiedMsg: 'Menu copied to clipboard!', imgSavedMsg: 'Menu image downloaded!', oldSave: 'older AI menu',
     weeklyBtn: 'Plan My Week', weekTitle: 'Weekly Menu Plan', weekRegenDay: 'New menu for this day', weekOpenDay: 'Open recipes',
     weekLock: 'Lock day', weekUnlock: 'Unlock day', weekRegenAll: '↺ Regenerate Week', weekBack: '← Single Menu',
+    ariaLanguage: 'Language', ariaTheme: 'Theme', ariaLight: 'Light', ariaDark: 'Dark',
+    recipeChanged: 'A recipe in this menu was changed or removed and no longer fits. Please create a new menu.',
     weekRepeats: 'Only a few dishes fit these choices, so some repeat during the week.',
     weekDays: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'],
     disclaimer: '⚕️ Medical disclaimer: menus are for inspiration only. Diet filters check each ingredient against fixed rules, but always consult your doctor or dietitian for medical dietary advice.'
@@ -180,6 +182,8 @@ export const i18n = {
     copiedMsg: 'Menü panoya kopyalandı!', imgSavedMsg: 'Menü görseli indirildi!', oldSave: 'eski yapay zekâ menüsü',
     weeklyBtn: 'Haftamı Planla', weekTitle: 'Haftalık Menü Planı', weekRegenDay: 'Bu gün için yeni menü', weekOpenDay: 'Tarifleri aç',
     weekLock: 'Günü kilitle', weekUnlock: 'Kilidi aç', weekRegenAll: '↺ Haftayı Yenile', weekBack: '← Tek Menü',
+    ariaLanguage: 'Dil', ariaTheme: 'Tema', ariaLight: 'Açık', ariaDark: 'Koyu',
+    recipeChanged: 'Bu menüdeki bir tarif değişti veya kaldırıldı, artık uymuyor. Lütfen yeni bir menü oluştur.',
     weekRepeats: 'Bu seçimlere uyan yemek sayısı az, bu yüzden bazıları hafta içinde tekrar ediyor.',
     weekDays: ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'],
     disclaimer: '⚕️ Tıbbi uyarı: menüler yalnızca ilham amaçlıdır. Diyet filtreleri her malzemeyi sabit kurallara göre kontrol eder, ancak tıbbi beslenme için mutlaka doktorunuza veya diyetisyeninize danışın.'

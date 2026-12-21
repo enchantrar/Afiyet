@@ -135,10 +135,12 @@ const ingredients = Object.assign({}, ...await Promise.all(manifest.ingredients.
 delete ingredients._doc;
 const cat = createCatalogue({ ingredients, recipes: (await Promise.all(manifest.recipes.map(load))).flatMap(p => p.recipes) });
 
-/* A seeded saved menu gives a test a known recipe: need(recipe) picks the main. */
-const savedMenu = (id, ctx, need) => {
-  const first = c => cat.candidates(ctx, c)[0].id;
-  return { v: 2, id, ctx: { flavours: [], serves: 4, ...ctx }, menu: { starter: first('starter'), main: cat.candidates(ctx, 'main').find(need)?.id || first('main'), dessert: first('dessert') } };
+/* A seeded saved menu gives a test a known recipe: the first course with a dish that passes need(). */
+const savedMenu = (id, ctx, need, order = ['main', 'starter', 'dessert']) => {
+  const menu = Object.fromEntries(order.map(c => [c, cat.candidates(ctx, c)[0].id]));
+  const course = order.find(c => cat.candidates(ctx, c).some(need));
+  menu[course] = cat.candidates(ctx, course).find(need).id;
+  return { v: 2, id, course, ctx: { flavours: [], serves: 4, ...ctx }, menu };
 };
 const seedOf = (lang, saved) => `localStorage.setItem('afiyet_prefs', JSON.stringify({ lang: '${lang}', theme: 'light' })); localStorage.setItem('afiyet_saved', ${JSON.stringify(JSON.stringify(saved))});`;
 const hasYogurt = r => r.ingredients.some(([id]) => id === 'yogurt' || id === 'strained-yogurt');
@@ -163,7 +165,9 @@ async function mainFlows(size, L) {
     await p.click('#generateBtn');
     same('toast names the missing cuisine', await p.text('.toast'), T.needCuisine);
     await p.click('[data-action=meal][data-value=dinner]');
+    same('toast stays while the choice is missing', await p.count('.toast'), 1);
     await p.click('[data-action=cuisine][data-value=Turkish]');
+    same('toast goes when the choice is made', await p.count('.toast'), 0);
     await focusOn('focus stays on the cuisine', 'cuisine');
     await p.click('[data-action=serves][data-value="4"]');
     await p.click('#shoppingToggle');
@@ -233,6 +237,18 @@ async function mainFlows(size, L) {
     await p.click('.cta-area [data-action=week]');
     same('week is kept after a reload', (await week()).join(), w3.join());
 
+    // a stored plan or saved menu whose dish no longer fits the diet must not be shown
+    const unsafe = cat.recipes.find(r => r.cuisine === 'Turkish' && r.course === 'main' && cat.violations(cat.adapt(r, cat.rulesFor({ medical: 'chemo' })), cat.rulesFor({ medical: 'chemo' })).length).id;
+    await p.ev(`(() => { const s = JSON.parse(localStorage.afiyet_saved); s[0].ctx.medical = 'chemo'; s[0].menu.main = '${unsafe}'; localStorage.afiyet_saved = JSON.stringify(s);
+      const w = JSON.parse(localStorage.afiyet_week_v2); w.days[1].menu.main = 'removed-recipe'; localStorage.afiyet_week_v2 = JSON.stringify(w); })()`);
+    await p.reload();
+    await p.click('.saved-disc-btn');
+    await p.click('.saved-menu-item');
+    same('saved menu that no longer fits is not shown', await p.text('.message-card p:last-child'), T.recipeChanged);
+    await p.click('[data-action=cuisine][data-value=Turkish]');
+    await p.click('.cta-area [data-action=week]');
+    check('plan with a removed recipe is rebuilt', (await week()).length === 7 && !(await p.ev('localStorage.afiyet_week_v2')).includes('removed-recipe'));
+
     // diets
     await p.click('#shoppingToggle');
     await p.click('#dietaryHeader');
@@ -248,6 +264,7 @@ async function mainFlows(size, L) {
     const shown = (await p.ev(`[...document.querySelectorAll('.cuisine-card')].map(c => c.dataset.value)`)).sort().join();
     const want = [...new Set(cat.recipes.map(r => r.cuisine))].filter(c => !cat.missingCourses({ ...TURKISH, cuisine: c, medical: 'chemo' }).length).sort().join();
     same('GI shows only cuisines with a full menu', shown, want);
+    await p.click('#langToggle [data-value=en]'); await p.click(`#langToggle [data-value=${L}]`);
     await p.click('[data-action=cuisine][data-value=Turkish]');
     await dietMenus(p, L, { medical: 'chemo', filters: [] }, 10);
     same('draft note on medical menus', await p.text('.draft-note'), T.draftNote);
@@ -428,8 +445,8 @@ async function cookFlows(size, L) {
     await p.key('Escape'); await closed();
 
     for (const [n, m] of [[1, gi], [2, lf]]) {
-      await openSaved(n); await openCook('main');
-      const a = cat.recipeFor(m.menu.main, m.ctx), name = m.ctx.medical || m.ctx.filters[0];
+      await openSaved(n); await openCook(m.course);
+      const a = cat.recipeFor(m.menu[m.course], m.ctx), name = m.ctx.medical || m.ctx.filters[0];
       check(`${name}: test recipe has a swap`, a.swapped);
       same(`${name}: swapped ingredients`, await p.ev(`[...document.querySelectorAll('.cook-ingredient-list li')].map(x => x.textContent)`), a.ingredients.map(l => cat.line(l, a, 4, L)));
       check(`${name}: swap note`, /laktozsuz|lactose-free/i.test(await p.text('#cookSwaps')), await p.text('#cookSwaps'));
