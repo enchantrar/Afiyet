@@ -5,7 +5,9 @@
    2. text lint   recipe text that mentions dairy/gluten words while the recipe is computed
                   lactose-/gluten-free (catches "serve with bread" style leaks)
    3. engine      self-tests: picked menus never break the active rules
-   4. coverage    which cuisine x meal x diet combinations can build a full menu
+   4. timers      cook mode finds the right durations in step text; EN and TR of a step should agree
+   5. times       a step cooks clearly longer than the recipe's cook time, or soaks/chills longer than its prep time
+   6. coverage    which cuisine x meal x diet combinations can build a full menu
    Exit code 1 on any error (warnings don't fail). */
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +15,7 @@ import { dirname, join } from 'node:path';
 import { createCatalogue, COURSES } from '../js/catalogue.js';
 import { TAGS, FILTERS, MEDICAL, UNITS } from '../js/rules.js';
 import { FLAVOURS, i18n } from '../js/i18n.js';
+import { findTimers, clock } from '../js/timers.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const load = f => JSON.parse(readFileSync(join(root, 'data', f), 'utf8'));
@@ -145,7 +148,100 @@ for (const cuisine of cuisines) for (const meal of meals) for (const d of diets)
   }
 }
 
-// 4. coverage matrix
+// 4. cook mode timers: [language, step text, seconds of each timer]
+{
+  const M = 60, H = 3600;
+  const cases = [
+    ['en', 'Simmer for 25 minutes, until soft.', [25 * M]],
+    ['en', 'Simmer for 25-30 minutes.', [25 * M]],
+    ['en', 'Bake 25 to 30 min.', [25 * M]],
+    ['en', 'Bake for 25\u201330 minutes.', [25 * M]],
+    ['en', 'Soften for 5 minutes, then stir in the paste for 1 minute.', [5 * M, M]],
+    ['en', 'Bake at 180°C for 45 minutes. Rest 15 minutes before cutting.', [45 * M, 15 * M]],
+    ['en', 'Chill for 1 hour 30 minutes.', [90 * M]],
+    ['en', 'Chill for 1 hour and 15 minutes.', [75 * M]],
+    ['en', 'Rest 30 minutes to 1 hour.', [30 * M]],
+    ['en', 'Rest 1.5 hours or 1½ hours', [90 * M]],
+    ['en', 'Rest for 1 1/2 hours.', [90 * M]],
+    ['en', 'Rest for 1/2 hour.', [30 * M]],
+    ['en', 'Rest half an hour, then an hour and a half.', [30 * M, 90 * M]],
+    ['en', 'Rest a quarter of an hour.', [15 * M]],
+    ['en', 'Cook for a minute or two.', [M]],
+    ['en', 'Cook for two to three minutes.', [2 * M]],
+    ['en', 'Dip for 30 seconds first.', [30]],
+    ['en', 'Cook 5 more minutes.', [5 * M]],
+    ['en', 'A 10-minute rest.', [10 * M]],
+    ['en', 'Heat 1 tbsp olive oil for 8 minutes.', [8 * M]],
+    ['en', 'Soak overnight. Dry for a few hours. Leave for a day.', []],
+    ['en', 'Add a second lemon and 5 mint leaves, 200 g flour at 180°C.', []],
+    ['tr', '25 dakika pişirin.', [25 * M]],
+    ['tr', '25-30 dakika pişirin.', [25 * M]],
+    ['tr', '25 ila 30 dk pişirin.', [25 * M]],
+    ['tr', '5 dakika yumuşatın, salçayı ekleyip 1 dakika çevirin.', [5 * M, M]],
+    ['tr', "3'er dakika poşe edin.", [3 * M]],
+    ['tr', 'Son 10 dakikada ekleyin.', [10 * M]],
+    ['tr', '30 dakikalık dinlenme', [30 * M]],
+    ['tr', '1 saat 30 dakika bekletin.', [90 * M]],
+    ['tr', '1 saat ve 15 dakika bekletin.', [75 * M]],
+    ['tr', '30 dakika ile 1 saat bekletin.', [30 * M]],
+    ['tr', '1,5 saat bekletin.', [90 * M]],
+    ['tr', 'Bir buçuk saat bekletin, yarım saat soğutun.', [90 * M, 30 * M]],
+    ['tr', 'İki saat dinlendirin.', [2 * H]],
+    ['tr', 'On beş dakika bekleyin.', [15 * M]],
+    ['tr', 'Önce 30 saniye kaynar suya batırın.', [30]],
+    ['tr', '180°C fırında 3 saat pişirin.', [3 * H]],
+    ['tr', 'Bir gece ıslatın, birkaç saat kurutun, bir gün bekletin.', []],
+    ['tr', '200 g un, 1 diş sarımsak, 2 domates', []]
+  ];
+  for (const [lang, text, want] of cases) {
+    const got = findTimers(text, lang).map(x => x.seconds);
+    if (got.join() !== want.join()) err(`timers: ${lang} "${text}" gave [${got}], want [${want}]`);
+  }
+  const label = findTimers('Bake 25-30 minutes.', 'en')[0].label;
+  if (label !== '25-30 minutes') err(`timers: label "${label}"`);
+  for (const [s, want] of [[0, '0:00'], [59.2, '1:00'], [90, '1:30'], [1500, '25:00'], [5400, '1:30:00']]) {
+    if (clock(s) !== want) err(`timers: clock(${s}) gave ${clock(s)}, want ${want}`);
+  }
+  let steps = 0, n = 0;
+  for (const r of recipes) r.steps.en.forEach((en, i) => {
+    const a = findTimers(en, 'en').map(x => x.seconds), b = findTimers(r.steps.tr[i], 'tr').map(x => x.seconds);
+    if (a.length) { steps++; n += a.length; }
+    if ([...a].sort().join() !== [...b].sort().join()) warn(`${r.id} step ${i + 1}: EN and TR give different timers (EN ${a.map(clock).join(', ') || 'none'}; TR ${b.map(clock).join(', ') || 'none'})`);
+  });
+  console.log(`Cook mode: ${cases.length} parser cases; ${n} timers in ${steps} recipe steps`);
+}
+
+// 5. times: the page shows prep and cook minutes, so the steps must not take clearly longer.
+// Each duration belongs to the last kitchen verb before it: a cooking verb or a waiting verb.
+{
+  const VERB = /(?<!\p{L})(?:(simmer|cook|bake|boil|roast|fry|saut[eé]|soften|grill|steam|poach|braise|stew|brown|toast|blanch)|(soak|chill|rest|cool|freeze|marinate|refrigerate|leave|set|stand|dry|rise|prove|salt|steep))(?:s|e?d|ing)?(?!\p{L})/giu;
+  const timesOf = r => {
+    let cook = 0, wait = 0, overnight = false;
+    for (const step of r.steps.en) {
+      let from = 0, stepCook = 0;
+      for (const d of findTimers(step, 'en')) {
+        const at = step.indexOf(d.label, from), verb = [...step.slice(0, at).matchAll(VERB)].at(-1);
+        const other = /(?<!\p{L})or (?:bake|cook|roast|grill|fry)/iu.test(step.slice(from, at));   // "(or bake for 20 minutes)"
+        from = at + d.label.length;
+        if (other) continue;
+        if (verb?.[1]) stepCook += d.seconds / 60; else if (verb?.[2]) wait = Math.max(wait, d.seconds / 60);
+      }
+      cook = Math.max(cook, stepCook);
+      if (/overnight|for a day/i.test(step)) overnight = true;
+    }
+    return { cook, wait, overnight };
+  };
+  const probe = timesOf({ steps: { en: ['Soak the beans overnight and simmer for about 60 minutes, until tender. Drain and cool.', 'Chill for 2 hours.'] } });
+  if (probe.cook !== 60 || probe.wait !== 120 || !probe.overnight) err(`times: self-test gave ${JSON.stringify(probe)}`);
+  for (const r of recipes) {
+    const { cook, wait, overnight } = timesOf(r);
+    if (cook > r.cook + 5) warn(`${r.id}: one step cooks ${cook} min but cook time says ${r.cook} min`);
+    if (overnight && r.prep < 480) warn(`${r.id}: overnight wait not in the times (prep ${r.prep} min)`);
+    else if (wait >= 60 && r.prep + r.cook < wait) warn(`${r.id}: waits ${wait} min but prep says ${r.prep} min`);
+  }
+}
+
+// 6. coverage matrix
 const label = d => d ? (d.filters?.[0] || d.medical) : 'no diet';
 console.log('\nCoverage: can a full menu be built?  (✓ yes, · no; letters = missing course)');
 for (const meal of meals) {
