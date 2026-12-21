@@ -13,12 +13,21 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
-        <!-- dark strips behind the light status and navigation bar icons -->
+        <!-- strips behind the status and navigation bar icons; AppBars.java follows the theme chosen in the app -->
         <item name="android:windowBackground">@color/system_bar_background</item>
     </style>
 
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
         <item name="android:background">@drawable/splash</item>
+        <item name="windowSplashScreenBackground">@color/system_bar_background</item>
+    </style>
+
+    <!-- laid over the theme by AppBars.java -->
+    <style name="BarsLight">
+        <item name="android:windowBackground">@color/bars_light</item>
+    </style>
+    <style name="BarsDark">
+        <item name="android:windowBackground">@color/bars_dark</item>
     </style>
 </resources>

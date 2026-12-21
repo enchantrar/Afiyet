@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="ic_launcher_background">#C04F1B</color>
-    <color name="system_bar_background">#1A1208</color>
+    <color name="ic_launcher_background">#F5A893</color>
+    <!-- behind the clock and the gesture bar: the header colour of the page, "head" in css/app.css -->
+    <color name="bars_light">#F5A893</color>
+    <color name="bars_dark">#4A1D13</color>
+    <color name="system_bar_background">@color/bars_light</color>
 </resources>

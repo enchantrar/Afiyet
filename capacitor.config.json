@@ -3,12 +3,12 @@
   "appName": "Afiyet",
   "webDir": "www",
   "android": {
-    "backgroundColor": "#FAF6EF"
+    "backgroundColor": "#FFF8F3"
   },
   "plugins": {
     "SystemBars": {
       "insetsHandling": "css",
-      "style": "DARK",
+      "style": "DEFAULT",
       "initialViewportFitValueHint": "cover"
     }
   }
