@@ -15,6 +15,7 @@
 <meta name="apple-mobile-web-app-title" content="Afiyet">
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@1,700&family=Nunito:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/cook.css">
 <script type="module" src="js/app.js"></script>
 </head>
 <body>
@@ -254,6 +255,40 @@
 </div><!-- /container -->
 
 <p class="disclaimer" data-i18n="disclaimer">Menus are for inspiration only. Always consult your doctor or dietitian for medical dietary advice.</p>
+
+<!-- COOK MODE: one step at a time, filled in by js/cook.js -->
+<dialog class="cook" id="cookMode" aria-labelledby="cookTitle" aria-describedby="cookStep">
+  <div class="cook-head">
+    <div>
+      <p class="cook-kicker" data-i18n="cookMode">Cook mode</p>
+      <h2 class="cook-title" id="cookTitle"></h2>
+    </div>
+    <button type="button" class="btn cook-close" data-cook="close" data-i18n="cookClose">Close</button>
+  </div>
+  <progress class="cook-progress" id="cookProgress" max="1" value="0" aria-hidden="true"></progress>
+  <div class="cook-main" id="cookMain">
+    <div class="cook-now">
+      <div class="cook-step" id="cookStep" aria-live="polite" aria-atomic="true"></div>
+      <p class="cook-swaps" id="cookSwaps" hidden></p>
+      <div class="cook-timers" id="cookTimers" hidden></div>
+    </div>
+    <div class="cook-others" id="cookOthers" hidden></div>
+    <details class="cook-ingredients" id="cookIngredients">
+      <summary><span data-i18n="ingredients">Ingredients</span><span class="cook-serves" id="cookServes"></span></summary>
+      <ul class="cook-ingredient-list" id="cookIngredientList"></ul>
+      <p class="cook-notes" id="cookNotes" hidden></p>
+    </details>
+  </div>
+  <div class="cook-nav">
+    <button type="button" class="btn" id="cookBack" data-cook="back" data-i18n="cookBack">Back</button>
+    <button type="button" class="btn btn-primary" id="cookNext" data-cook="next">Next</button>
+  </div>
+</dialog>
+<dialog class="cook-alarm" id="cookAlarm" role="alertdialog" aria-labelledby="cookAlarmTitle" aria-describedby="cookAlarmList">
+  <h2 class="cook-alarm-title" id="cookAlarmTitle" data-i18n="cookAlarm">Time is up</h2>
+  <ul class="cook-alarm-list" id="cookAlarmList"></ul>
+  <button type="button" class="btn btn-primary" id="cookAlarmStop" data-cook="stop" data-i18n="cookAlarmStop">Stop alarm</button>
+</dialog>
 
 </body>
 </html>

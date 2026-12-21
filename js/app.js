@@ -3,6 +3,7 @@
 import { createCatalogue, COURSES } from './catalogue.js';
 import { i18n, CUISINES, FLAVOURS } from './i18n.js';
 import { loadCatalogueData } from './data.js';
+import { createCook } from './cook.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -191,7 +192,7 @@ function menuHTML(v) {
       <h3 class="course-name">${esc(dishName(r))}${nativeSuffix(r)}</h3>
       <p class="course-desc">${esc(r.desc[state.lang])}</p>
       <button type="button" class="recipe-btn" data-action="recipe" data-value="${c}" aria-expanded="${open}">${esc(open ? T.recipeClose : T.recipeBtn)}</button>
-      ${open ? recipeHTML(r, ctx.serves) : ''}
+      ${open ? recipeHTML(r, ctx.serves, c) : ''}
     </div>`;
   }).join('');
   const shopping = state.shopping ? `<div class="shopping-block"><p class="shopping-title">${esc(T.shoppingListTitle)}</p>
@@ -212,10 +213,11 @@ function menuHTML(v) {
     </div></div>`;
 }
 
-function recipeHTML(r, serves) {
+function recipeHTML(r, serves, course) {
   const T = t(), L = state.lang;
   return `<div class="recipe-panel">
     <div class="recipe-meta"><span>⏱ <strong>${r.prep} ${T.min}</strong> ${T.prep}</span><span>🔥 <strong>${r.cook} ${T.min}</strong> ${T.cook}</span><span>🍽 ${T.serves}: ${serves}</span></div>
+    <button type="button" class="btn btn-primary cook-start" data-action="cook" data-value="${course}">${esc(T.cookStart)}</button>
     <p class="recipe-group-title">${T.ingredients}</p>
     <ul class="recipe-ingredients">${r.ingredients.map(l => `<li>${esc(cat.line(l, r, serves, L))}</li>`).join('')}</ul>
     <p class="recipe-group-title">${T.method}</p>
@@ -451,6 +453,7 @@ const actions = {
   surprise: () => surprise(),
   week:     () => openWeek(),
   recipe:   el => { const c = el.dataset.value; state.openRecipes.has(c) ? state.openRecipes.delete(c) : state.openRecipes.add(c); renderView(); },
+  cook:     el => { const v = state.view; if (v?.type === 'menu') cook.open(v.menu[el.dataset.value], { ...v.ctx }, el); },
   top:      () => scrollTo({ top: 0, behavior: 'smooth' }),
   save:     () => saveMenu(),
   share:    () => shareMenu(),
@@ -476,13 +479,18 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') toggleDrawer(false);
 });
 
+/* Does this recipe, as this diet cooks it, still pass every rule? */
+const safeFor = (id, ctx) => { const r = cat.recipeFor(id, ctx); return !!r && cat.violations(r, cat.rulesFor(ctx)).length === 0; };
+
+const cook = createCook({ getT: t, getLang: () => state.lang, getCat: () => cat, esc, fmt, toast: showToast });
+
 async function init() {
   applyTheme();
   applyLang();
   try {
     const data = await loadCatalogueData(update => {   // newer recipe drop downloaded in the background
       cat = createCatalogue(update);
-      renderFlavours(); renderSaved(); refresh(); renderView();
+      renderFlavours(); renderSaved(); refresh(); renderView(); cook.refresh();
     });
     cat = createCatalogue(data);
     renderFlavours();
@@ -492,6 +500,7 @@ async function init() {
   }
   renderSaved();
   refresh();
+  if (cat) cook.restore(safeFor);
 }
 init();
 

@@ -1,0 +1,51 @@
+/* Cook mode: structure only (layout, sizes, tap targets). Colours come from the variables in
+   css/app.css; the visual pass can restyle everything here. */
+body.cook-open { overflow:hidden; }
+.cook-start { margin-bottom:16px; }
+
+.cook { width:100%; height:100%; max-width:none; max-height:none; border:none; background:var(--bg); color:var(--ink); overflow:hidden; }
+.cook[open] { display:flex; flex-direction:column; }
+.cook::backdrop { background:var(--bg); }
+
+.cook-head { display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid var(--border);
+  padding:calc(8px + var(--sat)) calc(16px + var(--sar)) 8px calc(16px + var(--sal)); }
+.cook-kicker { font-size:12px; font-weight:700; color:var(--ink3); }
+.cook-title { font-size:1.05rem; font-weight:900; line-height:1.3; }
+.cook-close { flex-shrink:0; }
+.cook-progress { display:block; width:100%; height:6px; flex-shrink:0; accent-color:var(--amber); }
+
+/* everything between the header and the buttons scrolls together on phones */
+.cook-main { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:20px;
+  padding:20px calc(16px + var(--sar)) 20px calc(16px + var(--sal)); }
+.cook-now { display:flex; flex-direction:column; gap:16px; }
+.cook-count { font-size:14px; font-weight:800; color:var(--ink2); margin-bottom:8px; }
+.cook-text { font-size:clamp(1.5rem, 1.1rem + 1.8vw, 2.4rem); font-weight:700; line-height:1.4; overflow-wrap:break-word; }
+.cook-swaps, .cook-notes { font-size:15px; line-height:1.5; color:var(--ink2); }
+
+.cook-timers, .cook-others { display:flex; flex-direction:column; gap:10px; }
+.cook-timer { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:12px; border:1.5px solid var(--border); border-radius:14px; background:var(--surface); }
+.cook-timer.is-running { border-color:var(--amber); }
+.cook-timer-label { flex:1 1 120px; font-size:15px; font-weight:700; }
+.cook-timer-where { display:block; font-size:13px; font-weight:500; color:var(--ink2); }
+.cook-timer-time { font-size:1.6rem; font-weight:900; font-variant-numeric:tabular-nums; }
+
+.cook-ingredients { border-top:1px solid var(--border); }
+.cook-ingredients summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:var(--tap); font-size:16px; font-weight:800; cursor:pointer; }
+.cook-ingredients summary::after { content:'▾'; }
+.cook-ingredients[open] summary::after { content:'▴'; }
+.cook-serves { margin-left:auto; font-size:14px; font-weight:600; color:var(--ink2); }
+.cook-ingredient-list { padding-left:20px; margin:4px 0 12px; font-size:17px; line-height:1.7; }
+
+.cook-nav { display:flex; gap:10px; border-top:1px solid var(--border);
+  padding:10px calc(16px + var(--sar)) calc(10px + var(--sab)) calc(16px + var(--sal)); }
+.cook-nav .btn { flex:1; min-height:56px; font-size:17px; }
+
+.cook-alarm { margin:auto; width:min(360px, calc(100vw - 32px)); padding:24px; border:1.5px solid var(--amber); border-radius:16px; background:var(--surface); color:var(--ink); }
+.cook-alarm-title { font-size:1.4rem; font-weight:900; margin-bottom:8px; }
+.cook-alarm-list { list-style:none; font-size:16px; line-height:1.5; margin-bottom:16px; }
+.cook-alarm .btn { width:100%; min-height:52px; }
+
+@media (min-width:900px) {
+  .cook-main { display:grid; grid-template-columns:minmax(0,1fr) 340px; align-items:start; align-content:start; gap:20px 48px; width:100%; max-width:1200px; margin:0 auto; }
+  .cook-ingredients { grid-column:2; grid-row:1 / span 2; border-top:none; }
+}

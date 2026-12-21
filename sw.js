@@ -3,9 +3,9 @@
    - App files and recipe data (html, js, css, data/*.json): network-first, so deploys and
      recipe drops show up at once; the cached copy is used offline.
    - Icons and fonts: cache-first. */
-const CACHE = 'afiyet-v3';
-const SHELL = ['./', 'index.html', 'manifest.json', 'css/app.css',
-  'js/app.js', 'js/catalogue.js', 'js/data.js', 'js/i18n.js', 'js/rules.js',
+const CACHE = 'afiyet-v4';
+const SHELL = ['./', 'index.html', 'manifest.json', 'css/app.css', 'css/cook.css',
+  'js/app.js', 'js/catalogue.js', 'js/cook.js', 'js/timers.js', 'js/data.js', 'js/i18n.js', 'js/rules.js',
   'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', event => {
