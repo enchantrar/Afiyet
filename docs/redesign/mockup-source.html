@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Afiyet app, clickable</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Urbanist:ital,wght@0,500;0,600;0,700;0,800;0,900;1,600;1,700&display=swap">
+<style>
+body{margin:0}
+.af button,.af input,.af textarea{font:inherit;color:inherit}
+.af button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.af button:active{transform:scale(.98)}
+.af button:focus-visible,.af input:focus-visible,.af textarea:focus-visible{outline:3px solid #D4890A;outline-offset:2px}
+.af ::-webkit-scrollbar{width:0}
+</style>
+</helmet>
+<div class="af" style="width: 390px; height: 844px; box-sizing: border-box; position: relative; overflow: hidden; display: flex; flex-direction: column; background: #FFF8F3; color: #2E120C; font-family: Urbanist, system-ui, sans-serif; font-weight: 500; letter-spacing: .012em; font-size: 16px; line-height: 1.4">
+
+<div style="flex: none; background: #F5A893; color: #3B130C; padding: 48px 16px 14px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; align-items: center; justify-content: space-between; min-height: 44px">
+<sc-if value="{{ isTop }}" hint-placeholder-val="{{ true }}"><div style="font-style: italic; font-weight: 600; font-size: 30px; letter-spacing: 0">Afiyet</div></sc-if>
+<sc-if value="{{ isDeep }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ back }}" style="min-height: 44px; padding: 0 14px 0 8px; border: 0; border-radius: 12px; background: rgba(255,255,255,.5); font-weight: 800; display: flex; align-items: center; gap: 6px"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"></path></svg>{{ backLabel }}</button></sc-if>
+<sc-if value="{{ isTop }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ toMe }}" style="min-height: 44px; padding: 0 12px; border: 0; border-radius: 12px; background: rgba(255,255,255,.5); font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 7px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1-9 15-9 16 0"></path></svg>{{ meLabel }}</button></sc-if>
+</div>
+<sc-if value="{{ showDiet }}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{ openDiet }}" style="min-height: 52px; padding: 6px 8px 6px 14px; border: 0; border-radius: 14px; background: #FFF8F3; color: #2E120C; display: flex; align-items: center; justify-content: space-between; text-align: left">
+<span style="display: flex; flex-direction: column; color: #2E120C"><span style="font-size: 13px; color: #6E3A2C">Every dish is checked for</span><span style="font-weight: 800; font-size: 17px; line-height: 1.2">{{ dietName }}</span></span>
+<span style="padding: 8px 12px; border-radius: 10px; background: #FBDDD2; color: #7C2114; font-weight: 800; font-size: 15px">Change</span>
+</button>
+</sc-if>
+</div>
+
+<div ref="{{ scroller }}" style="flex: 1; min-height: 0; overflow-y: auto; padding: 18px 16px 20px; display: flex; flex-direction: column; gap: 18px">
+
+<sc-if value="{{ s.home }}" hint-placeholder-val="{{ true }}">
+<h1 style="margin: 0; font-style: italic; letter-spacing: 0; font-size: 30px; font-weight: 700; line-height: 1.15">What shall we cook?</h1>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 800">Cuisine</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ cuisines }}" as="c" hint-placeholder-count="3">
+<button type="button" onClick="{{ c.pick }}" aria-pressed="{{ c.on }}" style="{{ c.style }}">
+<svg aria-hidden="true" width="66" height="66" viewBox="0 0 64 64"><sc-for list="{{ c.art }}" as="a"><path d="{{ a.d }}" fill="{{ a.f }}"></path></sc-for></svg>
+<span style="font-weight: 800; font-size: 14px">{{ c.label }}</span>
+<span style="{{ c.tick }}">Chosen</span>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 800">Meal</h2>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ meals }}" as="m" hint-placeholder-count="3"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="{{ m.style }}">{{ m.label }}</button></sc-for>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 16px; font-weight: 800">How many people?</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px">
+<sc-for list="{{ people }}" as="m" hint-placeholder-count="4"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="{{ m.style }}">{{ m.label }}</button></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.menu }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 2px">
+<h1 style="margin: 0; font-style: italic; letter-spacing: 0; font-size: 30px; font-weight: 700; line-height: 1.15">{{ menuTitle }}</h1>
+<div style="color: #6E3A2C">For {{ peopleText }}. Tap a dish to see the recipe.</div>
+</div>
+<sc-for list="{{ dishes }}" as="x" hint-placeholder-count="3">
+<div style="flex: none; background: #fff; border-radius: 16px; border: 1px solid #F0D8CD; overflow: hidden">
+<button type="button" onClick="{{ x.open }}" style="width: 100%; border: 0; background: none; padding: 14px; display: flex; align-items: center; gap: 12px; text-align: left">
+<svg aria-hidden="true" width="72" height="72" viewBox="0 0 64 64" style="flex: none"><sc-for list="{{ x.art }}" as="a"><path d="{{ a.d }}" fill="{{ a.f }}"></path></sc-for></svg>
+<span style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 700; color: #9C2E1C">{{ x.course }}</span><span style="font-size: 21px; font-style: italic; letter-spacing: 0; font-weight: 700; line-height: 1.15">{{ x.n }}</span><span style="font-size: 14px; color: #6E3A2C">{{ x.time }}</span></span>
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#9C2E1C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M9 5l7 7-7 7"></path></svg>
+</button>
+<button type="button" onClick="{{ x.swap }}" style="width: 100%; min-height: 46px; border: 0; border-top: 1px solid #F6E2D9; background: #FFFAF7; color: #9C2E1C; font-weight: 800; font-size: 15px">Swap this dish</button>
+</div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{ s.recipe }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 14px">
+<svg aria-hidden="true" width="96" height="96" viewBox="0 0 64 64" style="flex: none"><sc-for list="{{ r.art }}" as="a"><path d="{{ a.d }}" fill="{{ a.f }}"></path></sc-for></svg>
+<div style="display: flex; flex-direction: column; gap: 4px; min-width: 0"><h1 style="margin: 0; font-style: italic; letter-spacing: 0; font-size: 27px; font-weight: 700; line-height: 1.15">{{ r.n }}</h1><div style="color: #6E3A2C; font-size: 15px">{{ r.v }}</div></div>
+</div>
+<button type="button" onClick="{{ toReviews }}" style="flex: none; min-height: 52px; border: 1.5px solid #EBCBBE; border-radius: 14px; background: #fff; padding: 6px 14px; display: flex; align-items: center; justify-content: space-between; text-align: left">
+<span style="display: flex; align-items: center; gap: 8px; font-weight: 900; font-size: 18px"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#D4890A"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.6 7.1L12 17.6l-6.4 3.7 1.6-7.1L1.800 9.400 9 8.600z"></path></svg>{{ avg }}<span style="font-weight: 600; font-size: 15px; color: #6E3A2C">from {{ count }} cooks</span></span>
+<span style="font-weight: 800; font-size: 15px; color: #9C2E1C">Read comments</span>
+</button>
+<div style="flex: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; text-align: center">
+<div style="background: #FCE6DC; border-radius: 12px; padding: 8px 4px"><div style="font-size: 19px; font-weight: 900">{{ r.p }} min</div><div style="font-size: 14px">to prepare</div></div>
+<div style="background: #FCE6DC; border-radius: 12px; padding: 8px 4px"><div style="font-size: 19px; font-weight: 900">{{ r.o }} min</div><div style="font-size: 14px">to cook</div></div>
+<div style="background: #FCE6DC; border-radius: 12px; padding: 8px 4px"><div style="font-size: 19px; font-weight: 900">{{ r.steps }}</div><div style="font-size: 14px">steps</div></div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 900">Get these ready for {{ peopleText }}</h2>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ people }}" as="m" hint-placeholder-count="4"><button type="button" onClick="{{ m.pick }}" aria-label="{{ m.aria }}" aria-pressed="{{ m.on }}" style="{{ m.style }}">{{ m.label }}</button></sc-for></div>
+<div style="background: #fff; border: 1px solid #F0D8CD; border-radius: 16px; padding: 2px 14px">
+<sc-for list="{{ ings }}" as="g" hint-placeholder-count="6"><label style="{{ g.style }}"><input type="checkbox" checked="{{ g.on }}" onChange="{{ g.flip }}" style="width: 24px; height: 24px; accent-color: #B83A26; flex: none; margin: 0">{{ g.t }}</label></sc-for>
+</div>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.cook }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="display: flex; justify-content: space-between; font-weight: 800"><span>Step {{ stepNo }} of {{ r.steps }}</span><span style="color: #6E3A2C">{{ stepsLeft }}</span></div>
+<div aria-hidden="true" style="display: flex; gap: 5px"><sc-for list="{{ bars }}" as="b" hint-placeholder-count="5"><div style="{{ b.style }}"></div></sc-for></div>
+</div>
+<div style="font-size: 26px; font-weight: 600; line-height: 1.34">{{ stepText }}</div>
+<sc-if value="{{ hasTimer }}" hint-placeholder-val="{{ false }}">
+<div style="flex: none; background: #FAD0C2; color: #3B130C; border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 12px; align-items: center">
+<div style="font-size: 15px; font-weight: 700">{{ timerNote }}</div>
+<div style="font-size: 60px; font-style: italic; font-weight: 700; letter-spacing: 0; line-height: 1; font-variant-numeric: tabular-nums">{{ clock }}</div>
+<div style="display: flex; gap: 10px; width: 100%">
+<button type="button" onClick="{{ timerGo }}" style="flex: 2; min-height: 52px; border: 0; border-radius: 14px; background: #B83A26; color: #fff; font-weight: 900; font-size: 17px">{{ timerLabel }}</button>
+<button type="button" onClick="{{ timerReset }}" style="flex: 1; min-height: 52px; border: 2px solid #B83A26; border-radius: 14px; background: none; color: #7C2114; font-weight: 800">Reset</button>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ hasUse }}" hint-placeholder-val="{{ false }}">
+<div style="flex: none"><h2 style="margin: 0 0 2px; font-size: 19px; font-weight: 800">You need now</h2><sc-for list="{{ use }}" as="u" hint-placeholder-count="3"><div style="font-size: 20px; line-height: 1.3; letter-spacing: .02em; padding: 11px 0; border-bottom: 1px solid #F3CFC2">{{ u }}</div></sc-for></div>
+</sc-if>
+</sc-if>
+
+<sc-if value="{{ s.reviews }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-style: italic; letter-spacing: 0; font-size: 28px; font-weight: 700; line-height: 1.15">What cooks say</h1><div style="color: #6E3A2C">{{ r.n }}</div></div>
+<div style="flex: none; display: flex; gap: 18px; align-items: center">
+<div style="text-align: center"><div style="font-size: 48px; font-weight: 900; line-height: 1">{{ avg }}</div><div style="font-size: 14px; color: #6E3A2C">out of 5</div></div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 4px"><sc-for list="{{ spread }}" as="b" hint-placeholder-count="5"><div style="display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700"><span style="width: 52px">{{ b.label }}</span><div style="flex: 1; height: 12px; border-radius: 6px; background: #F8DED4; overflow: hidden"><div style="{{ b.bar }}"></div></div><span style="width: 14px">{{ b.n }}</span></div></sc-for></div>
+</div>
+<div style="flex: none; background: #E4EBDC; color: #24381C; border-radius: 14px; padding: 12px 14px; font-size: 15px"><b>Ratings are about taste.</b> Whether a dish suits your diet is always decided by our ingredient check, never by votes.</div>
+<sc-for list="{{ reviews }}" as="v" hint-placeholder-count="3"><div style="flex: none; background: #fff; border: 1px solid #F0D8CD; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 6px"><div style="display: flex; justify-content: space-between; align-items: center"><span style="font-weight: 900">{{ v.who }}</span><span style="font-weight: 800; color: #9C2E1C; font-size: 15px">{{ v.stars }} of 5, {{ v.word }}</span></div><sc-if value="{{ v.hasPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ v.photo }}" alt="{{ v.photoAlt }}" style="display: block; width: 100%; height: 170px; object-fit: cover; border-radius: 12px"></sc-if><div>{{ v.text }}</div><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 14px; color: #6E3A2C">{{ v.tags }}</span><button type="button" onClick="{{ v.act }}" style="{{ v.actStyle }}">{{ v.actLabel }}</button></div></div></sc-for>
+<div style="font-size: 14px; color: #6E3A2C">The comments by Elif, Marc and Sofia, and the drawn photo, are examples to show the layout.</div>
+</sc-if>
+
+<sc-if value="{{ s.rate }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-style: italic; letter-spacing: 0; font-size: 30px; font-weight: 700; line-height: 1.15">How was it?</h1><div style="color: #6E3A2C">{{ r.n }}</div></div>
+<div style="flex: none; background: #fff; border: 1px solid #F0D8CD; border-radius: 16px; padding: 14px 8px; text-align: center">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr))"><sc-for list="{{ stars }}" as="z" hint-placeholder-count="5"><button type="button" onClick="{{ z.pick }}" aria-label="{{ z.aria }}" aria-pressed="{{ z.on }}" style="min-height: 60px; border: 0; background: none; padding: 0"><svg aria-hidden="true" width="46" height="46" viewBox="0 0 24 24" fill="{{ z.fill }}" stroke="#8A5600" stroke-width="1.4" stroke-linejoin="round"><path d="M12 2.500l2.900 6.200 6.800.8-5 4.600 1.400 6.700-6.100-3.400-6.100 3.400 1.400-6.700-5-4.600 6.800-.8z"></path></svg></button></sc-for></div>
+<div style="font-weight: 900; font-size: 18px; min-height: 26px">{{ starWord }}</div>
+</div>
+<div style="flex: none; display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 16px; font-weight: 800">Add a photo of your dish (optional)</h2>
+<sc-if value="{{ noPhoto }}" hint-placeholder-val="{{ true }}"><label style="position: relative; min-height: 84px; border: 2px dashed #B83A26; border-radius: 16px; background: #FDEBE3; color: #7C2114; font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 12px; cursor: pointer"><svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#B83A26" stroke-width="1.8" stroke-linejoin="round"><path d="M3 7h4l2-3h6l2 3h4v13H3zM12 9.500a3.800 3.800 0 1 0 .01 0"></path></svg>Take or choose a photo<input type="file" accept="image/*" onChange="{{ takePhoto }}" aria-label="Take or choose a photo" style="position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer"></label></sc-if>
+<sc-if value="{{ hasPhoto }}" hint-placeholder-val="{{ false }}"><img src="{{ photo }}" alt="Your photo of the dish" style="display: block; width: 100%; height: 190px; object-fit: cover; border-radius: 16px"><button type="button" onClick="{{ dropPhoto }}" style="min-height: 48px; border: 2px solid #B83A26; border-radius: 12px; background: #fff; color: #7C2114; font-weight: 800">Remove photo</button></sc-if>
+</div>
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 16px; font-weight: 800">What stood out? Choose any</h2>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ marks }}" as="m" hint-placeholder-count="4"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="{{ m.style }}">{{ m.label }}</button></sc-for></div></div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 800">Tell other cooks (optional)<textarea rows="3" value="{{ draftText }}" onChange="{{ typeText }}" placeholder="What would you change next time?" style="box-sizing: border-box; width: 100%; border: 2px solid #EBCBBE; border-radius: 12px; background: #fff; padding: 10px 12px; font-weight: 500; resize: none"></textarea></label>
+<div style="font-size: 14px; color: #6E3A2C">Others see your nickname, comment and photo. We remove the place and time stored in the photo. Sharing a rating never shows your diet.</div>
+</sc-if>
+
+<sc-if value="{{ s.me }}" hint-placeholder-val="{{ false }}">
+<sc-if value="{{ guest }}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 4px"><h1 style="margin: 0; font-style: italic; letter-spacing: 0; font-size: 30px; font-weight: 700; line-height: 1.15">Join the cooks</h1><div style="color: #6E3A2C">Cooking works without an account. With one you can:</div></div>
+<div style="flex: none; background: #FCE6DC; border-radius: 16px; padding: 12px 16px; font-weight: 700; line-height: 1.8">Rate dishes, add photos and comments<br>See your cooking taste as a chart<br>Keep saved menus when you change phone<br>Try new recipes first and give feedback</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-weight: 800">Choose a nickname<input type="text" value="{{ nick }}" onChange="{{ typeNick }}" placeholder="For example: SoupLover" style="box-sizing: border-box; width: 100%; min-height: 52px; border: 2px solid #EBCBBE; border-radius: 12px; background: #fff; padding: 0 14px; font-weight: 600"></label>
+<div style="font-size: 14px; color: #6E3A2C">Other cooks see only this name. Your diet stays private unless you choose to show it.</div>
+</sc-if>
+<sc-if value="{{ member }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; align-items: center; gap: 14px"><div aria-hidden="true" style="width: 64px; height: 64px; border-radius: 32px; background: #B83A26; color: #fff; font-size: 28px; font-weight: 900; display: flex; align-items: center; justify-content: center">{{ initial }}</div><div><h1 style="margin: 0; font-style: italic; letter-spacing: 0; font-size: 28px; font-weight: 700; line-height: 1.15">{{ user }}</h1><div style="color: #6E3A2C">{{ myCount }}</div></div></div>
+<div style="flex: none; background: #fff; border: 1px solid #F0D8CD; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+<h2 style="margin: 0; font-size: 18px; font-weight: 900">Your taste</h2>
+<sc-if value="{{ chartOff }}" hint-placeholder-val="{{ false }}"><div>Turn on "Keep my taste chart" below to see which cuisines you choose most. It starts switched off.</div></sc-if>
+<sc-if value="{{ chartOn }}" hint-placeholder-val="{{ true }}">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ views }}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="{{ m.style }}">{{ m.label }}</button></sc-for></div>
+<div style="position: relative; width: 328px; height: 262px; margin: 0 auto"><svg role="img" aria-label="{{ chartAlt }}" width="328" height="262" viewBox="0 0 328 262" style="display: block"><path d="{{ grid }}" fill="none" stroke="#F0D8CD" stroke-width="1"></path><path d="{{ shape }}" fill="#F5A893" fill-opacity=".45" stroke="#B83A26" stroke-width="2" stroke-linejoin="round"></path><path d="{{ dots }}" fill="#B83A26" stroke="#fff" stroke-width="2"></path></svg>
+<sc-for list="{{ axes }}" as="x" hint-placeholder-count="9"><div style="{{ x.style }}">{{ x.name }}<br><b>{{ x.v }}</b></div></sc-for></div>
+<div style="font-size: 14px; color: #6E3A2C; text-align: center">{{ chartNote }}</div>
+</sc-if>
+</div>
+<div style="flex: none; display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 18px; font-weight: 900">Your privacy</h2>
+<sc-for list="{{ switches }}" as="w" hint-placeholder-count="3"><button type="button" role="switch" aria-checked="{{ w.on }}" onClick="{{ w.flip }}" style="min-height: 60px; text-align: left; background: #fff; border: 1px solid #F0D8CD; border-radius: 16px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 12px"><span><span style="display: block; font-weight: 800">{{ w.label }}</span><span style="display: block; font-size: 14px; color: #6E3A2C">{{ w.sub }}</span></span><span style="{{ w.pill }}">{{ w.word }}</span></button></sc-for></div>
+<h2 style="margin: 0; font-size: 18px; font-weight: 900">Your ratings</h2>
+<sc-if value="{{ noMine }}" hint-placeholder-val="{{ true }}"><div style="flex: none; background: #FCE6DC; border-radius: 16px; padding: 16px">None yet. After you cook a dish, we ask how it was.</div></sc-if>
+<sc-for list="{{ mineList }}" as="v" hint-placeholder-count="0"><button type="button" onClick="{{ v.open }}" style="flex: none; min-height: 60px; text-align: left; background: #fff; border: 1px solid #F0D8CD; border-radius: 16px; padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px"><span style="font-weight: 800; line-height: 1.25">{{ v.n }}</span><span style="color: #9C2E1C; font-weight: 800; font-size: 15px; white-space: nowrap">{{ v.stars }} of 5</span></button></sc-for>
+</sc-if>
+<div style="display: flex; flex-direction: column; gap: 8px"><h2 style="margin: 0; font-size: 16px; font-weight: 800">Language</h2><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><sc-for list="{{ langs }}" as="m" hint-placeholder-count="2"><button type="button" onClick="{{ m.pick }}" aria-pressed="{{ m.on }}" style="{{ m.style }}">{{ m.label }}</button></sc-for></div></div>
+</sc-if>
+
+<sc-if value="{{ s.week }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-style: italic; letter-spacing: 0; font-size: 30px; font-weight: 700; line-height: 1.15">Your week</h1><div style="color: #6E3A2C">Tap a day to open it. Locked days stay when you make a new week.</div></div>
+<div style="display: flex; flex-direction: column; gap: 10px">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="7">
+<div style="{{ d.style }}">
+<button type="button" onClick="{{ d.flip }}" aria-expanded="{{ d.open }}" style="width: 100%; min-height: 60px; border: 0; background: none; padding: 10px 14px; display: flex; align-items: center; gap: 12px; text-align: left">
+<span style="width: 42px; flex: none; font-weight: 900">{{ d.day }}</span>
+<span style="flex: 1; min-width: 0; font-weight: 700; font-size: 15px; line-height: 1.25">{{ d.main }}</span>
+<span style="font-size: 14px; font-weight: 800; color: #9C2E1C">{{ d.word }}</span>
+</button>
+<sc-if value="{{ d.open }}" hint-placeholder-val="{{ false }}">
+<div style="padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{ d.list }}" as="q"><button type="button" onClick="{{ q.open }}" style="min-height: 48px; border: 0; border-radius: 12px; background: #FDEBE3; padding: 6px 12px; text-align: left; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; line-height: 1.25"><span>{{ q.n }}</span><span style="color: #9C2E1C; font-weight: 800; font-size: 14px; white-space: nowrap">See recipe</span></button></sc-for>
+<div style="display: flex; gap: 8px"><button type="button" onClick="{{ d.lock }}" aria-pressed="{{ d.locked }}" style="{{ d.lockStyle }}">{{ d.lockLabel }}</button><button type="button" onClick="{{ d.other }}" style="flex: 1; min-height: 48px; border: 2px solid #B83A26; border-radius: 12px; background: #fff; color: #9C2E1C; font-weight: 800; font-size: 15px">Other dishes</button></div>
+</div>
+</sc-if>
+</div>
+</sc-for>
+</div>
+</sc-if>
+
+<sc-if value="{{ s.shop }}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-direction: column; gap: 2px"><h1 style="margin: 0; font-style: italic; letter-spacing: 0; font-size: 30px; font-weight: 700; line-height: 1.15">Shopping list</h1><div style="color: #6E3A2C">{{ shopNote }}</div></div>
+<sc-for list="{{ aisles }}" as="a" hint-placeholder-count="3">
+<div style="flex: none"><h2 style="margin: 0 0 6px; font-size: 17px; font-weight: 900">{{ a.name }}</h2>
+<div style="background: #fff; border: 1px solid #F0D8CD; border-radius: 16px; padding: 2px 14px"><sc-for list="{{ a.items }}" as="g"><label style="{{ g.style }}"><input type="checkbox" checked="{{ g.on }}" onChange="{{ g.flip }}" style="width: 24px; height: 24px; accent-color: #B83A26; flex: none; margin: 0">{{ g.t }}</label></sc-for></div></div>
+</sc-for>
+</sc-if>
+
+<sc-if value="{{ s.saved }}" hint-placeholder-val="{{ false }}">
+<h1 style="margin: 0; font-style: italic; letter-spacing: 0; font-size: 30px; font-weight: 700; line-height: 1.15">Saved menus</h1>
+<sc-if value="{{ noSaved }}" hint-placeholder-val="{{ true }}"><div style="background: #FCE6DC; border-radius: 16px; padding: 20px; font-size: 17px">Nothing saved yet. Open a menu and tap <b>Save menu</b> to keep it here.</div></sc-if>
+<sc-for list="{{ savedList }}" as="v" hint-placeholder-count="0"><div style="flex: none; background: #fff; border: 1px solid #F0D8CD; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px"><div><div style="font-weight: 900; font-size: 18px">{{ v.title }}</div><div style="color: #6E3A2C; font-size: 15px">{{ v.sub }}</div></div><div style="display: flex; gap: 8px"><button type="button" onClick="{{ v.open }}" style="flex: 2; min-height: 46px; border: 0; border-radius: 12px; background: #B83A26; color: #fff; font-weight: 800">Open</button><button type="button" onClick="{{ v.del }}" style="flex: 1; min-height: 46px; border: 1.5px solid #B83A26; border-radius: 12px; background: #fff; color: #9C2E1C; font-weight: 800">Remove</button></div></div></sc-for>
+</sc-if>
+</div>
+
+<sc-if value="{{ msg }}" hint-placeholder-val="{{ false }}">
+<div role="status" style="flex: none; margin: 0 12px 10px; background: #3B130C; color: #FFF8F3; border-radius: 14px; padding: 8px 8px 8px 16px; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 10px; font-weight: 700; font-size: 15px"><span>{{ msg }}</span><sc-if value="{{ canUndo }}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ undo }}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px; background: #F5A893; color: #2E120C; font-weight: 900">Undo</button></sc-if></div>
+</sc-if>
+<sc-if value="{{ timerStrip }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ toCook }}" style="flex: none; min-height: 48px; border: 0; background: #F5A893; color: #2E120C; font-weight: 900; padding: 0 16px; display: flex; justify-content: space-between; align-items: center"><span>Timer: {{ stripClock }}</span><span>Back to cooking</span></button></sc-if>
+
+<sc-if value="{{ hasCta }}" hint-placeholder-val="{{ true }}">
+<div style="flex: none; padding: 10px 16px 14px; background: #FFF8F3; border-top: 1px solid #F0D8CD; display: flex; gap: 10px">
+<sc-if value="{{ second }}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ secondGo }}" disabled="{{ secondOff }}" style="{{ secondStyle }}">{{ second }}</button></sc-if>
+<button type="button" onClick="{{ ctaGo }}" style="flex: 1.7; min-height: 56px; border: 0; border-radius: 16px; background: #B83A26; color: #fff; font-weight: 900; font-size: 18px; line-height: 1.15; box-shadow: 0 3px 0 #7C2114">{{ cta }}</button>
+</div>
+</sc-if>
+
+<sc-if value="{{ showTabs }}" hint-placeholder-val="{{ true }}">
+<nav aria-label="Main" style="flex: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #fff; border-top: 1px solid #F0D8CD; padding-bottom: 18px">
+<sc-for list="{{ tabs }}" as="t" hint-placeholder-count="4"><button type="button" onClick="{{ t.go }}" aria-current="{{ t.cur }}" style="{{ t.style }}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="{{ t.d }}"></path></svg>{{ t.label }}</button></sc-for>
+</nav>
+</sc-if>
+
+<sc-if value="{{ sheet }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: rgba(59,19,12,.5); display: flex; flex-direction: column; justify-content: flex-end">
+<div role="dialog" aria-label="Who are you cooking for?" style="background: #FFF8F3; border-radius: 24px 24px 0 0; padding: 20px 16px 28px; display: flex; flex-direction: column; gap: 10px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 21px; font-weight: 900">Who are you cooking for?</h2><button type="button" onClick="{{ closeSheet }}" style="min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: #FBDDD2; font-weight: 800">Close</button></div>
+<div style="color: #6E3A2C">We only show dishes that fit. The real app has more diets than these five.</div>
+<sc-for list="{{ options }}" as="o" hint-placeholder-count="5"><button type="button" onClick="{{ o.pick }}" aria-pressed="{{ o.on }}" style="{{ o.style }}"><span style="display: flex; flex-direction: column"><span style="font-weight: 800; font-size: 17px">{{ o.label }}</span><span style="font-size: 14px; color: #6E3A2C">{{ o.sub }}</span></span><span style="font-weight: 900; font-size: 14px; color: #9C2E1C">{{ o.mark }}</span></button></sc-for>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"start":{"editor":"enum","default":"home","options":["home","diet","menu","recipe","cook","rate","reviews","me","week","shop"]},"$preview":{"width":390,"height":844}}'>
+const DATA = /*DATA*/;
+const byId = Object.fromEntries(DATA.map((r) => [r.id, r]));
+const DIETS = [['none','No special diet','Any dish'],['chemo','GI cancer (chemo) diet','No spices, sugar or honey. Basmati is the only grain'],['diabetes','Diabetes diet','No added sugar'],['heart','Heart diet','Less salt and saturated fat'],['vegan','Vegan','No meat, fish, eggs, dairy or honey']];
+const CUIS = ['Turkish','French','Mediterranean'], COURSES = ['starter','main','dessert'], NAMES = { starter: 'Starter', main: 'Main course', dessert: 'Dessert' };
+const NUM = [1, 2, 4, 6], DAYS = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], AISLES = ['Fruit and vegetables','Meat and fish','Eggs and dairy','Cupboard'];
+const WORDS = ['', 'Not for me', 'Needs work', 'Good', 'Very good', 'Loved it'], MARKS = ['Easy to make', 'Full of flavour', 'Would cook again', 'Took longer'];
+const SAMPLE = [{ who: 'Elif', stars: 5, text: 'Simple steps and it came out just right.', tags: ['Easy to make', 'Would cook again'] }, { who: 'Marc', stars: 4, text: 'Nice and light. I added more lemon at the end.', tags: ['Full of flavour'] }, { who: 'Sofia', stars: 4, text: 'Good, but give yourself ten more minutes.', tags: ['Took longer'] }];
+const plate = [{ d: 'M32 3a29 29 0 1 0 0 58a29 29 0 1 0 0-58z', f: '#F3CFC2' }, { d: 'M32 9a23 23 0 1 0 0 46a23 23 0 1 0 0-46z', f: '#FFFDF8' }];
+const leaf = (x, y) => ({ d: `M${x} ${y}q6-8 13-5q-2 9-13 5z`, f: '#5A7A3C' });
+const dot = (x, y, r, f) => ({ d: `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`, f });
+const ART = {
+soup: [...plate, dot(32, 32, 18, '#D9822B'), { d: 'M20 30q6-7 12 0t12 0q-3 9-12 9t-12-9z', f: '#EBA850' }, leaf(26, 28), dot(42, 40, 2, '#F6E3B8')],
+fish: [...plate, { d: 'M14 33q13-16 28-3l8-6v18l-8-6q-15 11-28-3z', f: '#C97B5A' }, { d: 'M22 33q8-8 16-2q-7 7-16 2z', f: '#E2A587' }, dot(20, 31, 1.6, '#2E120C'), dot(40, 46, 5, '#EBC23C'), leaf(22, 46)],
+veg: [...plate, dot(25, 28, 8, '#7C9A4B'), dot(25, 28, 5, '#C9D79A'), dot(39, 26, 8, '#C8452B'), dot(39, 26, 4.5, '#E9826B'), dot(33, 41, 8.5, '#E0A030'), dot(33, 41, 5, '#F3CE7E'), leaf(18, 42)],
+meat: [...plate, dot(24, 27, 8, '#8A4A24'), dot(40, 27, 8, '#A05A2C'), dot(32, 41, 8, '#93502A'), leaf(28, 28), leaf(38, 45), dot(18, 40, 3, '#C8452B')],
+egg: [...plate, { d: 'M18 30q2-13 15-12q15 0 14 13q2 15-14 15q-16 1-15-16z', f: '#FBE9A8' }, dot(32, 31, 6.5, '#E0901A'), leaf(20, 44)],
+fruit: [...plate, { d: 'M27 18q5-5 7 2q1 7 7 12q4 12-9 15q-14-1-11-14q4-6 6-15z', f: '#C9B23E' }, { d: 'M33 26q5 7 2 15q-8 2-8-6q3-3 6-9z', f: '#EFE2A0' }, leaf(33, 17), dot(46, 42, 3.5, '#8E2F3C')],
+bread: [...plate, { d: 'M14 36q0-14 18-14t18 14q0 6-6 6h-24q-6 0-6-6z', f: '#B4703A' }, { d: 'M20 32q12-8 24 0q-12-3-24 0z', f: '#E0AE74' }],
+grain: [...plate, dot(32, 32, 17, '#EBD9A8'), dot(26, 28, 3, '#C8452B'), dot(38, 30, 3, '#7C9A4B'), dot(31, 39, 3, '#D9822B'), dot(40, 39, 2.5, '#C8452B'), leaf(26, 34)] };
+const artOf = (r) => { const n = r.n.toLowerCase(); return ART[/soup/.test(n) ? 'soup' : /bass|bream|salmon|fish/.test(n) ? 'fish' : /egg|omelette|frittata/.test(n) ? 'egg' : /bread/.test(n) ? 'bread' : /köfte/.test(n) ? 'meat' : r.k === 'dessert' || /compote/.test(n) ? 'fruit' : /pasta|farro|rice|basmati/.test(n) ? 'grain' : 'veg']; };
+const CART = { Turkish: ART.meat, French: ART.soup, Mediterranean: ART.fish };
+const STOP = ['fresh', 'tbsp', 'bunch', 'flat-leaf', 'dried', 'large', 'lean', 'breast', 'plain', 'cloves', 'clove', 'taste'];
+const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const SHOT = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20330%20170%22%3E%3Crect%20width%3D%22330%22%20height%3D%22170%22%20fill%3D%22%23C98F62%22%2F%3E%3Cpath%20d%3D%22M0%2040h330M0%2096h330M0%20148h330%22%20stroke%3D%22%23B57A4E%22%20stroke-width%3D%223%22%2F%3E%3Ccircle%20cx%3D%22165%22%20cy%3D%2288%22%20r%3D%2276%22%20fill%3D%22%23fff%22%2F%3E%3Ccircle%20cx%3D%22165%22%20cy%3D%2288%22%20r%3D%2258%22%20fill%3D%22%23F6EDE4%22%2F%3E%3Cellipse%20cx%3D%22160%22%20cy%3D%2288%22%20rx%3D%2240%22%20ry%3D%2226%22%20fill%3D%22%23E9B07A%22%2F%3E%3Cpath%20d%3D%22M132%2082q28-18%2056%202M134%2094q28-16%2054%202%22%20stroke%3D%22%23B9763F%22%20stroke-width%3D%224%22%20fill%3D%22none%22%2F%3E%3Ccircle%20cx%3D%22196%22%20cy%3D%22112%22%20r%3D%2211%22%20fill%3D%22%23F2C230%22%2F%3E%3Cpath%20d%3D%22M130%20116q14-14%2028%200q-14%2012-28%200%22%20fill%3D%22%235E8C3A%22%2F%3E%3C%2Fsvg%3E';
+const TASTE = [['Turkish', 14], ['Mexican', 3], ['Indian', 5], ['French', 9], ['Mediterranean', 11], ['Asian', 6], ['African', 2], ['Americas', 2], ['Eurasian', 1]];
+const COOKFOR = [['No special diet', 8], ['GI cancer', 26], ['Diabetes', 9], ['Heart', 7], ['Vegan', 3]];
+class Component extends DCLogic {
+constructor(p) {
+super(p);
+this.scroller = (el) => { this.box = el; };
+const st = (p && p.start) || 'home', first = st === 'home', base = { diet: first ? 'none' : 'chemo', cuisine: 'Turkish', meal: 'dinner', n: 2 };
+const menu = this.make(base, first ? 0 : 1), rec = menu[1], steps = byId[rec].e;
+this.state = { ...base, scr: st === 'diet' ? 'home' : st, from: 'menu', menu: first || st === 'diet' ? null : menu, rec, step: st === 'cook' ? Math.max(0, steps.findIndex((x) => x[1] >= 600)) : 0, sheet: st === 'diet', ticks: {}, saved: [], msg: '', prev: null, tm: null, open: st === 'week' ? 1 : -1, lock: st === 'week' ? { 0: 1 } : {}, week: this.makeWeek(base, 0), lang: 'English', user: st === 'me' ? 'SoupLover' : '', nick: '', mine: st === 'me' ? { [rec]: { stars: 4, tags: [], text: '' } } : {}, draft: st === 'rate' ? { stars: 4, tags: ['Would cook again'], text: '' } : { stars: 0, tags: [], text: '' }, thanks: {}, after: null, view: 'c', keep: st === 'me', showC: false, showD: false };
+}
+componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.mt); }
+pool(b, k, c) { return DATA.filter((r) => r.c === (c || b.cuisine) && r.k === k && r.m.includes(b.meal) && r.d.includes(b.diet)); }
+ok(b, c) { return COURSES.every((k) => this.pool(b, k, c).length); }
+make(b, i = 0) { return COURSES.map((k) => { const p = this.pool(b, k); return p[i % p.length].id; }); }
+makeWeek(b, o) { return DAYS.map((_, i) => COURSES.map((k, j) => { const p = CUIS.flatMap((c) => this.pool(b, k, c)); return p[(i * 2 + o + j) % p.length].id; })); }
+shopKeys(menu, n) { return [...new Set(menu.flatMap((id) => byId[id].i.map((g) => g[0] + g[NUM.indexOf(n) + 1])))].sort(); }
+go(scr, more) { clearTimeout(this.mt); this.setState({ scr, sheet: false, msg: '', prev: null, ...more }); if (this.box) this.box.scrollTop = 0; }
+say(msg, prev, more) { clearTimeout(this.mt); this.setState({ ...more, msg, prev: prev || null }); this.mt = setTimeout(() => this.setState({ msg: '', prev: null }), 7000); }
+ctx(ch) {
+const s = this.state, b = { diet: s.diet, cuisine: s.cuisine, meal: s.meal, n: s.n, ...ch }; let note = '';
+if (!this.ok(b, b.cuisine)) { const c = CUIS.find((x) => this.ok(b, x)); note = `${b.cuisine} has no full ${b.meal} for this diet here, so we chose ${c}.`; b.cuisine = c; }
+const re = 'diet' in ch && ch.diet !== s.diet, up = { ...b, sheet: false };
+if (re) { up.week = this.makeWeek(b, 0); up.lock = {}; if (s.menu) { up.menu = this.make(b); note = note || 'Your menu and week now follow this diet.'; } if (!byId[s.rec].d.includes(b.diet)) { up.rec = (up.menu || this.make(b))[1]; if (['recipe', 'reviews', 'rate'].includes(s.scr)) up.scr = up.menu ? 'menu' : 'home'; } }
+if (note) this.say(note, re ? { diet: s.diet, cuisine: s.cuisine, meal: s.meal, menu: s.menu, week: s.week, lock: s.lock, rec: s.rec } : null, up); else this.setState({ ...up, msg: '' });
+}
+tick(k) { this.setState((s) => ({ ticks: { ...s.ticks, [k]: !s.ticks[k] } })); }
+run() { clearInterval(this.iv); this.iv = setInterval(() => this.setState((s) => { if (!s.tm || !s.tm.on) return null; const left = s.tm.left - 1; if (left <= 0) clearInterval(this.iv); return { tm: { ...s.tm, left: Math.max(0, left), on: left > 0 } }; }), 1000); }
+radar(rows) {
+const cx = 164, cy = 131, R = 82, mx = Math.max(...rows.map((x) => x[1])), at = (i, q) => { const a = (2 * Math.PI * i) / rows.length - Math.PI / 2; return [cx + Math.cos(a) * q, cy + Math.sin(a) * q]; }, f = (p) => p.map((v) => v.toFixed(1)).join(' ');
+const ring = (q) => 'M' + rows.map((_, i) => f(at(i, q(i)))).join('L') + 'z';
+return { grid: [.25, .5, .75, 1].map((k) => ring(() => R * k)).join('') + rows.map((_, i) => `M${cx} ${cy}L${f(at(i, R))}`).join(''), shape: ring((i) => (R * rows[i][1]) / mx), dots: rows.map((x, i) => { const [a, b] = at(i, (R * x[1]) / mx); return `M${(a - 4.5).toFixed(1)} ${b.toFixed(1)}a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0z`; }).join(''),
+axes: rows.map(([name, v], i) => { const [a, b] = at(i, R + 10), side = a < cx - 8 ? '-100%' : a > cx + 8 ? '0' : '-50%', up = i === 0 ? '-100%' : b > cy + R * .8 ? '-15%' : '-50%'; return { name, v, style: `position: absolute; left: ${a.toFixed(0)}px; top: ${b.toFixed(0)}px; transform: translate(${side}, ${up}); font-size: 14px; line-height: 1.15; text-align: center; white-space: nowrap` }; }) };
+}
+photo(e) { const f = e.target.files && e.target.files[0]; if (!f) return; const rd = new FileReader(); rd.onload = () => this.setState((s) => ({ draft: { ...s.draft, photo: rd.result } })); rd.readAsDataURL(f); }
+post() { const s = this.state; this.go('reviews', { mine: { ...s.mine, [s.rec]: s.draft }, after: null }); this.say('Thank you. Your rating is shared.', { mine: s.mine }); }
+renderVals() {
+const s = this.state, col = NUM.indexOf(s.n) + 1, r = byId[s.rec], pt = s.n === 1 ? '1 person' : `${s.n} people`;
+const chip = (on) => `min-height: 48px; border-radius: 12px; font-weight: 800; font-size: 16px; padding: 0 4px; border: 2px solid ${on ? '#B83A26' : '#EBCBBE'}; background: ${on ? '#FBDDD2' : '#fff'}; color: ${on ? '#7C2114' : '#2E120C'}`;
+const row = (on) => `display: flex; align-items: center; gap: 12px; min-height: 48px; font-size: 17px; cursor: pointer; border-bottom: 1px solid #F8E6DE; color: ${on ? '#7A5A50' : '#2E120C'}; text-decoration: ${on ? 'line-through' : 'none'}`;
+const openR = (id, from) => () => this.go('recipe', { rec: id, from });
+const all = (id) => [...(s.mine[id] ? [{ who: s.user || 'You', own: true, ...s.mine[id] }] : []), ...SAMPLE], avgOf = (id) => { const a = all(id); return (a.reduce((t, x) => t + x.stars, 0) / a.length).toFixed(1); };
+const step = r.e[s.step] || r.e[0], own = !!s.tm && s.tm.id === r.id && s.tm.step === s.step, left = own ? s.tm.left : step[1];
+const low = step[0].toLowerCase(), use = r.i.map((g) => g[col]).filter((t) => t.toLowerCase().replace(/\(.*?\)/g, '').split(/[^a-zçğıöşü-]+/).some((w) => w.length > 3 && !STOP.includes(w) && low.includes(w.replace(/(es|s)$/, ''))));
+const keys = s.menu ? this.shopKeys(s.menu, s.n) : [], got = keys.filter((k) => s.ticks['shop' + k]).length;
+const title = `${s.cuisine} ${s.meal}`, home = { home: 0, menu: 0, week: 1, shop: 2, saved: 3 };
+const fromName = s.from === 'week' ? 'Your week' : 'Your menu';
+const deep = { menu: ['Change choices', () => this.go('home')], recipe: [fromName, () => this.go(s.from)], cook: ['Stop cooking', () => this.go('recipe')], reviews: ['Recipe', () => this.go('recipe')], rate: ['Not now', () => this.go('recipe')], me: s.after ? ['Not now', () => this.go('rate', { after: null })] : ['Back', () => this.go(s.menu ? 'menu' : 'home')] }[s.scr];
+const isSaved = !!s.menu && s.saved.some((v) => v.menu.join() === s.menu.join());
+const save = () => this.say('Menu saved. Find it under Saved.', { saved: s.saved }, { saved: [{ title, sub: `For ${pt}. ` + s.menu.map((i) => byId[i].n).join(', '), menu: s.menu, b: { diet: s.diet, cuisine: s.cuisine, meal: s.meal, n: s.n } }, ...s.saved] });
+const nextIn = (q, id) => q[(q.findIndex((x) => x.id === id) + 1) % q.length].id;
+const rateIt = () => this.go('rate', { draft: s.mine[r.id] || { stars: 0, tags: [], text: '' } });
+const backStep = () => this.go('cook', { step: s.step - 1 });
+const cta = {
+home: [`Make my ${title} for ${s.n}`, () => this.go('menu', { menu: this.make(s), from: 'menu' })],
+menu: ['Make another menu', () => this.say('Here is a new menu.', { menu: s.menu }, { menu: s.menu && s.menu.map((id, j) => nextIn(this.pool(s, COURSES[j]), id)) }), isSaved ? 'Saved' : 'Save menu', save, isSaved],
+recipe: ['Start cooking', () => this.go('cook', { step: 0 })],
+cook: s.step < r.e.length - 1 ? ['Next step', () => this.go('cook', { step: s.step + 1 }), 'Back', backStep, s.step === 0] : ['Finished, enjoy!', rateIt, 'Back', backStep],
+reviews: [s.mine[r.id] ? 'Change my rating' : 'I cooked this, rate it', rateIt],
+rate: ['Share my rating', () => (!s.draft.stars ? this.say('Tap a star first, then share.') : s.user ? this.post() : this.go('me', { after: 'rate' }))],
+me: s.user ? null : [s.after ? 'Create and share my rating' : 'Create my account', () => { const u = s.nick.trim(); if (!u) return this.say('Write a nickname first.'); const go = s.after; this.setState({ user: u }); if (go) this.post(); else this.say(`Welcome, ${u}!`); }],
+week: ['Make a new week', () => { this.wk = (this.wk || 0) + 1; const w = this.makeWeek(s, this.wk); this.say('New week made. Locked days stayed.', { week: s.week }, { week: w.map((d, i) => (s.lock[i] ? s.week[i] : d)) }); }],
+shop: s.menu ? null : ['Choose a menu first', () => this.go('home')] }[s.scr];
+const mineIds = Object.keys(s.mine), list = all(r.id);
+return {
+scroller: this.scroller, s: { [s.scr]: true }, isTop: !deep, isDeep: !!deep, back: deep && deep[1], backLabel: deep && deep[0], showDiet: ['home', 'menu', 'recipe', 'week', 'shop'].includes(s.scr),
+dietName: DIETS.find((d) => d[0] === s.diet)[1], openDiet: () => this.setState({ sheet: true }), closeSheet: () => this.setState({ sheet: false }), toMe: () => this.go('me', { after: null }), meLabel: s.user || 'Me',
+cuisines: CUIS.filter((c) => this.ok(s, c)).map((c) => { const on = c === s.cuisine; return { label: c, on, art: CART[c], pick: () => this.ctx({ cuisine: c }), tick: `font-size: 13px; font-weight: 800; color: #7C2114; visibility: ${on ? 'visible' : 'hidden'}`, style: `display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 0 8px; border-radius: 16px; border: 2px solid ${on ? '#B83A26' : '#EBCBBE'}; background: ${on ? '#FBDDD2' : '#fff'}` }; }),
+meals: ['breakfast', 'lunch', 'dinner'].map((m) => ({ label: m[0].toUpperCase() + m.slice(1), on: m === s.meal, style: chip(m === s.meal), pick: () => this.ctx({ meal: m }) })),
+people: NUM.map((n) => ({ label: String(n), aria: `${n} people`, on: n === s.n, style: chip(n === s.n), pick: () => this.setState({ n }) })), peopleText: pt,
+menuTitle: `Your ${title}`, dishes: (s.menu || []).map((id, j) => { const x = byId[id]; return { n: x.n, art: artOf(x), course: NAMES[COURSES[j]], time: `${x.p + x.o} min, rated ${avgOf(id)} of 5`, open: openR(id, 'menu'), swap: () => { const nx = nextIn(this.pool(s, COURSES[j]), id); if (nx === id) return this.say('This preview has no other dish that fits here.'); this.say(`Swapped for ${byId[nx].n}.`, { menu: s.menu }, { menu: s.menu.map((o, i) => (i === j ? nx : o)) }); } }; }),
+r: { n: r.n, v: r.v, art: artOf(r), p: r.p, o: r.o, steps: r.e.length }, ings: r.i.map((g, i) => { const k = r.id + i, on = !!s.ticks[k]; return { t: g[col], on, flip: () => this.tick(k), style: row(on) }; }),
+avg: avgOf(r.id), count: list.length, toReviews: () => this.go('reviews'),
+spread: [5, 4, 3, 2, 1].map((n) => { const c = list.filter((x) => x.stars === n).length; return { label: n === 1 ? '1 star' : `${n} stars`, n: c, bar: `width: ${(100 * c) / list.length}%; height: 100%; background: #E8795F` }; }),
+reviews: list.map((v) => { const on = !!s.thanks[r.id + v.who]; return { who: v.own ? `${v.who} (you)` : v.who, stars: v.stars, word: WORDS[v.stars].toLowerCase(), photo: v.photo || (v.who === 'Elif' ? SHOT : ''), hasPhoto: !!v.photo || v.who === 'Elif', photoAlt: v.own ? 'Your photo of the dish' : 'Example photo of the dish', text: v.text || 'No comment written.', tags: (v.tags || []).join(', '), act: v.own ? rateIt : () => this.setState({ thanks: { ...s.thanks, [r.id + v.who]: !on } }), actLabel: v.own ? 'Edit' : on ? 'Marked helpful' : 'Helpful', actStyle: `flex: none; min-height: 44px; padding: 0 12px; border-radius: 10px; font-weight: 800; font-size: 14px; border: 1.5px solid ${on ? '#B83A26' : '#EBCBBE'}; background: ${on ? '#FBDDD2' : '#fff'}; color: #7C2114` }; }),
+stars: [1, 2, 3, 4, 5].map((n) => ({ on: s.draft.stars >= n, aria: `${n} of 5, ${WORDS[n]}`, fill: s.draft.stars >= n ? '#E8A020' : '#FFFDF8', pick: () => this.setState({ draft: { ...s.draft, stars: n }, msg: '' }) })), starWord: s.draft.stars ? WORDS[s.draft.stars] : 'Tap a star',
+marks: MARKS.map((m) => { const on = s.draft.tags.includes(m); return { label: m, on, style: chip(on), pick: () => this.setState({ draft: { ...s.draft, tags: on ? s.draft.tags.filter((x) => x !== m) : [...s.draft.tags, m] } }) }; }),
+draftText: s.draft.text, typeText: (e) => this.setState({ draft: { ...s.draft, text: e.target.value } }),
+noPhoto: !s.draft.photo, hasPhoto: !!s.draft.photo, photo: s.draft.photo || '', takePhoto: (e) => this.photo(e), dropPhoto: () => this.setState({ draft: { ...s.draft, photo: '' } }),
+...this.radar(s.view === 'c' ? TASTE : COOKFOR), chartOn: s.keep, chartOff: !s.keep, chartAlt: 'Spider chart of menus made. ' + (s.view === 'c' ? TASTE : COOKFOR).map((x) => x.join(' ')).join(', '), chartNote: s.view === 'c' ? 'Menus you made from each cuisine. Example numbers.' : 'Menus you made for each diet. Example numbers.',
+views: [['c', 'Cuisines'], ['d', 'Diets']].map(([k, label]) => ({ label, on: s.view === k, style: chip(s.view === k), pick: () => this.setState({ view: k }) })),
+switches: [['keep', 'Keep my taste chart', 'Counts the menus you make. Private unless you share it.'], ...(s.keep ? [['showC', 'Show cuisines on my profile', 'Other cooks can see this chart.'], ['showD', 'Show diets on my profile', 'This is health information. Anyone could see it.']] : [])].map(([k, label, sub]) => ({ label, sub, on: s[k], word: s[k] ? 'On' : 'Off', pill: `flex: none; min-width: 52px; box-sizing: border-box; text-align: center; padding: 7px 0; border-radius: 18px; font-weight: 800; border: 2px solid ${s[k] ? '#B83A26' : '#7A5A50'}; background: ${s[k] ? '#B83A26' : '#fff'}; color: ${s[k] ? '#fff' : '#2E120C'}`, flip: () => this.setState(k === 'keep' && s.keep ? { keep: false, showC: false, showD: false } : { [k]: !s[k] }) })),
+guest: !s.user, member: !!s.user, user: s.user, initial: (s.user[0] || '').toUpperCase(), nick: s.nick, typeNick: (e) => this.setState({ nick: e.target.value }), noMine: !mineIds.length, myCount: mineIds.length === 1 ? '1 dish rated' : `${mineIds.length} dishes rated`, mineList: mineIds.map((id) => ({ n: byId[id].n, stars: s.mine[id].stars, open: () => this.go('reviews', { rec: id }) })),
+langs: ['English', 'Türkçe'].map((l) => ({ label: l, on: s.lang === l, style: chip(s.lang === l), pick: () => (l === 'English' ? this.setState({ lang: l }) : this.say('This preview is in English only. The app has both.')) })),
+stepNo: s.step + 1, stepText: step[0], stepsLeft: r.e.length - s.step - 1 === 0 ? 'Last step' : `${r.e.length - s.step - 1} to go`, bars: r.e.map((_, i) => ({ style: `flex: 1; height: 10px; border-radius: 5px; background: ${i <= s.step ? '#B83A26' : '#F3CFC2'}` })),
+hasTimer: step[1] > 0, clock: mmss(left), stripClock: s.tm ? (s.tm.left ? mmss(s.tm.left) : 'time is up') : '', timerNote: own && s.tm.left === 0 ? 'Time is up. Check your food.' : own && s.tm.on ? 'Counting down. You can leave this screen.' : 'Timer for this step', timerLabel: own && s.tm.left === 0 ? 'Start again' : own && s.tm.on ? 'Pause' : own ? 'Continue' : 'Start timer',
+timerGo: () => { const on = !(own && s.tm.on); this.setState({ tm: { id: r.id, step: s.step, left: left || step[1], on } }); if (on) this.run(); else clearInterval(this.iv); }, timerReset: () => { clearInterval(this.iv); this.setState({ tm: null }); },
+hasUse: use.length > 0, use, timerStrip: !!s.tm && !(s.scr === 'cook' && own), toCook: () => this.go('cook', { rec: s.tm.id, step: s.tm.step }),
+days: s.week.map((d, i) => { const open = s.open === i, locked = !!s.lock[i]; return { day: DAYS[i], main: byId[d[1]].n, open, word: open ? 'Close' : locked ? 'Locked' : 'Open', flip: () => this.setState({ open: open ? -1 : i }), style: `background: #fff; border-radius: 16px; border: ${open ? '2px solid #B83A26' : '1px solid #F0D8CD'}`, list: d.map((id) => ({ n: byId[id].n, open: openR(id, 'week') })), locked, lockLabel: locked ? 'Unlock this day' : 'Lock this day', lockStyle: chip(locked) + '; flex: 1; font-size: 15px', lock: () => this.setState({ lock: { ...s.lock, [i]: !locked } }), other: () => this.say(`New dishes for ${DAYS[i]}.`, { week: s.week }, { week: s.week.map((o, j) => (j === i ? o.map((id, q) => nextIn(CUIS.flatMap((c) => this.pool(s, COURSES[q], c)), id)) : o)) }) }; }),
+shopNote: s.menu ? `${title} for ${pt}. ${got} of ${keys.length} in your basket.` : 'Your list fills itself in when you make a menu.', aisles: AISLES.map((name, a) => ({ name, items: keys.filter((k) => +k[0] === a).map((k) => { const on = !!s.ticks['shop' + k]; return { t: k.slice(1), on, flip: () => this.tick('shop' + k), style: row(on) }; }) })).filter((a) => a.items.length),
+noSaved: !s.saved.length, savedList: s.saved.map((v, i) => ({ ...v, open: () => { this.ctx(v.b); this.go('menu', { ...v.b, menu: v.menu, from: 'menu' }); }, del: () => this.say('Menu removed.', { saved: s.saved }, { saved: s.saved.filter((_, j) => j !== i) }) })),
+msg: s.msg, canUndo: !!s.prev, undo: () => { clearTimeout(this.mt); this.setState({ ...s.prev, msg: '', prev: null }); },
+hasCta: !!cta, cta: cta && cta[0], ctaGo: cta && cta[1], second: cta && cta[2], secondGo: cta && cta[3], secondOff: !!(cta && cta[4]), secondStyle: `flex: 1; min-height: 56px; border: 2px solid ${cta && cta[4] ? '#EBCBBE' : '#B83A26'}; border-radius: 16px; background: #fff; color: ${cta && cta[4] ? '#7A5A50' : '#9C2E1C'}; font-weight: 800; font-size: 17px`,
+showTabs: !['cook', 'rate'].includes(s.scr), tabs: [['Menu', 'M5 3v7a3 3 0 0 0 6 0V3M8 3v18M17 21v-7c-3 0-3-11 0-11z', s.menu ? 'menu' : 'home'], ['Week', 'M4 6h16v14H4zM4 11h16M8 3v4M16 3v4', 'week'], ['Shopping', 'M3 4h3l2 11h10l2-8H7M9 20h.01M17 20h.01', 'shop'], ['Saved', 'M6 3h12v18l-6-5-6 5z', 'saved']].map(([label, d, to], i) => { const at = s.scr === 'me' ? -1 : s.scr in home ? home[s.scr] : s.from === 'week' ? 1 : 0, on = at === i; return { label, d, cur: on ? 'page' : undefined, go: () => this.go(to, i === 0 ? { from: 'menu' } : {}), style: `min-height: 62px; border: 0; border-top: 4px solid ${on ? '#B83A26' : 'transparent'}; background: none; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 14px; font-weight: 800; color: ${on ? '#9C2E1C' : '#6E3A2C'}` }; }),
+sheet: s.sheet, options: DIETS.map(([id, label, sub]) => { const on = s.diet === id; return { label, sub, on, mark: on ? 'Chosen' : '', pick: () => this.ctx({ diet: id }), style: `min-height: 58px; padding: 8px 14px; border-radius: 14px; border: 2px solid ${on ? '#B83A26' : '#EBCBBE'}; background: ${on ? '#FBDDD2' : '#fff'}; display: flex; justify-content: space-between; align-items: center; gap: 10px; text-align: left` }; })
+};
+}
+}
+</script>
+</body>
+</html>

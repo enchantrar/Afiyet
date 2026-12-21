@@ -65,7 +65,14 @@ USB through the hub/MacBook cable, so they install the APK file by sending it to
   (menu, recipe, cook mode, back); the user still has to test it on the phone. Build needs `ANDROID_HOME` set to the Android SDK folder.
 - User brief for the redesign (2026-12-21): follow "The Design of Everyday Things" (Don Norman) and good UI/UX rules throughout. Accounts,
   ratings and comments get a UI now, the backend comes later. Clickable mock-up, waiting for the user: https://claude.ai/artifact/XQJe5bBTbWJUs5waJRPryC
-  Ratings are about taste only, and a cook's diet is never shown to others. Do not build the redesign in the app before the user says yes.
+  Ratings are about taste only, and a cook's diet is shown to others only if that cook turns it on.
+  **APPROVED 2026-12-21: build it in the app**, with matching app icon (same egg on the pastel) and a dark mode of its own. Accounts, ratings,
+  photos and the taste chart stay hidden behind one flag until a backend exists. Source and pictures: `docs/redesign/`.
+- **Review photo (user):** take or choose a photo when rating a dish, preview, remove; shown on the review. Re-encode the picture on the device
+  before it is ever sent, so location and time data are gone. The backend will need a way to report and remove photos.
+- **Taste chart (user):** spider chart on the profile, two views, Cuisines and Diets, both counting menus made. Three switches, all OFF at first:
+  keep my taste chart (counting only starts when on), show cuisines on my profile, show diets on my profile (health information, always its own
+  switch). Turning the first off deletes the counts and turns sharing off.
 - Typography (user, 2026-12-21): the app needs better typography. Open task for afiyet-ui, to look at together with the user: show options
   on real screens first, do not switch fonts before they choose. Now: Nunito for text, Lora italic for the logo. Needs: full Turkish letters
   (ğ ş ı İ ç ö ü), easy to read at arm's length while cooking, clear numbers for amounts and timers, a licence that allows use in an app,
