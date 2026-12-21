@@ -461,6 +461,96 @@ async function cookFlows(size, L) {
   } finally { await p.close(); }
 }
 
+async function tabFlows(size, L) {
+  const T = i18n[L], tag = `${size.width}-${L}`, p = await newPage({ ...size, seed: seedOf(L, [savedMenu(1760000000000, TURKISH, () => true)]) });
+  const tab = v => p.click(`.tabbar-item[data-value=${v}]`);
+  const current = () => p.ev(`[...document.querySelectorAll('.tabbar-item[aria-current]')].map(b => b.dataset.value + ':' + b.getAttribute('aria-current')).join()`);
+  const optionsShown = () => p.ev(`document.querySelector('.panel-left').offsetHeight > 0`);
+  try {
+    await p.goto();
+    const shown = await p.ev(`getComputedStyle(document.getElementById('tabbar')).display !== 'none'`);
+    same('tab bar only on phones', shown, size.width < 768);
+    if (!shown) {
+      await p.click('[data-action=cuisine][data-value=Turkish]');
+      await p.click('.cta-area [data-action=week]');
+      check('options stay next to the plan on wide screens', await optionsShown());
+      await p.ev(`document.querySelector('.panel-right').scrollTop = 400`);
+      const moved = await p.ev(`document.querySelector('.panel-right').scrollTop`);
+      await p.click('#generateBtn');
+      await p.click('.cta-area [data-action=week]');
+      check('a new view starts at the top of the panel', await p.ev(`document.querySelector('.panel-right').scrollTop`) === 0 && (size.width < 900 || moved > 0));
+      return;
+    }
+    same('4 tabs with translated labels', (await p.texts('.tabbar-item')).join(), [T.tabMenu, T.tabWeek, T.tabShopping, T.tabSaved].join());
+    same('Menu is current', await current(), 'menu:page');
+    same('tab layout', await p.layout(), '');
+    await tab('week');
+    same('no plan yet', await p.text('.message-card p:nth-child(2)'), T.tabWeekEmpty);
+    check('week tab is current, options hidden', await current() === 'week:page' && !await optionsShown());
+    same('focus stays on the tab', await p.ev(`document.activeElement?.dataset?.value`), 'week');
+    await p.shot(`tab-week-empty-${tag}`);
+    await tab('shopping');
+    same('no list yet', await p.text('.message-card p:nth-child(2)'), T.tabShoppingEmpty);
+    await p.click('.message-card .btn');
+    check('empty state leads to the options', await current() === 'menu:page' && await optionsShown());
+
+    await p.click('[data-action=cuisine][data-value=Turkish]');
+    await p.click('[data-action=serves][data-value="4"]');
+    await p.click('#generateBtn');
+    const dishes = (await p.texts('.course-name')).join('|');
+    await tab('shopping');
+    check('list of the current menu', await p.count('.shopping-list li') > 3 && await current() === 'shopping:page');
+    same('shopping layout', await p.layout(), '');
+    await p.shot(`tab-shopping-${tag}`);
+    await p.click(`#langToggle [data-value=${L === 'en' ? 'tr' : 'en'}]`);
+    check('list survives a language switch', await p.count('.shopping-list li') > 3);
+    await p.click(`#langToggle [data-value=${L}]`);
+    await tab('menu');
+    same('Menu tab keeps the menu', (await p.texts('.course-name')).join('|'), dishes);
+
+    await p.click('.cta-area [data-action=week]');
+    check('Plan My Week goes to the week tab', await current() === 'week:page' && await p.count('.week-day-card') === 7);
+    same('no note for the same choices', await p.count('.draft-note'), 0);
+    same('week tab layout', await p.layout(), '');
+    await p.shot(`tab-week-${tag}`);
+    check('last day is clear of the bar', await p.ev(`(() => { scrollTo(0, 1e6); const d = [...document.querySelectorAll('.week-day-card')].at(-1).getBoundingClientRect(); return d.bottom <= document.getElementById('tabbar').getBoundingClientRect().top; })()`));
+    await p.click('[data-action=weekBack]');
+    same('back from the week keeps the menu', (await p.texts('.course-name')).join('|'), dishes);
+    await tab('week');
+    await p.click('[data-action=weekOpen]', 3);
+    check('a day opens on the Menu tab', await current() === 'menu:page' && await p.count('.course-block') === 3);
+
+    await tab('saved');
+    check('Saved opens the drawer', await current() === 'saved:page' && await p.count('.saved-drawer.open') === 1);
+    same('saved tab layout', await p.layout(), '');
+    await tab('week');
+    check('another tab closes it', await current() === 'week:page' && await p.count('.saved-drawer.open') === 0);
+    await tab('saved');
+    await p.click('.saved-menu-item');
+    check('saved menu opens on the Menu tab', await current() === 'menu:page' && await p.count('.course-block') === 3);
+
+    await p.click('[data-action=recipe][data-value=main]');
+    await p.click('[data-action=cook]');
+    same('hidden in cook mode', await p.ev(`getComputedStyle(document.getElementById('tabbar')).display`), 'none');
+    await p.key('Escape');
+    check('back after cook mode', await p.until(`getComputedStyle(document.getElementById('tabbar')).display !== 'none'`));
+
+    // plan made for another diet
+    await p.click('[data-action=mode][data-value=medical]');
+    await p.click('#medicalHeader'); await sleep(350);
+    await p.click('[data-action=medical][data-value=chemo]');
+    await tab('week');
+    same('plan for other choices says so', await p.text('.draft-note'), T.weekOther);
+    await tab('shopping');
+    same('mode switch cleared the menu', await p.text('.message-card p:nth-child(2)'), T.tabShoppingEmpty);
+
+    // rotate or unfold to a wide screen
+    await p.S('Emulation.setDeviceMetricsOverride', { width: 1024, height: 700, deviceScaleFactor: 1, mobile: true });
+    check('wide screen shows the options again', await p.until(`document.querySelector('.panel-left').offsetHeight > 0 && getComputedStyle(document.getElementById('tabbar')).display === 'none'`));
+    same('no JavaScript errors in tabs', p.problems.join('; '), '');
+  } finally { await p.close(); }
+}
+
 /* Last, because it stops the server for good: the page must come from the service worker cache. */
 async function offline() {
   where = 'offline';
@@ -483,7 +573,7 @@ async function offline() {
 
 try {
   const only = process.argv[2];                                // e.g. node tools/test-app.mjs "360px tr"
-  for (const size of SIZES) for (const L of ['en', 'tr']) for (const [name, flow] of [['flows', mainFlows], ['cook', cookFlows]]) {
+  for (const size of SIZES) for (const L of ['en', 'tr']) for (const [name, flow] of [['flows', mainFlows], ['cook', cookFlows], ['tabs', tabFlows]]) {
     where = `${size.width}px ${L} ${name}`;
     if (only && !where.includes(only)) continue;
     const n = passed;

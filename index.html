@@ -256,6 +256,26 @@
 
 <p class="disclaimer" data-i18n="disclaimer">Menus are for inspiration only. Always consult your doctor or dietitian for medical dietary advice.</p>
 
+<!-- BOTTOM TABS: phones only (below 768px, see css/app.css); logic in js/app.js "phone tabs" -->
+<nav class="tabbar" id="tabbar" aria-label="Main sections" data-i18n-label="tabsLabel">
+  <button type="button" class="tabbar-item" data-action="tab" data-value="menu" aria-current="page">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 3v18M4 3v5a3 3 0 0 0 6 0V3M17 21V3c-2.5 1.5-3.5 4.5-3.5 8 0 1.5 1 2.5 3.5 2.5"/></svg>
+    <span data-i18n="tabMenu">Menu</span>
+  </button>
+  <button type="button" class="tabbar-item" data-action="tab" data-value="week">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+    <span data-i18n="tabWeek">Weekly plan</span>
+  </button>
+  <button type="button" class="tabbar-item" data-action="tab" data-value="shopping">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/></svg>
+    <span data-i18n="tabShopping">Shopping list</span>
+  </button>
+  <button type="button" class="tabbar-item" data-action="tab" data-value="saved">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>
+    <span data-i18n="tabSaved">Saved</span>
+  </button>
+</nav>
+
 <!-- COOK MODE: one step at a time, filled in by js/cook.js -->
 <dialog class="cook" id="cookMode" aria-labelledby="cookTitle" aria-describedby="cookStep">
   <div class="cook-head">

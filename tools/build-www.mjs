@@ -8,6 +8,6 @@ const INCLUDE = ['index.html', 'manifest.json', 'sw.js', 'css', 'js', 'data', 'i
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);
 for (const p of INCLUDE) {
-  if (existsSync(p)) cpSync(p, `${OUT}/${p}`, { recursive: true });
+  if (existsSync(p)) cpSync(p, `${OUT}/${p}`, { recursive: true, filter: f => !/icons[\\/]source/.test(f) });   // icon artwork stays out of the app
 }
 console.log(`www/ ready: ${INCLUDE.filter(existsSync).join(', ')}`);

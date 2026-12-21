@@ -24,7 +24,8 @@ const state = {
   theme: prefs.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
   mode: 'general', cuisine: null, filters: new Set(), medical: null, goiter: null, flavours: new Set(),
   meal: 'dinner', serves: 1, shopping: false,
-  view: null,              // {type:'menu', menu, ctx, saved} | {type:'week'} | {type:'legacy', entry} | {type:'nomenu', ctx}
+  view: null,              // {type:'menu', menu, ctx, saved} | {type:'week'} | {type:'legacy', entry} | {type:'nomenu', ctx} | {type:'shopping'}
+  menuView: null,          // what the Menu tab shows; the Shopping tab lists its menu
   openRecipes: new Set(),
   recent: []               // recipe ids of the last few menus, avoided by pickMenu
 };
@@ -184,15 +185,58 @@ function surprise() {
 
 function showView(v) {
   state.view = v;
+  if (tabOf(v) === 'menu') state.menuView = v;
   renderView();
-  if (v && innerWidth < 900) $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  applyTabs();
+  document.querySelector('.panel-right').scrollTop = 0;      // on wide screens this panel scrolls by itself
+  if (phone.matches && tabOf(v) !== 'menu') scrollTo(0, 0);
+  else if (v && innerWidth < 900) $('result').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
+
+/* ---------- phone tabs (the bar shows below 768px; wider screens keep the two-column page) ----------
+   Week and Shopping replace the options panel, Saved opens the saved drawer. */
+const phone = matchMedia('(max-width:767.98px)');
+const tabOf = v => (v?.type === 'week' || v?.type === 'shopping' ? v.type : 'menu');
+
+function applyTabs() {
+  const tab = tabOf(state.view), drawer = $('savedDrawer').classList.contains('open');
+  document.querySelectorAll('.panel-left, .container > header').forEach(el => { el.hidden = phone.matches && tab !== 'menu'; });
+  document.querySelectorAll('.tabbar-item').forEach(b => {
+    if (b.dataset.value === (drawer ? 'saved' : tab)) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+  });
+}
+
+function openTab(tab) {
+  if (!cat) return showToast(t().loadFail);
+  if (tab === 'saved') return toggleDrawer(true);
+  toggleDrawer(false);
+  state.view = tab === 'menu' ? state.menuView : { type: tab };
+  renderView();
+  applyTabs();
+  scrollTo(0, 0);
+}
+
+const emptyHTML = (emoji, text) => `<div class="message-card"><p class="message-emoji">${emoji}</p><p>${esc(text)}</p>
+  <button type="button" class="btn btn-primary" data-action="tab" data-value="menu">${esc(t().tabToMenu)}</button></div>`;
+
+function shoppingHTML() {
+  const T = t(), v = state.menuView;
+  if (v?.type !== 'menu' || !menuOk(v.menu, v.ctx)) return emptyHTML('🛒', T.tabShoppingEmpty);
+  const rs = recipesOf(v.menu, v.ctx);
+  return `<div class="result-card"><div class="result-body">
+    <h2 class="shopping-title">${esc(T.shoppingListTitle)}</h2>
+    <p class="course-desc">${esc(menuTitle(v.ctx))}: ${esc(rs.map(dishName).join(', '))}</p>
+    ${listHTML(rs, v.ctx)}</div></div>`;
+}
+const listHTML = (rs, ctx) => `<ul class="shopping-list">${cat.shoppingList(rs.map(r => r.id), ctx.serves, state.lang, ctx).map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
+
+phone.addEventListener('change', () => { if (!phone.matches && state.view?.type === 'shopping') state.view = state.menuView; renderView(); applyTabs(); });
 
 function renderView() {
   const v = state.view, el = $('result');
   el.classList.toggle('visible', !!v);
   if (!v || !cat) { el.innerHTML = ''; return; }
-  setHTML(el, v.type === 'menu' ? menuHTML(v) : v.type === 'week' ? weekHTML() : v.type === 'legacy' ? legacyHTML(v.entry) : noMenuHTML(v.ctx));
+  setHTML(el, v.type === 'menu' ? menuHTML(v) : v.type === 'week' ? weekHTML() : v.type === 'shopping' ? shoppingHTML() : v.type === 'legacy' ? legacyHTML(v.entry) : noMenuHTML(v.ctx));
 }
 
 function menuHTML(v) {
@@ -215,7 +259,7 @@ function menuHTML(v) {
     </div>`;
   }).join('');
   const shopping = state.shopping ? `<div class="shopping-block"><p class="shopping-title">${esc(T.shoppingListTitle)}</p>
-    <ul class="shopping-list">${cat.shoppingList(rs.map(r => r.id), ctx.serves, state.lang, ctx).map(i => `<li>${esc(i)}</li>`).join('')}</ul></div>` : '';
+    ${listHTML(rs, ctx)}</div>` : '';
   return `<div class="result-card">
     <div class="result-header"><div>
       <p class="result-cuisine-tag">${esc(T['cuisine' + ctx.cuisine])} ${esc(T.cuisineWord)}</p>
@@ -307,6 +351,7 @@ function openSaved(id) {
 function toggleDrawer(open = !$('savedDrawer').classList.contains('open')) {
   $('savedDrawer').classList.toggle('open', open);
   $('savedOverlay').classList.toggle('open', open);
+  applyTabs();
 }
 
 /* ---------- sharing ---------- */
@@ -408,7 +453,9 @@ function regenDay(i) {
 }
 
 function weekHTML() {
+  if (!weekOk()) return emptyHTML('📅', t().tabWeekEmpty);
   const T = t(), meal = week.ctx.meal;
+  const diet = [week.ctx.medical && T['medLabel_' + week.ctx.medical], ...week.ctx.filters.map(f => T['filter' + f] || f)].filter(Boolean);
   const ids = week.days.flatMap(d => COURSES.map(c => d.menu[c]));
   const repeats = new Set(ids).size < ids.length;
   const days = week.days.map((d, i) => {
@@ -426,12 +473,13 @@ function weekHTML() {
       </div>${rows}</div>`;
   }).join('');
   return `<div class="week-header">
-      <span class="week-title">📅 ${esc(T.weekTitle)} · ${esc(T['cuisine' + week.ctx.cuisine])}</span>
+      <span class="week-title">📅 ${esc(T.weekTitle)} · ${esc([T['cuisine' + week.ctx.cuisine], ...diet].join(' · '))}</span>
       <div class="week-actions">
         <button type="button" class="btn btn-primary" data-action="weekAll">${esc(T.weekRegenAll)}</button>
         <button type="button" class="btn" data-action="weekBack">${esc(T.weekBack)}</button>
       </div>
     </div>
+    ${(state.cuisine || state.medical || state.filters.size) && !sameCtx(week.ctx, ctxFor()) ? `<p class="draft-note">${esc(T.weekOther)}</p>` : ''}
     ${repeats ? `<p class="draft-note">${esc(T.weekRepeats)}</p>` : ''}
     <div class="week-grid">${days}</div>`;
 }
@@ -481,10 +529,11 @@ const actions = {
   share:    () => shareMenu(),
   image:    () => shareImage(),
   drawer:   () => toggleDrawer(),
+  tab:      el => openTab(el.dataset.value),
   savedOpen:   el => openSaved(+el.dataset.value),
   savedDelete: el => { saved = saved.filter(e => e.id !== +el.dataset.value); store.set('afiyet_saved', saved); renderSaved(); },
   weekAll:  () => regenWeek(),
-  weekBack: () => showView(null),
+  weekBack: () => (phone.matches ? openTab('menu') : showView(null)),
   weekDay:  el => regenDay(+el.dataset.value),
   weekLock: el => { const d = week.days[+el.dataset.value]; d.locked = !d.locked; saveWeek(); renderView(); },
   weekOpen: el => { state.openRecipes.clear(); showView({ type: 'menu', menu: week.days[+el.dataset.value].menu, ctx: { ...week.ctx, serves: state.serves }, saved: false }); }

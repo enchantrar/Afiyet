@@ -1,6 +1,7 @@
 /* Cook mode: structure only (layout, sizes, tap targets). Colours come from the variables in
    css/app.css; the visual pass can restyle everything here. */
 body.cook-open { overflow:hidden; }
+body.cook-open .tabbar { display:none; }
 .cook-start { margin-bottom:16px; }
 
 .cook { width:100%; height:100%; max-width:none; max-height:none; border:none; background:var(--bg); color:var(--ink); overflow:hidden; }
