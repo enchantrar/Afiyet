@@ -66,6 +66,10 @@ USB through the hub/MacBook cable, so they install the APK file by sending it to
 - User brief for the redesign (2026-12-21): follow "The Design of Everyday Things" (Don Norman) and good UI/UX rules throughout. Accounts,
   ratings and comments get a UI now, the backend comes later. Clickable mock-up, waiting for the user: https://claude.ai/artifact/XQJe5bBTbWJUs5waJRPryC
   Ratings are about taste only, and a cook's diet is never shown to others. Do not build the redesign in the app before the user says yes.
+- Typography (user, 2026-12-21): the app needs better typography. Open task for afiyet-ui, to look at together with the user: show options
+  on real screens first, do not switch fonts before they choose. Now: Nunito for text, Lora italic for the logo. Needs: full Turkish letters
+  (ğ ş ı İ ç ö ü), easy to read at arm's length while cooking, clear numbers for amounts and timers, a licence that allows use in an app,
+  and font files bundled in the app (today they load from Google Fonts, so a phone that is offline can fall back to its own font).
 - Next for recipes: fill the new `wait` field (60 recipes, syntax in FIXLOG.md section 7).
 
 ### Recipes status (recipes session, 2026-12-21)
