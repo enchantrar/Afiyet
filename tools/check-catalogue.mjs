@@ -129,6 +129,19 @@ for (const cuisine of cuisines) for (const meal of meals) for (const d of diets)
     if (got !== id) err(`engine: yogurt for ${JSON.stringify(ctx)} became ${got}, want ${id}`);
   });
 }
+{ // GI and TB: no undercooked egg, meat or fish, lamb included; GI also no raw vegetables
+  const one = (id, flag) => ({ ingredients: [flag ? [id, 1, 'pc', flag] : [id, 1, 'pc']] });
+  for (const m of ['chemo', 'tuberculosis']) {
+    for (const id of ['egg', 'lamb', 'lamb-mince', 'beef-steak', 'salmon', 'sea-bass', 'shrimp', 'turkey-breast', 'chicken-breast']) {
+      if (ingredients[id] && !cat.violations(one(id, 'raw'), [MEDICAL[m]]).length) err(`engine: undercooked ${id} passes ${m}`);
+    }
+    for (const id of ['egg', 'lamb', 'salmon', 'sea-bass', 'turkey-breast']) {
+      if (id === 'turkey-breast' && m === 'chemo') continue;           // GI bans poultry; its turkey rule is separate
+      if (ingredients[id] && cat.violations(one(id), [MEDICAL[m]]).length) err(`engine: cooked ${id} is blocked for ${m}`);
+    }
+  }
+  if (!cat.violations(one('tomato', 'raw'), [MEDICAL.chemo]).length) err('engine: raw tomato passes chemo');
+}
 { // hidden animal products: gelatine is made from pork or beef; chicken stock counts as meat the same way
   const pannaCotta = recipes.find(r => r.id === 'it-panna-cotta-yogurt');
   for (const f of ['Vegetarian', 'Vegan', 'Pescetarian']) {

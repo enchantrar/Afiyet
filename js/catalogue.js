@@ -17,8 +17,8 @@ export function createCatalogue({ ingredients, recipes }, rng = Math.random) {
   function lineTags(line, rule) {
     const [id, , , flag] = line;
     const tags = ingredients[id]?.tags || [];
-    if (rule.allow?.some(t => tags.includes(t))) return [];
-    return tags.filter(t => rule.forbid?.includes(t) || (flag === 'raw' && rule.forbidRaw?.includes(t)));
+    const allowed = rule.allow?.some(t => tags.includes(t));      // allow cancels forbid, never forbidRaw (GI: lamb yes, pink lamb no)
+    return tags.filter(t => (!allowed && rule.forbid?.includes(t)) || (flag === 'raw' && rule.forbidRaw?.includes(t)));
   }
 
   /* Every reason a recipe breaks the given rules: [{ ingredient, tag }] or [{ trait }]. */

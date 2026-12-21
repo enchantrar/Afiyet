@@ -5,7 +5,8 @@
    Rule fields
      forbid       ingredient tags that are never allowed
      allow        tags that cancel a forbid on the same ingredient (chemo: yogurt is dairy but allowed)
-     forbidRaw    tags forbidden only when the ingredient is used raw (flag 'raw' in the recipe)
+     forbidRaw    tags forbidden only when the ingredient is used raw or undercooked (flag 'raw' in the recipe);
+                  allow does not cancel it
      forbidTraits recipe-level traits (e.g. 'fried')
      swap         ingredient id -> replacements to try, in order, when that ingredient breaks the
                   active rules (the first one passing every active rule is used)
@@ -60,7 +61,7 @@ export const MEDICAL = {
              'high-sugar-fruit', 'spice', 'grain', 'dairy', 'caffeine', 'alcohol', 'sugar', 'honey'],   // sugar/honey: user 2026-12-19 (stevia used instead, written into recipes)
     allow: ['lactose-free', 'basmati', 'lamb'],   // user decisions 2026-12-19: basmati + lamb allowed, oats and other grains forbidden; plain yogurt only via the swap
     swap: LACTOSE_FREE_SWAP,
-    forbidRaw: ['vegetable'],
+    forbidRaw: ['vegetable', ...MEAT, ...SEAFOOD, 'egg'],   // user 2026-12-21: nothing undercooked, same groups as TB
     forbidTraits: ['fried']
   },
   hypoglycemia: { forbid: ['sugar', 'honey', 'refined-carb', 'high-sugar-fruit', 'alcohol'] },
