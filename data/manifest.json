@@ -9,6 +9,7 @@
     "recipes.json",
     "recipes/turkish.json",
     "recipes/from-recipes-js.json",
-    "recipes/mediterranean.json"
+    "recipes/mediterranean.json",
+    "recipes/french.json"
   ]
 }

@@ -53,17 +53,22 @@ USB through the hub/MacBook cable, so they install the APK file by sending it to
 - Open (engine): the "Rice & Yogurt Breakfast Soup" is tagged for dinner too (recipes). Deleting `api/generate.js` and the Vercel
   key after launch is the user's call. Medical questions D2-D4 in FIXLOG.md wait for the user.
 
-### Recipes status (recipes session, 2026-12-19)
-- **Done:** Turkish 138 (`data/recipes/turkish.json`) and Mediterranean 100 (`data/recipes/mediterranean.json`:
-  Italian 43, Greek 26, Spanish 18, Levantine 11). **Uncommitted** (the user hasn't said to commit yet): both recipe
-  files, `data/ingredients-extra.json`, `data/manifest.json`, `data/stevia-code.json`, `docs/substitutions.md`, `tools/recipes/`.
+### Recipes status (recipes session, 2026-12-21)
+- **Done and committed:** Turkish 138 (`data/recipes/turkish.json`), Mediterranean 100 (`data/recipes/mediterranean.json`:
+  Italian 43, Greek 26, Spanish 18, Levantine 11), French 115 (`data/recipes/french.json`, sources `tools/recipes/src/fr/`).
 - **Counts that fit** (total; breakfast S/M/D; lunch-dinner S/M/D), including older drafts:
   Turkish 158: GI 44 (5/5/8, 11/16/13), hypo 113, diabetes 107, heart 95, gout 98, Hashimoto 113, vegan 77.
   Mediterranean 110: GI 21 (2/3/3, 5/6/7), hypo 75, diabetes 69, heart 62, gout 71, Hashimoto 76, vegan 52.
-- **Gaps:** Mediterranean GI breakfast starters = 2 (target ≥3 per slot). Strict diets (GI, vegan breakfast mains)
-  use honest counts per the user's decision. Don't pad them with inauthentic dishes.
-- **Next:** French, then Mexican, Indian, Asian, African, Americas, Eurasian (~100 each; natural fits first, then Stevia-code adaptations).
-- **User review:** Turkish and Mediterranean samples reviewed. All of their notes are applied (see Decisions in memory/docs).
+  French 118: GI 37 (3/3/4, 10/13/10), hypo 95, diabetes 91, heart 82, gout 85, TB 111, Hashimoto 88, iodine goiter 118, vegan 48 (4/4/4, 24/9/10).
+- French now builds a full menu for every single diet at every meal, GI included (before: no GI dessert).
+- **Gaps:** French GI 37 and vegan 48 are under 50, and GI + vegan has no breakfast main. Mediterranean GI breakfast starters = 2
+  (target 3 or more per slot). Honest counts per the user's decision: don't pad with inauthentic dishes.
+- **Open for the engine:** GI has no rule for undercooked egg, meat or fish (`forbidRaw` covers vegetables only), and `gelatin` has no
+  tag, so it passes Vegetarian and Vegan. `fr-asperges-oeuf` and `med-asparagus-egg` use soft eggs without the `raw` flag, so they
+  show in GI and TB menus.
+- **User review:** Turkish and Mediterranean samples reviewed, notes applied. **French sample waits for the user** (not published yet):
+  fr-boeuf-bourguignon, fr-celeri-remoulade, fr-galette-champignons, fr-blanquette-agneau, fr-blanc-manger, fr-gateau-yaourt-amandes.
+- **Next, after the French review:** Mexican, Indian, Asian, African, Americas, Eurasian (~100 each; natural fits first, then Stevia-code adaptations).
 
 ### Recipe decisions (user, 2026-12-19)
 - Italian lives under Mediterranean. Honest counts for strict diets. Each cuisine gets a 6-recipe review sample before the next.
