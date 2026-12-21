@@ -22,10 +22,12 @@ const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Applicatio
 if (!CHROME) { console.error('Chrome not found, set CHROME=path'); process.exit(1); }
 
 const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml' };
+let waitId = '';                                               // this recipe is served with "wait": 480
 const server = createServer(async (req, res) => {
   const p = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^[\\/]+/, '') || 'index.html';
   try {
-    const body = await readFile(join(root, p));
+    let body = await readFile(join(root, p));
+    if (waitId && p.includes('recipes')) { const d = JSON.parse(body); d.recipes.forEach(r => { if (r.id === waitId) r.wait = 480; }); body = JSON.stringify(d); }
     res.writeHead(200, { 'Content-Type': MIME[extname(p)] || 'application/octet-stream', 'Cache-Control': 'no-store' }).end(body);
   } catch { res.writeHead(404).end(); }
 });
@@ -316,7 +318,14 @@ async function cookFlows(size, L) {
   try {
     await p.goto();
     const depth = await p.ev('history.length');
+    waitId = plain.menu.main;
+    await p.reload();
     await openSaved(0);
+    await p.click('[data-action=recipe][data-value=starter]');
+    await p.click('[data-action=recipe][data-value=main]');
+    same('waiting time shows only where set', (await p.texts('.recipe-wait')).join(), `⏳ 8 ${T.hour} ${T.wait}`);
+    await fits('recipe with waiting time layout');
+    await p.shot(`wait-${tag}`);
     await openCook('main');
     const r = cat.byId.get(plain.menu.main), steps = r.steps[L];
     check('opens', await isOpen());

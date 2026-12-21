@@ -73,6 +73,12 @@ export function findTimers(text, lang = 'en') {
     .map(f => ({ seconds: Math.round(f.seconds), label: text.slice(f.start, f.end).replace(/\s+/g, ' ') }));
 }
 
+/* Minutes for people: 45 -> "45 min", 480 -> "8 h", 90 -> "1 h 30 min" (h and min are the unit words) */
+export function duration(minutes, h, min) {
+  const hours = Math.floor(minutes / 60), rest = minutes % 60;
+  return [hours && `${hours} ${h}`, (rest || !hours) && `${rest} ${min}`].filter(Boolean).join(' ');
+}
+
 /* 90 -> "1:30", 5400 -> "1:30:00" */
 export function clock(seconds) {
   const s = Math.max(0, Math.ceil(seconds)), h = Math.floor(s / 3600), pad = n => String(n).padStart(2, '0');

@@ -15,7 +15,7 @@ import { dirname, join } from 'node:path';
 import { createCatalogue, COURSES } from '../js/catalogue.js';
 import { TAGS, FILTERS, MEDICAL, UNITS } from '../js/rules.js';
 import { FLAVOURS, i18n } from '../js/i18n.js';
-import { findTimers, clock } from '../js/timers.js';
+import { findTimers, clock, duration } from '../js/timers.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const load = f => JSON.parse(readFileSync(join(root, 'data', f), 'utf8'));
@@ -45,6 +45,7 @@ for (const r of recipes) {
   for (const k of ['name', 'desc']) for (const l of ['en', 'tr']) if (!r[k]?.[l]) err(`${where}: missing ${k}.${l}`);
   if (!r.steps?.en?.length || r.steps.en.length !== r.steps.tr?.length) err(`${where}: steps en/tr missing or different length`);
   if (!(r.serves > 0)) err(`${where}: serves must be > 0`);
+  if ('wait' in r && !(Number.isInteger(r.wait) && r.wait > 0 && r.wait <= 2880)) err(`${where}: wait must be whole minutes from 1 to 2880, got ${JSON.stringify(r.wait)}`);
   for (const [id, n, unit, flag] of r.ingredients) {
     if (!ingredients[id]) err(`${where}: unknown ingredient "${id}"`);
     if (!UNITS[unit]) err(`${where}: unknown unit "${unit}" for ${id}`);
@@ -213,6 +214,7 @@ for (const cuisine of cuisines) for (const meal of meals) for (const d of diets)
   for (const [s, want] of [[0, '0:00'], [59.2, '1:00'], [90, '1:30'], [1500, '25:00'], [5400, '1:30:00']]) {
     if (clock(s) !== want) err(`timers: clock(${s}) gave ${clock(s)}, want ${want}`);
   }
+  for (const [m, want] of [[45, '45 min'], [60, '1 h'], [90, '1 h 30 min'], [480, '8 h']]) if (duration(m, 'h', 'min') !== want) err(`timers: duration(${m}) gave ${duration(m, 'h', 'min')}`);
   let steps = 0, n = 0;
   for (const r of recipes) r.steps.en.forEach((en, i) => {
     const a = findTimers(en, 'en').map(x => x.seconds), b = findTimers(r.steps.tr[i], 'tr').map(x => x.seconds);
@@ -223,11 +225,12 @@ for (const cuisine of cuisines) for (const meal of meals) for (const d of diets)
 }
 
 // 5. times: the page shows prep and cook minutes, so the steps must not take clearly longer.
+// Soaking, chilling, marinating and rising go in the optional field "wait" (whole minutes, 480 = overnight).
 // Each duration belongs to the last kitchen verb before it: a cooking verb or a waiting verb.
 {
   const VERB = /(?<!\p{L})(?:(simmer|cook|bake|boil|roast|fry|saut[eé]|soften|grill|steam|poach|braise|stew|brown|toast|blanch)|(soak|chill|rest|cool|freeze|marinate|refrigerate|leave|set|stand|dry|rise|prove|salt|steep))(?:s|e?d|ing)?(?!\p{L})/giu;
   const timesOf = r => {
-    let cook = 0, wait = 0, overnight = false;
+    let cook = 0, wait = 0, total = 0;                       // wait = longest single wait, total = all of them
     for (const step of r.steps.en) {
       let from = 0, stepCook = 0;
       for (const d of findTimers(step, 'en')) {
@@ -235,20 +238,21 @@ for (const cuisine of cuisines) for (const meal of meals) for (const d of diets)
         const other = /(?<!\p{L})or (?:bake|cook|roast|grill|fry)/iu.test(step.slice(from, at));   // "(or bake for 20 minutes)"
         from = at + d.label.length;
         if (other) continue;
-        if (verb?.[1]) stepCook += d.seconds / 60; else if (verb?.[2]) wait = Math.max(wait, d.seconds / 60);
+        if (verb?.[1]) stepCook += d.seconds / 60; else if (verb?.[2]) { wait = Math.max(wait, d.seconds / 60); total += d.seconds / 60; }
       }
       cook = Math.max(cook, stepCook);
-      if (/overnight|for a day/i.test(step)) overnight = true;
+      const long = /for a day/i.test(step) ? 1440 : /overnight/i.test(step) ? 480 : 0;
+      wait = Math.max(wait, long); total += long;
     }
-    return { cook, wait, overnight };
+    return { cook, wait, total };
   };
   const probe = timesOf({ steps: { en: ['Soak the beans overnight and simmer for about 60 minutes, until tender. Drain and cool.', 'Chill for 2 hours.'] } });
-  if (probe.cook !== 60 || probe.wait !== 120 || !probe.overnight) err(`times: self-test gave ${JSON.stringify(probe)}`);
+  if (probe.cook !== 60 || probe.wait !== 480 || probe.total !== 600) err(`times: self-test gave ${JSON.stringify(probe)}`);
   for (const r of recipes) {
-    const { cook, wait, overnight } = timesOf(r);
+    const { cook, wait, total } = timesOf(r);
     if (cook > r.cook + 5) warn(`${r.id}: one step cooks ${cook} min but cook time says ${r.cook} min`);
-    if (overnight && r.prep < 480) warn(`${r.id}: overnight wait not in the times (prep ${r.prep} min)`);
-    else if (wait >= 60 && r.prep + r.cook < wait) warn(`${r.id}: waits ${wait} min but prep says ${r.prep} min`);
+    if (r.wait && (r.wait < wait * 0.75 || r.wait > total * 1.25 + 30)) warn(`${r.id}: wait says ${r.wait} min but the steps wait ${wait === total ? wait : `${wait} to ${total}`} min`);
+    if (!r.wait && wait >= 60) warn(`${r.id}: steps wait ${wait} min, add "wait": ${wait}`);
   }
 }
 

@@ -4,6 +4,7 @@ import { createCatalogue, COURSES } from './catalogue.js';
 import { i18n, CUISINES, FLAVOURS } from './i18n.js';
 import { loadCatalogueData } from './data.js';
 import { createCook } from './cook.js';
+import { duration } from './timers.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -279,7 +280,7 @@ function menuHTML(v) {
 function recipeHTML(r, serves, course) {
   const T = t(), L = state.lang;
   return `<div class="recipe-panel">
-    <div class="recipe-meta"><span>⏱ <strong>${r.prep} ${T.min}</strong> ${T.prep}</span><span>🔥 <strong>${r.cook} ${T.min}</strong> ${T.cook}</span><span>🍽 ${T.serves}: ${serves}</span></div>
+    <div class="recipe-meta"><span>⏱ <strong>${r.prep} ${T.min}</strong> ${T.prep}</span><span>🔥 <strong>${r.cook} ${T.min}</strong> ${T.cook}</span>${r.wait ? `<span class="recipe-wait">⏳ <strong>${esc(duration(r.wait, T.hour, T.min))}</strong> ${T.wait}</span>` : ''}<span>🍽 ${T.serves}: ${serves}</span></div>
     <button type="button" class="btn btn-primary cook-start" data-action="cook" data-value="${course}">${esc(T.cookStart)}</button>
     <p class="recipe-group-title">${T.ingredients}</p>
     <ul class="recipe-ingredients">${r.ingredients.map(l => `<li>${esc(cat.line(l, r, serves, L))}</li>`).join('')}</ul>
