@@ -51,7 +51,7 @@ r('tr-tam-bugday-ekmegi','starter','BLD',10,20,40,'',
  ['Tüm malzemeleri karıştırıp 10 dakika, hafif yapışkan bir hamur olana kadar yoğurun.','Üzerini örtüp 1 saat, iki katına çıkana kadar mayalandırın.','Somun şekli verip kalıba koyun, 30 dakika daha mayalandırın.','210°C fırında 35-40 dakika pişirin. Dilimlemeden önce tel üzerinde soğutun.']),
 
 r('tr-badem-unlu-ekmek','starter','BLD',8,10,35,'',
- ['Almond Flour Breakfast Loaf','A soft loaf of almond flour, eggs and yogurt. A creative stand-in on gluten-free, Hashimoto and GI-sensitive menus.'],
+ ['Almond Flour Loaf','A soft loaf of almond flour, eggs and yogurt. A creative stand-in on gluten-free, Hashimoto and GI-sensitive menus.'],
  ['Badem Unlu Kahvaltı Ekmeği','Badem unu, yumurta ve yoğurtla yumuşak kahvaltı keki. Glutensiz, Hashimoto ve GI-hassas menüler için yaratıcı bir seçenek.'],
  'almond-flour 250 g; egg 4 pc; yogurt 100 g; baking-powder 2 tsp; olive-oil 2 tbsp; salt 0.5 tsp',
  ['Heat the oven to 180°C and line a small loaf tin.','Whisk the eggs, yogurt, olive oil and salt.','Fold in the almond flour and baking powder.','Pour into the tin and bake for 35 minutes, until a skewer comes out clean. Cool before slicing.'],

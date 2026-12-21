@@ -9100,7 +9100,7 @@
    ],
    "nativeName": "Badem Unlu Kahvaltı Ekmeği",
    "name": {
-    "en": "Almond Flour Breakfast Loaf",
+    "en": "Almond Flour Loaf",
     "tr": "Badem Unlu Kahvaltı Ekmeği"
    },
    "desc": {
@@ -10545,12 +10545,12 @@
    ],
    "nativeName": "Hafif Yoğurtlu Basmati Çorbası",
    "name": {
-    "en": "Rice & Yogurt Breakfast Soup (gentle)",
+    "en": "Gentle Basmati & Yogurt Soup",
     "tr": "Hafif Yoğurtlu Basmati Çorbası"
    },
    "desc": {
-    "en": "A light, warm basmati and yogurt soup with dill, mild enough for a sensitive stomach in the morning.",
-    "tr": "Dereotlu, hafif ve ılık basmati-yoğurt çorbası; sabah hassas mideye bile uygun."
+    "en": "A light, warm basmati and yogurt soup with dill, mild enough for a sensitive stomach, morning or evening.",
+    "tr": "Dereotlu, hafif ve ılık basmati-yoğurt çorbası; sabah da akşam da hassas mideye uygun."
    },
    "serves": 4,
    "prep": 5,
