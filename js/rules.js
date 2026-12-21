@@ -25,7 +25,8 @@ export const TAGS = [
   'basmati', 'lamb', 'lactose-free',
   'vegetable', 'root-veg', 'cruciferous', 'herb', 'fruit', 'high-sugar-fruit',
   'sugar', 'honey', 'spice', 'alcohol', 'caffeine', 'seaweed', 'high-sodium',
-  'nut', 'sesame', 'staple'
+  'nut', 'sesame', 'staple',
+  'animal-product'   // made from slaughtered animals but not meat itself, e.g. gelatine (pork or beef)
 ];
 
 const MEAT = ['red-meat', 'pork', 'poultry', 'turkey', 'processed-meat', 'organ', 'game'];
@@ -43,9 +44,9 @@ const VEGAN_SWAP = {
 };
 
 export const FILTERS = {
-  'Vegetarian':   { forbid: [...MEAT, ...SEAFOOD] },
-  'Vegan':        { forbid: [...MEAT, ...SEAFOOD, 'egg', 'dairy', 'honey'], swap: VEGAN_SWAP },
-  'Pescetarian':  { forbid: MEAT },
+  'Vegetarian':   { forbid: [...MEAT, ...SEAFOOD, 'animal-product'] },
+  'Vegan':        { forbid: [...MEAT, ...SEAFOOD, 'animal-product', 'egg', 'dairy', 'honey'], swap: VEGAN_SWAP },
+  'Pescetarian':  { forbid: [...MEAT, 'animal-product'] },
   'Keto':         { forbid: ['grain', 'refined-carb', 'starchy', 'legume', 'sugar', 'honey', 'high-sugar-fruit'] },
   'Coeliac':      { forbid: ['gluten'] },
   'Gluten-free':  { forbid: ['gluten'] },

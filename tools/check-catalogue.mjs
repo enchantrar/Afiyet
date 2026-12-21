@@ -128,6 +128,17 @@ for (const cuisine of cuisines) for (const meal of meals) for (const d of diets)
     if (got !== id) err(`engine: yogurt for ${JSON.stringify(ctx)} became ${got}, want ${id}`);
   });
 }
+{ // hidden animal products: gelatine is made from pork or beef; chicken stock counts as meat the same way
+  const pannaCotta = recipes.find(r => r.id === 'it-panna-cotta-yogurt');
+  for (const f of ['Vegetarian', 'Vegan', 'Pescetarian']) {
+    for (const id of ['gelatin', 'chicken-stock']) {
+      if (ingredients[id] && !cat.violations({ ingredients: [[id, 1, 'pc']] }, [FILTERS[f]]).length) err(`engine: ${id} passes ${f}`);
+    }
+    if (pannaCotta) for (const meal of ['breakfast', 'lunch', 'dinner']) {
+      if (cat.candidates({ cuisine: pannaCotta.cuisine, meal, filters: [f] }, pannaCotta.course).includes(pannaCotta)) err(`engine: it-panna-cotta-yogurt (gelatine) shows for ${f}`);
+    }
+  }
+}
 { // ingredient lines: scaling, plurals, fractions, Turkish without plural
   const r = { serves: 2 };
   const cases = [

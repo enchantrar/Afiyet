@@ -131,7 +131,7 @@
   "cocoa": {"en": "unsweetened cocoa powder", "tr": "şekersiz kakao", "tags": ["caffeine"]},
   "dark-chocolate": {"en": "dark chocolate (70%)", "tr": "bitter çikolata (%70)", "tags": ["sugar", "caffeine", "sat-fat"]},
   "ladyfingers": {"en": "ladyfinger biscuits", "tr": "kedi dili bisküvi", "tags": ["grain", "gluten", "refined-carb", "sugar", "egg"]},
-  "gelatin": {"en": "gelatine sheets", "one": "gelatine sheet", "tr": "jelatin yaprağı", "tags": []},
+  "gelatin": {"en": "gelatine sheets", "one": "gelatine sheet", "tr": "jelatin yaprağı", "tags": ["animal-product"]},
   "vanilla": {"en": "vanilla extract", "tr": "vanilya özütü", "tags": []},
   "fresh-fig": {"en": "fresh figs", "one": "fresh fig", "tr": "taze incir", "tags": ["fruit", "high-sugar-fruit"]},
   "grapes": {"en": "grapes", "tr": "üzüm", "tags": ["fruit", "high-sugar-fruit"]},
