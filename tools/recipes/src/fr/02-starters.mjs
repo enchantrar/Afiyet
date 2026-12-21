@@ -95,10 +95,11 @@ R("Tapenade","fr-tapenade","starter","LD",6,10,5,"",
 
 R("Pissaladière","fr-pissaladiere","starter","LD",8,30,75,"",
  ["Niçoise Onion Tart with Anchovy & Olives","A bread-dough tart from Nice covered with slowly cooked onions, anchovies and black olives."],
- ["Nice Usulü Soğanlı Tart (Pissaladière)","Ağır ağır pişen soğan, hamsi ve siyah zeytinle kaplı, ekmek hamurundan Nice tartı."],
- "flour 300 g; yeast 5 g; water 180 ml; olive-oil 5 tbsp; onion 8 pc; thyme 1 tsp; anchovy 50 g; olives 60 g; salt - taste",
+ ["Nice Usulü Soğanlı Tart (Pissaladière)","Ağır ağır pişen soğan, ançüez ve siyah zeytinle kaplı, ekmek hamurundan Nice tartı."],
+ "flour 300 g; yeast 5 g; water 180 ml; olive-oil 5 tbsp; onion 8 pc; thyme 1 tsp; anchovy-fillets 50 g; olives 60 g; salt - taste",
  ["Mix the flour, yeast, water, 2 tbsp olive oil and a little salt. Knead for 8 minutes and leave to rise for 1 hour.","Cook the sliced onions with the thyme in the rest of the oil on low heat for 45 minutes, until soft and golden.","Heat the oven to 210°C. Stretch the dough on a tray and spread with the onions.","Arrange the anchovies and olives on top and bake for 25-30 minutes."],
- ["Unu, mayayı, suyu, 2 yemek kaşığı zeytinyağını ve biraz tuzu karıştırın. 8 dakika yoğurup 1 saat mayalandırın.","Dilimlenmiş soğanları kekikle kalan yağda kısık ateşte 45 dakika, yumuşayıp altın rengi olana kadar pişirin.","Fırını 210°C'ye ısıtın. Hamuru tepsiye açıp soğanları yayın.","Hamsi ve zeytinleri dizip 25-30 dakika pişirin."]),
+ ["Unu, mayayı, suyu, 2 yemek kaşığı zeytinyağını ve biraz tuzu karıştırın. 8 dakika yoğurup 1 saat mayalandırın.","Dilimlenmiş soğanları kekikle kalan yağda kısık ateşte 45 dakika, yumuşayıp altın rengi olana kadar pişirin.","Fırını 210°C'ye ısıtın. Hamuru tepsiye açıp soğanları yayın.","Ançüez ve zeytinleri dizip 25-30 dakika pişirin."],
+ ["Plan ahead: the dough rises for 1 hour. This wait is not included in the prep and cook times.","Önceden planlayın: hamur 1 saat mayalanır. Bu bekleme hazırlık ve pişirme süresine dahil değildir."]),
 
 R("Œufs mimosa","fr-oeufs-mimosa","starter","LD",4,15,10,"",
  ["Eggs Mimosa","Hard-boiled eggs filled with their yolks, mustard and herbs. Strained yogurt is used in place of mayonnaise."],
@@ -119,7 +120,8 @@ R("Terrine de dinde aux pistaches","fr-terrine-dinde","starter","LD",8,20,60,"",
  ["Antep Fıstıklı Hindi Terrini","Domuz yerine hindiyle yapılan, fıstıklı ve kekikli, dilimlenen köy terrini."],
  "turkey-mince 700 g; egg 2 pc; onion 1 pc; olive-oil 1 tbsp; pistachio 60 g; almond-flour 40 g; thyme 1 tsp; parsley 0.25 bunch; black-pepper 1 pinch; salt - taste",
  ["Heat the oven to 170°C. Soften the finely chopped onion in the olive oil and cool.","Mix all the ingredients well with your hands.","Press into a lined loaf tin, cover with foil and set in a deep tray half filled with hot water.","Bake for 60 minutes, to 74°C in the middle. Cool, chill overnight and slice."],
- ["Fırını 170°C'ye ısıtın. İnce doğranmış soğanı zeytinyağında yumuşatıp soğutun.","Bütün malzemeyi elinizle iyice karıştırın.","Kağıt serili baton kalıba bastırın, folyoyla kapatıp yarısına kadar sıcak su dolu derin tepsiye oturtun.","Ortası 74°C olana kadar 60 dakika pişirin. Soğutun, bir gece dolapta bekletip dilimleyin."]),
+ ["Fırını 170°C'ye ısıtın. İnce doğranmış soğanı zeytinyağında yumuşatıp soğutun.","Bütün malzemeyi elinizle iyice karıştırın.","Kağıt serili baton kalıba bastırın, folyoyla kapatıp yarısına kadar sıcak su dolu derin tepsiye oturtun.","Ortası 74°C olana kadar 60 dakika pişirin. Soğutun, bir gece dolapta bekletip dilimleyin."],
+ ["Plan ahead: the terrine chills overnight before slicing. This wait is not included in the prep and cook times.","Önceden planlayın: terrin dilimlenmeden önce bir gece dolapta bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."]),
 
 R("Rillettes de saumon","fr-rillettes-saumon","starter","LD",4,15,12,"",
  ["Salmon Rillettes with Dill","Poached salmon flaked into strained yogurt with lemon and dill. A lighter fish version of the French spread."],
@@ -168,7 +170,8 @@ R("Panisses au four","fr-panisses","starter","LD",4,15,40,"",
  ["Fırında Panisse (Nohut Unu Çubukları)","Marsilya'nın nohut unu çubukları; bol yağda kızartmak yerine zeytinyağıyla fırında."],
  "chickpea-flour 200 g; water 800 ml; olive-oil 4 tbsp; rosemary 1 tsp; black-pepper 1 pinch; salt - taste",
  ["Whisk the chickpea flour into half of the water. Boil the rest with 1 tbsp olive oil and salt, then pour in the batter.","Stir on low heat for 10 minutes until very thick. Spread 2 cm deep in an oiled dish and chill for 2 hours.","Heat the oven to 220°C. Cut into sticks and toss with the rest of the oil and the rosemary.","Bake for 25-30 minutes, turning once, until crisp. Sprinkle with pepper."],
- ["Nohut ununu suyun yarısıyla çırpın. Kalan suyu 1 yemek kaşığı zeytinyağı ve tuzla kaynatıp karışımı ekleyin.","İyice koyulaşana kadar kısık ateşte 10 dakika karıştırın. Yağlı kaba 2 cm kalınlıkta yayıp 2 saat soğutun.","Fırını 220°C'ye ısıtın. Çubuklar halinde kesip kalan yağ ve biberiyeyle harmanlayın.","Bir kez çevirerek 25-30 dakika, kıtırlaşana kadar pişirin. Karabiber serpin."])
+ ["Nohut ununu suyun yarısıyla çırpın. Kalan suyu 1 yemek kaşığı zeytinyağı ve tuzla kaynatıp karışımı ekleyin.","İyice koyulaşana kadar kısık ateşte 10 dakika karıştırın. Yağlı kaba 2 cm kalınlıkta yayıp 2 saat soğutun.","Fırını 220°C'ye ısıtın. Çubuklar halinde kesip kalan yağ ve biberiyeyle harmanlayın.","Bir kez çevirerek 25-30 dakika, kıtırlaşana kadar pişirin. Karabiber serpin."],
+ ["Plan ahead: the chickpea mixture chills for 2 hours. This wait is not included in the prep and cook times.","Önceden planlayın: nohutlu karışım 2 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir."])
 ];
 export const tags = {
  "fr-carottes-rapees":"salad,cold,fresh,light,quick",

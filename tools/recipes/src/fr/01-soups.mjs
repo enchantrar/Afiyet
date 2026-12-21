@@ -29,13 +29,13 @@ R("Potage Crécy","fr-potage-crecy","starter","LD",4,10,30,"",
  ["Soften the sliced onion and carrots in the olive oil for 8 minutes.","Add the rinsed rice, thyme and water and simmer for 20-25 minutes until the carrots are soft.","Blend until smooth, season and thin with water if needed.","Serve with parsley."],
  ["Dilimlenmiş soğan ve havuçları zeytinyağında 8 dakika yumuşatın.","Yıkanmış pirinci, kekiği ve suyu ekleyip havuçlar yumuşayana kadar 20-25 dakika pişirin.","Pürüzsüz çekip tuzlayın, gerekirse suyla açın.","Maydanozla servis edin."]),
 
-R("Soupe au pistou","fr-soupe-pistou","starter","LD",6,20,40,"",
+R("Soupe au pistou","fr-soupe-pistou","starter","LD",6,20,90,"",
  ["Provençal Vegetable Soup with Pistou","Summer vegetables and white beans in a light broth, with basil, garlic and olive oil pounded together and stirred in at the table."],
  ["Pistou Soslu Provence Çorbası","Yaz sebzeleri ve kuru fasulyeli hafif bir çorba; dövülmüş fesleğen, sarımsak ve zeytinyağı sofrada karıştırılır."],
  "white-beans 150 g; green-beans 200 g; zucchini 2 pc; carrot 1 pc; potato 1 pc; tomato 3 pc; water 1500 ml; basil 1 bunch; garlic 3 clove; olive-oil 4 tbsp; salt - taste",
  ["Soak the dried white beans overnight, then boil in fresh water for 60 minutes until tender. Drain.","Bring the measured water to the boil with the diced carrot and potato and cook for 10 minutes.","Add the beans, cut green beans, diced zucchini and peeled, chopped tomatoes. Simmer for 20 minutes and season.","Pound the basil and garlic with a little salt and work in the olive oil.","Serve the soup hot with a spoonful of pistou in each bowl."],
  ["Kuru fasulyeyi bir gece ıslatın, taze suda 60 dakika yumuşayana kadar haşlayıp süzün.","Ölçülü suyu küp havuç ve patatesle kaynatıp 10 dakika pişirin.","Fasulyeyi, doğranmış taze fasulyeyi, küp kabağı ve soyulup doğranmış domatesi ekleyin. 20 dakika pişirip tuzlayın.","Fesleğen ve sarımsağı biraz tuzla dövüp zeytinyağını yedirin.","Çorbayı sıcak, her kaseye bir kaşık pistou koyarak servis edin."],
- ["Traditional versions often add small pasta or cheese; both are left out here so the soup suits more diets.","Geleneksel tariflere çoğu zaman küçük makarna veya peynir girer; daha çok diyete uysun diye ikisi de konmadı."]),
+ ["Traditional versions often add small pasta or cheese; both are left out here so the soup suits more diets. Plan ahead: the dried beans soak overnight. This wait is not included in the prep and cook times.","Geleneksel tariflere çoğu zaman küçük makarna veya peynir girer; daha çok diyete uysun diye ikisi de konmadı. Önceden planlayın: kuru baklagil bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."]),
 
 R("Potage Saint-Germain","fr-potage-saint-germain","starter","LD",4,10,20,"",
  ["Green Pea Soup (Saint-Germain)","Peas and lettuce simmered briefly and blended, with mint."],
@@ -72,12 +72,13 @@ R("Velouté de châtaignes","fr-veloute-chataignes","starter","LD",4,10,30,"",
  ["Soften the sliced leek in the olive oil for 6 minutes.","Add the diced celeriac, chestnuts, bay leaf and water. Simmer for 20-25 minutes.","Remove the bay leaf, blend until smooth and season.","Serve with parsley."],
  ["Dilimlenmiş pırasayı zeytinyağında 6 dakika yumuşatın.","Küp doğranmış kerevizi, kestaneleri, defne yaprağını ve suyu ekleyin. 20-25 dakika pişirin.","Defne yaprağını çıkarıp pürüzsüz çekin, tuzlayın.","Maydanozla servis edin."]),
 
-R("Soupe aux choux","fr-soupe-choux","starter","LD",6,15,45,"",
+R("Soupe aux choux","fr-soupe-choux","starter","LD",6,15,105,"",
  ["Country Cabbage Soup","Cabbage, carrot, turnip and white beans simmered slowly, as in Auvergne, here without bacon."],
  ["Köy Usulü Lahana Çorbası","Auvergne usulü ağır ağır pişen lahana, havuç, şalgam ve kuru fasulye; burada domuz eti olmadan."],
  "cabbage 500 g; carrot 2 pc; turnip 1 pc; leek 1 pc; white-beans 120 g; olive-oil 2 tbsp; water 1500 ml; thyme 1 tsp; bay-leaf 1 pc; salt - taste",
  ["Soak the dried beans overnight, then boil in fresh water for 60 minutes and drain.","Soften the sliced leek, carrots and turnip in the olive oil for 8 minutes.","Add the shredded cabbage, beans, herbs and water. Simmer for 35 minutes.","Season and serve hot."],
- ["Kuru fasulyeyi bir gece ıslatın, taze suda 60 dakika haşlayıp süzün.","Dilimlenmiş pırasa, havuç ve şalgamı zeytinyağında 8 dakika yumuşatın.","Doğranmış lahanayı, fasulyeyi, otları ve suyu ekleyin. 35 dakika pişirin.","Tuzlayıp sıcak servis edin."])
+ ["Kuru fasulyeyi bir gece ıslatın, taze suda 60 dakika haşlayıp süzün.","Dilimlenmiş pırasa, havuç ve şalgamı zeytinyağında 8 dakika yumuşatın.","Doğranmış lahanayı, fasulyeyi, otları ve suyu ekleyin. 35 dakika pişirin.","Tuzlayıp sıcak servis edin."],
+ ["Plan ahead: the dried beans soak overnight. This wait is not included in the prep and cook times.","Önceden planlayın: kuru baklagil bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."])
 ];
 export const tags = {
  "fr-soupe-oignon":"soup,warm,comfort,cheesy",

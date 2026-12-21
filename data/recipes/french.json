@@ -365,7 +365,7 @@
    },
    "serves": 6,
    "prep": 20,
-   "cook": 40,
+   "cook": 90,
    "traits": [],
    "tags": [
     "soup",
@@ -448,8 +448,8 @@
     ]
    },
    "notes": {
-    "en": "Traditional versions often add small pasta or cheese; both are left out here so the soup suits more diets.",
-    "tr": "Geleneksel tariflere çoğu zaman küçük makarna veya peynir girer; daha çok diyete uysun diye ikisi de konmadı."
+    "en": "Traditional versions often add small pasta or cheese; both are left out here so the soup suits more diets. Plan ahead: the dried beans soak overnight. This wait is not included in the prep and cook times.",
+    "tr": "Geleneksel tariflere çoğu zaman küçük makarna veya peynir girer; daha çok diyete uysun diye ikisi de konmadı. Önceden planlayın: kuru baklagil bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -878,7 +878,7 @@
    },
    "serves": 6,
    "prep": 15,
-   "cook": 45,
+   "cook": 105,
    "traits": [],
    "tags": [
     "soup",
@@ -952,6 +952,10 @@
      "Doğranmış lahanayı, fasulyeyi, otları ve suyu ekleyin. 35 dakika pişirin.",
      "Tuzlayıp sıcak servis edin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dried beans soak overnight. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: kuru baklagil bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -2045,7 +2049,7 @@
    },
    "desc": {
     "en": "A bread-dough tart from Nice covered with slowly cooked onions, anchovies and black olives.",
-    "tr": "Ağır ağır pişen soğan, hamsi ve siyah zeytinle kaplı, ekmek hamurundan Nice tartı."
+    "tr": "Ağır ağır pişen soğan, ançüez ve siyah zeytinle kaplı, ekmek hamurundan Nice tartı."
    },
    "serves": 8,
    "prep": 30,
@@ -2088,7 +2092,7 @@
      "tsp"
     ],
     [
-     "anchovy",
+     "anchovy-fillets",
      50,
      "g"
     ],
@@ -2114,8 +2118,12 @@
      "Unu, mayayı, suyu, 2 yemek kaşığı zeytinyağını ve biraz tuzu karıştırın. 8 dakika yoğurup 1 saat mayalandırın.",
      "Dilimlenmiş soğanları kekikle kalan yağda kısık ateşte 45 dakika, yumuşayıp altın rengi olana kadar pişirin.",
      "Fırını 210°C'ye ısıtın. Hamuru tepsiye açıp soğanları yayın.",
-     "Hamsi ve zeytinleri dizip 25-30 dakika pişirin."
+     "Ançüez ve zeytinleri dizip 25-30 dakika pişirin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dough rises for 1 hour. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: hamur 1 saat mayalanır. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -2375,6 +2383,10 @@
      "Kağıt serili baton kalıba bastırın, folyoyla kapatıp yarısına kadar sıcak su dolu derin tepsiye oturtun.",
      "Ortası 74°C olana kadar 60 dakika pişirin. Soğutun, bir gece dolapta bekletip dilimleyin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the terrine chills overnight before slicing. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: terrin dilimlenmeden önce bir gece dolapta bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -2929,6 +2941,10 @@
      "Fırını 220°C'ye ısıtın. Çubuklar halinde kesip kalan yağ ve biberiyeyle harmanlayın.",
      "Bir kez çevirerek 25-30 dakika, kıtırlaşana kadar pişirin. Karabiber serpin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the chickpea mixture chills for 2 hours. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: nohutlu karışım 2 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -3241,13 +3257,13 @@
      "Cover the veal with the water, bring to the boil and skim. Add the carrots, onion and bay leaf and simmer for 75 minutes.",
      "Cook the rice. Lift out the meat and strain the broth.",
      "Melt the butter, stir in the flour, then whisk in 700 ml of the broth. Add the mushrooms and simmer for 10 minutes.",
-     "Mix the cream and egg yolk, stir into the sauce with the lemon juice and heat gently until it thickens, without boiling. Return the meat and serve with the rice."
+     "Mix the cream and egg yolk, stir into the sauce with the lemon juice and heat gently until it thickens and reaches at least 71°C, without boiling. Return the meat and serve with the rice."
     ],
     "tr": [
      "Eti suyla kaplayıp kaynatın, köpüğünü alın. Havuç, soğan ve defne yaprağını ekleyip 75 dakika pişirin.",
      "Pirinci pişirin. Eti çıkarıp suyu süzün.",
      "Tereyağını eritip unu karıştırın, et suyunun 700 ml'sini çırparak ekleyin. Mantarları katıp 10 dakika pişirin.",
-     "Kremayı yumurta sarısıyla karıştırıp limon suyuyla sosa ekleyin, kaynatmadan koyulaşana kadar ısıtın. Eti geri koyup pirinçle servis edin."
+     "Kremayı yumurta sarısıyla karıştırıp limon suyuyla sosa ekleyin, kaynatmadan koyulaşıp en az 71°C olana kadar ısıtın. Eti geri koyup pirinçle servis edin."
     ]
    }
   },
@@ -3734,7 +3750,7 @@
    },
    "serves": 8,
    "prep": 30,
-   "cook": 210,
+   "cook": 225,
    "traits": [],
    "tags": [
     "baked",
@@ -3818,6 +3834,10 @@
      "Fasulye, et ve soğanı derin bir kaba kat kat dizin. Salça ve otları fasulye suyuyla karıştırıp üzerini kapatacak kadar dökün.",
      "150°C'de 2,5 saat pişirin; kabuğu iki kez bastırıp gerekirse su ekleyin. Son 30 dakikada galeta unu serpin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dried beans soak overnight. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: kuru baklagil bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -4313,7 +4333,7 @@
    },
    "serves": 8,
    "prep": 20,
-   "cook": 120,
+   "cook": 190,
    "traits": [],
    "tags": [
     "baked",
@@ -4386,6 +4406,10 @@
      "Doğranmış soğanı fırın tepsisinde kalan yağda yumuşatın. Domates, fasulye ve suyu ekleyin.",
      "Kuzuyu üzerine koyup iyi pişip yumuşayana kadar yaklaşık 2 saat fırınlayın. Dilimlemeden 15 dakika dinlendirin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dried beans soak overnight. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: kuru baklagil bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -4607,7 +4631,7 @@
    },
    "serves": 4,
    "prep": 25,
-   "cook": 50,
+   "cook": 60,
    "traits": [],
    "tags": [
     "baked",
@@ -5340,13 +5364,13 @@
    "steps": {
     "en": [
      "Soften the diced carrot and shallots in 2 tbsp olive oil. Add the lentils, herbs and water and simmer for 25 minutes.",
-     "Heat the oven to 190°C. Brush the salmon with the rest of the oil and bake for 12-14 minutes.",
+     "Heat the oven to 190°C. Brush the salmon with the rest of the oil and bake for 12-14 minutes, until it flakes in the middle.",
      "Drain any extra liquid from the lentils and dress with the vinegar, salt and parsley.",
      "Serve the salmon on the lentils."
     ],
     "tr": [
      "Küp havuç ve arpacık soğanları 2 yemek kaşığı zeytinyağında yumuşatın. Mercimek, otlar ve suyu ekleyip 25 dakika pişirin.",
-     "Fırını 190°C'ye ısıtın. Somona kalan yağı sürüp 12-14 dakika pişirin.",
+     "Fırını 190°C'ye ısıtın. Somona kalan yağı sürüp ortası pul pul ayrılana kadar 12-14 dakika pişirin.",
      "Mercimeğin fazla suyunu süzüp sirke, tuz ve maydanozla tatlandırın.",
      "Somonu mercimeğin üzerinde servis edin."
     ]
@@ -5566,11 +5590,11 @@
    },
    "desc": {
     "en": "Tomatoes, green beans, egg, tuna, anchovies and black olives, dressed with olive oil.",
-    "tr": "Domates, taze fasulye, yumurta, ton balığı, hamsi ve siyah zeytin; zeytinyağıyla."
+    "tr": "Domates, taze fasulye, yumurta, ton balığı, ançüez ve siyah zeytin; zeytinyağıyla."
    },
    "serves": 4,
    "prep": 20,
-   "cook": 12,
+   "cook": 18,
    "traits": [],
    "tags": [
     "salad",
@@ -5614,9 +5638,10 @@
      "raw"
     ],
     [
-     "anchovy",
+     "anchovy-fillets",
      40,
-     "g"
+     "g",
+     "raw"
     ],
     [
      "olives",
@@ -5643,13 +5668,13 @@
     "en": [
      "Boil the eggs for 10 minutes. Boil the green beans for 8 minutes. Cool both in cold water.",
      "Quarter the tomatoes and eggs and slice the cucumber and spring onions.",
-     "Arrange on a plate with the drained tuna, anchovies and olives.",
+     "Arrange on a plate with the drained tuna, anchovy fillets and olives.",
      "Dress with the olive oil, vinegar and torn basil."
     ],
     "tr": [
      "Yumurtaları 10 dakika haşlayın. Taze fasulyeyi 8 dakika haşlayın. İkisini de soğuk suda soğutun.",
      "Domates ve yumurtaları dörde bölün, salatalık ve taze soğanı dilimleyin.",
-     "Süzülmüş ton balığı, hamsi ve zeytinle tabağa dizin.",
+     "Süzülmüş ton balığı, ançüez ve zeytinle tabağa dizin.",
      "Zeytinyağı, sirke ve elle koparılmış fesleğenle tatlandırın."
     ]
    }
@@ -5863,7 +5888,7 @@
    },
    "serves": 4,
    "prep": 25,
-   "cook": 50,
+   "cook": 60,
    "traits": [],
    "tags": [
     "baked",
@@ -6137,6 +6162,10 @@
      "Fasulyeyi üzerini örtecek kadar suyuyla ekleyip 30 dakika, iyice yumuşayana kadar pişirin.",
      "Tuzlayıp maydanozla servis edin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dried beans soak overnight. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: kuru baklagil bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -6770,7 +6799,8 @@
     [
      "egg",
      4,
-     "pc"
+     "pc",
+     "raw"
     ],
     [
      "ham",
@@ -6798,14 +6828,18 @@
      "Whisk the buckwheat flour, water and a pinch of salt and rest for 1 hour.",
      "Cook 4 thin galettes in a hot buttered pan, about 2 minutes on the first side, then turn.",
      "Break an egg onto each galette and add the ham and cheese.",
-     "Cook until the white is firm, fold in the edges and serve."
+     "Cook until the white is firm (the yolk stays soft; cook until firm for children, pregnancy or a weak immune system), fold in the edges and serve."
     ],
     "tr": [
      "Karabuğday ununu, suyu ve bir tutam tuzu çırpıp 1 saat dinlendirin.",
      "Yağlanmış sıcak tavada 4 ince krep pişirin; ilk yüz yaklaşık 2 dakika, sonra çevirin.",
      "Her krebin üzerine bir yumurta kırıp jambon ve peynir ekleyin.",
-     "Yumurta beyazı pişene kadar tutun, kenarlarını katlayıp servis edin."
+     "Yumurta beyazı pişene kadar tutun (sarısı yumuşak kalır; çocuklar, hamileler ve bağışıklığı zayıf olanlar için sarısını da pişirin), kenarlarını katlayıp servis edin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the batter rests for 1 hour. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: krep hamuru 1 saat dinlenir. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -7135,6 +7169,10 @@
      "Şekil verip 45 dakika dinlendirin, üstünü çizin.",
      "220°C'de 35-40 dakika, tabanına vurunca tok ses çıkana kadar pişirin. Dilimlemeden soğutun."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dough rises for 2 hours 15 minutes in total. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: hamur toplam 2 saat 15 dakika mayalanır. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -7589,6 +7627,10 @@
      "Kalan yağla silinmiş sıcak tavada 4 ince krep yapın, her yüzü 2 dakika.",
      "Sebzeyle doldurup katlayın ve servis edin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the batter rests for 1 hour. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: krep hamuru 1 saat dinlenir. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -7664,6 +7706,10 @@
      "Harcı ince bir tabaka halinde döküp kenarları kızarana kadar 12-15 dakika pişirin.",
      "Karabiber serpin, kesip dilimlenmiş domatesle servis edin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the batter rests for 1 hour. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: krep hamuru 1 saat dinlenir. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -7967,6 +8013,10 @@
      "Zeytinyağı sürülmüş tavada 4 ince krep yapın, her yüzü 2 dakika.",
      "Ilık elmayla doldurup katlayın."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the batter rests for 1 hour. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: krep hamuru 1 saat dinlenir. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -8193,6 +8243,10 @@
      "Fırını 220°C'ye ısıtıp yağlanmış kalıpların dörtte üçünü doldurun.",
      "5 dakika pişirin, 180°C'ye düşürüp 5-6 dakika daha pişirin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the batter chills for 2 hours. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: kek hamuru 2 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -8413,8 +8467,8 @@
     ]
    },
    "notes": {
-    "en": "Agar comes from seaweed, so the dish is left out for Hashimoto.",
-    "tr": "Agar deniz yosunundan elde edilir, bu yüzden Hashimoto için sunulmaz."
+    "en": "Agar comes from seaweed, so the dish is left out for Hashimoto. Plan ahead: it chills for 3 hours before serving. This wait is not included in the prep and cook times.",
+    "tr": "Agar deniz yosunundan elde edilir, bu yüzden Hashimoto için sunulmaz. Önceden planlayın: servisten önce 3 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -8736,6 +8790,10 @@
      "Kalanını dilimleyip içine katın, portakal çiçeği suyunu ekleyin.",
      "1 saat soğutup naneyle servis edin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: it chills for 1 hour before serving. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: servisten önce 1 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -9337,8 +9395,8 @@
     ]
    },
    "notes": {
-    "en": "Contains raw egg: not for pregnancy or a weakened immune system.",
-    "tr": "Çiğ yumurta içerir: hamileler ve bağışıklığı zayıf olanlar için uygun değildir."
+    "en": "Contains raw egg: not for pregnancy or a weakened immune system. Plan ahead: it chills for 4 hours before serving. This wait is not included in the prep and cook times.",
+    "tr": "Çiğ yumurta içerir: hamileler ve bağışıklığı zayıf olanlar için uygun değildir. Önceden planlayın: servisten önce 4 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -9478,6 +9536,10 @@
      "Sıcak su dolu tepside 40-45 dakika, katılaşana kadar pişirin. 4 saat soğutun.",
      "Kalan şekeri serpip pürmüzle veya sıcak ızgarada eritin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: it chills for 4 hours before serving. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: servisten önce 4 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {

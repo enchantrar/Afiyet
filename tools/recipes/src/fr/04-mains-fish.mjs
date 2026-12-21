@@ -55,8 +55,8 @@ R("Saumon aux lentilles du Puy","fr-saumon-lentilles","main","LD",4,10,35,"",
  ["Salmon on Green Lentils","A bistro pairing: baked salmon on small green lentils cooked with carrot, shallot and thyme."],
  ["Yeşil Mercimekli Somon","Bir bistro klasiği: havuç, arpacık soğan ve kekikle pişen küçük yeşil mercimek üzerinde fırın somon."],
  "salmon 4 pc; green-lentil 250 g; carrot 1 pc; shallot 2 pc; olive-oil 3 tbsp; vinegar 1 tbsp; thyme 1 tsp; bay-leaf 1 pc; water 800 ml; parsley 2 tbsp; salt - taste",
- ["Soften the diced carrot and shallots in 2 tbsp olive oil. Add the lentils, herbs and water and simmer for 25 minutes.","Heat the oven to 190°C. Brush the salmon with the rest of the oil and bake for 12-14 minutes.","Drain any extra liquid from the lentils and dress with the vinegar, salt and parsley.","Serve the salmon on the lentils."],
- ["Küp havuç ve arpacık soğanları 2 yemek kaşığı zeytinyağında yumuşatın. Mercimek, otlar ve suyu ekleyip 25 dakika pişirin.","Fırını 190°C'ye ısıtın. Somona kalan yağı sürüp 12-14 dakika pişirin.","Mercimeğin fazla suyunu süzüp sirke, tuz ve maydanozla tatlandırın.","Somonu mercimeğin üzerinde servis edin."]),
+ ["Soften the diced carrot and shallots in 2 tbsp olive oil. Add the lentils, herbs and water and simmer for 25 minutes.","Heat the oven to 190°C. Brush the salmon with the rest of the oil and bake for 12-14 minutes, until it flakes in the middle.","Drain any extra liquid from the lentils and dress with the vinegar, salt and parsley.","Serve the salmon on the lentils."],
+ ["Küp havuç ve arpacık soğanları 2 yemek kaşığı zeytinyağında yumuşatın. Mercimek, otlar ve suyu ekleyip 25 dakika pişirin.","Fırını 190°C'ye ısıtın. Somona kalan yağı sürüp ortası pul pul ayrılana kadar 12-14 dakika pişirin.","Mercimeğin fazla suyunu süzüp sirke, tuz ve maydanozla tatlandırın.","Somonu mercimeğin üzerinde servis edin."]),
 
 R("Bouillabaisse","fr-bouillabaisse","main","LD",6,30,50,"",
  ["Bouillabaisse (Marseille Fish Stew)","White fish and mussels in a broth of tomato, fennel, saffron and orange peel."],
@@ -72,12 +72,12 @@ R("Moules marinières","fr-moules-marinieres","main","LD",2,15,10,"",
  ["Scrub the mussels, pull off the beards and throw away any that stay open when tapped.","Soften the chopped shallots in the butter. Add the wine and thyme and boil for 2 minutes.","Add the mussels, cover and cook on high heat for 4-6 minutes, shaking the pan, until they open.","Throw away any closed ones, add the parsley and pepper and serve."],
  ["Midyeleri fırçalayıp sakallarını çekin; vurunca kapanmayanları atın.","Doğranmış arpacık soğanları tereyağında yumuşatın. Şarap ve kekiği ekleyip 2 dakika kaynatın.","Midyeleri ekleyin, kapağı kapalı yüksek ateşte tencereyi sallayarak açılana kadar 4-6 dakika pişirin.","Kapalı kalanları atın, maydanoz ve biberi ekleyip servis edin."]),
 
-R("Salade niçoise","fr-salade-nicoise","main","LD",4,20,12,"",
+R("Salade niçoise","fr-salade-nicoise","main","LD",4,20,18,"",
  ["Niçoise Salad","Tomatoes, green beans, egg, tuna, anchovies and black olives, dressed with olive oil."],
- ["Nice Salatası","Domates, taze fasulye, yumurta, ton balığı, hamsi ve siyah zeytin; zeytinyağıyla."],
- "tuna 200 g; egg 4 pc; tomato 4 pc raw; green-beans 200 g; cucumber 1 pc raw; spring-onion 2 pc raw; anchovy 40 g; olives 60 g; olive-oil 4 tbsp; vinegar 1 tbsp; basil 0.25 bunch",
- ["Boil the eggs for 10 minutes. Boil the green beans for 8 minutes. Cool both in cold water.","Quarter the tomatoes and eggs and slice the cucumber and spring onions.","Arrange on a plate with the drained tuna, anchovies and olives.","Dress with the olive oil, vinegar and torn basil."],
- ["Yumurtaları 10 dakika haşlayın. Taze fasulyeyi 8 dakika haşlayın. İkisini de soğuk suda soğutun.","Domates ve yumurtaları dörde bölün, salatalık ve taze soğanı dilimleyin.","Süzülmüş ton balığı, hamsi ve zeytinle tabağa dizin.","Zeytinyağı, sirke ve elle koparılmış fesleğenle tatlandırın."])
+ ["Nice Salatası","Domates, taze fasulye, yumurta, ton balığı, ançüez ve siyah zeytin; zeytinyağıyla."],
+ "tuna 200 g; egg 4 pc; tomato 4 pc raw; green-beans 200 g; cucumber 1 pc raw; spring-onion 2 pc raw; anchovy-fillets 40 g raw; olives 60 g; olive-oil 4 tbsp; vinegar 1 tbsp; basil 0.25 bunch",
+ ["Boil the eggs for 10 minutes. Boil the green beans for 8 minutes. Cool both in cold water.","Quarter the tomatoes and eggs and slice the cucumber and spring onions.","Arrange on a plate with the drained tuna, anchovy fillets and olives.","Dress with the olive oil, vinegar and torn basil."],
+ ["Yumurtaları 10 dakika haşlayın. Taze fasulyeyi 8 dakika haşlayın. İkisini de soğuk suda soğutun.","Domates ve yumurtaları dörde bölün, salatalık ve taze soğanı dilimleyin.","Süzülmüş ton balığı, ançüez ve zeytinle tabağa dizin.","Zeytinyağı, sirke ve elle koparılmış fesleğenle tatlandırın."])
 ];
 export const tags = {
  "fr-loup-fenouil":"baked,mild,light",

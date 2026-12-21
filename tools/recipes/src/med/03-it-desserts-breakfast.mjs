@@ -1,20 +1,21 @@
 import { R } from '../../lib.mjs';
 export default [
 
-R('Tiramisù','it-tiramisu','dessert','LD',8,30,0,'',
+R('Tiramisù','it-tiramisu','dessert','LD',8,30,10,'',
  ['Tiramisù','Coffee-soaked ladyfingers layered with mascarpone cream and dusted with cocoa. Made with cooked eggs.'],
  ['Tiramisu','Kahveye batırılmış kedi dili bisküviler mascarpone kremasıyla kat kat dizilir, kakao serpilir. Yumurtalar pişirilerek yapılır.'],
  'egg 3 pc; sugar 90 g; mascarpone 400 g; ladyfingers 250 g; espresso 300 ml; cocoa 2 tbsp',
- ['Whisk the egg yolks and sugar in a bowl over simmering water until thick and hot to the touch (about 70°C). Cool.','Beat in the mascarpone until smooth.','Dip the ladyfingers quickly in the coffee and layer them with the cream in a dish, two layers of each.','Chill for at least 6 hours and dust with cocoa before serving.'],
- ['Yumurta sarılarını şekerle kaynayan su üzerindeki bir kapta koyulaşıp ele sıcak gelene kadar (yaklaşık 70°C) çırpın. Soğutun.','Mascarponeyi ekleyip pürüzsüz olana kadar çırpın.','Bisküvileri kahveye hızla batırıp kremayla birlikte kaba ikişer kat dizin.','En az 6 saat soğutun, servisten önce kakao serpin.'],
- ['The yolks are heated so the cream contains no raw egg.','Sarılar ısıtıldığı için kremada çiğ yumurta yoktur.']),
+ ['Whisk the egg yolks and sugar in a bowl over simmering water until thick and at least 71°C on a thermometer. Cool.','Beat in the mascarpone until smooth.','Dip the ladyfingers quickly in the coffee and layer them with the cream in a dish, two layers of each.','Chill for at least 6 hours and dust with cocoa before serving.'],
+ ['Yumurta sarılarını şekerle kaynayan su üzerindeki bir kapta koyulaşıp termometrede en az 71°C olana kadar çırpın. Soğutun.','Mascarponeyi ekleyip pürüzsüz olana kadar çırpın.','Bisküvileri kahveye hızla batırıp kremayla birlikte kaba ikişer kat dizin.','En az 6 saat soğutun, servisten önce kakao serpin.'],
+ ["The yolks are heated so the cream contains no raw egg. Plan ahead: it chills for at least 6 hours before serving. This wait is not included in the prep and cook times.","Sarılar ısıtıldığı için kremada çiğ yumurta yoktur. Önceden planlayın: servisten önce en az 6 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir."]),
 
 R('Panna cotta allo yogurt','it-panna-cotta-yogurt','dessert','LD',4,10,5,'',
  ['Yogurt Panna Cotta with Berries','A light panna cotta made with yogurt instead of cream, set with gelatine and served with blueberries.'],
  ['Yoğurtlu Panna Cotta','Krema yerine yoğurtla yapılan, jelatinle donan hafif panna cotta; yaban mersiniyle.'],
  'yogurt 400 g; milk 150 ml; sugar 50 g; gelatin 3 pc; vanilla 1 tsp; blueberries 120 g',
  ['Soak the gelatine in cold water for 5 minutes.','Warm the milk with the sugar until it dissolves, then stir in the squeezed gelatine until melted.','Whisk the warm milk into the yogurt with the vanilla and pour into 4 glasses.','Chill for 4 hours and top with blueberries.'],
- ['Jelatini soğuk suda 5 dakika bekletin.','Sütü şekerle şeker eriyene kadar ısıtın, sıkılmış jelatini ekleyip eritin.','Ilık sütü vanilyayla yoğurda çırparak ekleyin ve 4 bardağa paylaştırın.','4 saat soğutup yaban mersiniyle servis edin.']),
+ ['Jelatini soğuk suda 5 dakika bekletin.','Sütü şekerle şeker eriyene kadar ısıtın, sıkılmış jelatini ekleyip eritin.','Ilık sütü vanilyayla yoğurda çırparak ekleyin ve 4 bardağa paylaştırın.','4 saat soğutup yaban mersiniyle servis edin.'],
+ ["Plan ahead: it chills for 4 hours before serving. This wait is not included in the prep and cook times.","Önceden planlayın: servisten önce 4 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir."]),
 
 R('Macedonia di frutta','it-macedonia','dessert','BLD',4,15,0,'',
  ['Macedonia (Italian Fruit Salad)','Strawberries, blueberries, kiwi and a little apple with lemon and mint. Low-sugar fruit only, no added sugar.'],
@@ -49,7 +50,8 @@ R('Granita al limone','it-granita-limone','dessert','LD',4,10,0,'',
  ['Limonlu Granita','Şeker yerine stevia ile tatlanan limon suyundan yapılan, kazınarak buz kristallerine dönüşen Sicilya buzlu tatlısı.'],
  'lemon 4 pc; stevia - taste; water 500 ml',
  ['Stir stevia into the water to taste (about as sweet as 150 g sugar).','Add the lemon juice and some grated zest.','Pour into a shallow tray and freeze, scraping with a fork every 30 minutes for about 3 hours, until flaky. Without sugar it freezes harder, so scrape more often.'],
- ['Suya tadına göre stevia karıştırın (yaklaşık 150 g şeker tatlılığında).','Limon suyunu ve biraz rendelenmiş kabuğu ekleyin.','Sığ bir kaba döküp dondurun; yaklaşık 3 saat boyunca her 30 dakikada bir çatalla kazıyarak pul pul kristal haline getirin. Şekersiz olduğu için daha sert donar; daha sık kazıyın.']),
+ ['Suya tadına göre stevia karıştırın (yaklaşık 150 g şeker tatlılığında).','Limon suyunu ve biraz rendelenmiş kabuğu ekleyin.','Sığ bir kaba döküp dondurun; yaklaşık 3 saat boyunca her 30 dakikada bir çatalla kazıyarak pul pul kristal haline getirin. Şekersiz olduğu için daha sert donar; daha sık kazıyın.'],
+ ["Plan ahead: it freezes for about 3 hours, with a scrape every 30 minutes. This wait is not included in the prep and cook times.","Önceden planlayın: yaklaşık 3 saat donar, 30 dakikada bir kazınır. Bu bekleme hazırlık ve pişirme süresine dahil değildir."]),
 
 R('Pere cotte','it-pere-cotte','dessert','LD',4,10,25,'',
  ['Poached Pears with Lemon','Whole pears poached gently in water with lemon peel, served cool. No wine and no added sugar.'],

@@ -41,6 +41,7 @@ condition so that the cuisine stays recognisable. All recipes stay drafts until 
 | Instead of | Use | For | Notes |
 |---|---|---|---|
 | salt, olives, capers, cured meat | lemon, sumac, herbs, garlic (not GI), toasted seeds | heart | |
+| Dijon or other prepared mustard | pure mustard powder, ingredient `mustard-powder`: 1 tsp powder for 1 tbsp prepared, mixed with the vinegar or lemon juice of the recipe and left 10 minutes | heart; not GI (mustard is a spice) | Checked: prepared mustard has about 55 mg sodium per tsp ([University of Iowa Health Care](https://uihc.org/educational-resources/sodium-salt-kidney-stones), which also suggests dry mustard as a salt-free flavouring); the ratio is from [University of Nebraska-Lincoln](https://food.unl.edu/ingredient-substitutions), given for cooked mixtures. **Unverified:** the ratio in cold dressings, the 10 minute rest, and an exact sodium figure for the powder. Choose a pack with no added salt or wheat flour. |
 | salt | **not** potassium salt substitutes | heart | Risk of high potassium with kidney disease, heart failure, ACE inhibitors, ARBs or potassium-sparing diuretics. Never suggest them in the app. |
 
 ## Protein

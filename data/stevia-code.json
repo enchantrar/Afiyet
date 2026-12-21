@@ -257,6 +257,31 @@
         "chemo"
       ],
       "note": "User decision 2026-12-19: fresh ginger passes GI; ground or dried ginger stays a spice and is blocked. Trials show some benefit for acute chemotherapy nausea."
+    },
+    {
+      "id": "mustard-powder-for-mustard",
+      "replaces": [
+        "mustard"
+      ],
+      "use": "mustard-powder",
+      "ratio": "1 tsp powder for 1 tbsp prepared mustard, mixed with the vinegar or lemon juice of the recipe",
+      "worksIn": [
+        "vinaigrette",
+        "yogurt dressing",
+        "egg filling",
+        "cooked sauce"
+      ],
+      "notFor": [
+        "a dish where mustard is the coating or main flavour"
+      ],
+      "unlocks": [
+        "heart"
+      ],
+      "note": "Prepared mustard is salted (about 55 mg sodium per tsp). Mustard is a spice, so not for GI/chemo. Use a pack with no added salt or wheat flour. Unverified: the ratio in cold dressings (the source gives it for cooked mixtures), the 10 minute rest, and an exact sodium figure for the powder.",
+      "sources": [
+        "https://uihc.org/educational-resources/sodium-salt-kidney-stones",
+        "https://food.unl.edu/ingredient-substitutions"
+      ]
     }
   ]
 }

@@ -60,16 +60,17 @@ USB through the hub/MacBook cable, so they install the APK file by sending it to
 - **Counts that fit** (total; breakfast S/M/D; lunch-dinner S/M/D), including older drafts:
   Turkish 158: GI 44 (5/5/8, 11/16/13), hypo 113, diabetes 107, heart 95, gout 98, Hashimoto 113, vegan 77.
   Mediterranean 110: GI 21 (2/3/3, 5/6/7), hypo 75, diabetes 69, heart 62, gout 71, Hashimoto 76, vegan 52.
-  French 118: GI 37 (3/3/4, 10/13/10), hypo 95, diabetes 91, heart 82, gout 85, TB 111, Hashimoto 88, iodine goiter 118, vegan 48 (4/4/4, 24/9/10).
+  French 118: GI 37 (3/3/4, 10/13/10), hypo 95, diabetes 91, heart 82, gout 85, TB 109, Hashimoto 88, iodine goiter 118, vegan 48 (4/4/4, 24/9/10).
 - French now builds a full menu for every single diet at every meal, GI included (before: no GI dessert).
 - **Gaps:** French GI 37 and vegan 48 are under 50, and GI + vegan has no breakfast main. Mediterranean GI breakfast starters = 2
   (target 3 or more per slot). Honest counts per the user's decision: don't pad with inauthentic dishes.
-- **Open for the engine:** GI has no rule for undercooked egg, meat or fish (`forbidRaw` covers vegetables only), and `gelatin` has no
-  tag, so it passes Vegetarian and Vegan. `fr-asperges-oeuf` and `med-asparagus-egg` use soft eggs without the `raw` flag, so they
-  show in GI and TB menus.
+- **Open for the engine:** GI has no rule for undercooked egg, meat or fish (`forbidRaw` covers vegetables only).
 - **User review:** Turkish and Mediterranean samples reviewed, notes applied. **French sample waits for the user** (not published yet):
   fr-boeuf-bourguignon, fr-celeri-remoulade, fr-galette-champignons, fr-blanquette-agneau, fr-blanc-manger, fr-gateau-yaourt-amandes.
 - **Next, after the French review:** Mexican, Indian, Asian, African, Americas, Eurasian (~100 each; natural fits first, then Stevia-code adaptations).
+- **Safety and data pass (2026-12-21):** soft eggs, unclear egg, fish and beef steps fixed or flagged `raw`; cook times corrected in 22
+  recipes; soaking, chilling and rising of 1 hour or more is stated in the recipe notes ("Plan ahead").
+  The checker still warns about those waits because there is no separate `wait` field. Unsalted mustard powder is now in the Stevia code.
 
 ### Recipe decisions (user, 2026-12-19)
 - Italian lives under Mediterranean. Honest counts for strict diets. Each cuisine gets a 6-recipe review sample before the next.

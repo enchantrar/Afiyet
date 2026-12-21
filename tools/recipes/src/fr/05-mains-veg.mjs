@@ -15,7 +15,7 @@ R("Tian provençal au riz","fr-tian-riz","main","LD",4,20,60,"",
  ["Heat the oven to 180°C. Peel the tomatoes and aubergines. Boil the rice for 5 minutes and drain.","Spread the rice in an oiled dish with the hot water, 1 tbsp olive oil and salt.","Slice the vegetables thinly and overlap them in rows on the rice. Add the thyme and the rest of the oil.","Cover with foil and bake for 40 minutes, then uncovered for 15-20 minutes until very soft. Finish with basil."],
  ["Fırını 180°C'ye ısıtın. Domates ve patlıcanları soyun. Pirinci 5 dakika haşlayıp süzün.","Pirinci yağlanmış kaba sıcak su, 1 yemek kaşığı zeytinyağı ve tuzla yayın.","Sebzeleri ince dilimleyip pirincin üzerine sıra sıra, üst üste binecek şekilde dizin. Kekik ve kalan yağı ekleyin.","Folyoyla kapatıp 40 dakika, sonra açık olarak 15-20 dakika, iyice yumuşayana kadar pişirin. Fesleğenle bitirin."]),
 
-R("Petits farcis aux champignons et au riz","fr-petits-farcis-champignons","main","LD",4,25,50,"",
+R("Petits farcis aux champignons et au riz","fr-petits-farcis-champignons","main","LD",4,25,60,"",
  ["Stuffed Vegetables with Mushrooms & Rice","Meatless petits farcis: zucchini and tomatoes filled with mushrooms, basmati rice, almonds and herbs."],
  ["Mantarlı Pirinçli Sebze Dolması (Petits Farcis)","Etsiz petits farcis: mantar, basmati, badem ve otlarla doldurulan kabak ve domatesler."],
  "zucchini 4 pc; tomato 4 pc; mushroom 300 g; basmati-rice 120 g; almond-flour 40 g; olive-oil 4 tbsp; basil 0.25 bunch; parsley 0.25 bunch; thyme 0.5 tsp; salt - taste",
@@ -34,7 +34,8 @@ R("Mojettes à la tomate","fr-mojettes-tomate","main","LD",4,10,100,"",
  ["Vendée Usulü Domatesli Kuru Fasulye","Atlantik kıyısından; sarımsak, kekik ve domatesle ağır ağır pişen kuru fasulye."],
  "white-beans 400 g; tomato 5 pc; onion 1 pc; carrot 1 pc; garlic 4 clove; olive-oil 4 tbsp; thyme 1 tsp; bay-leaf 1 pc; water 1500 ml; parsley 2 tbsp; salt - taste",
  ["Soak the beans overnight and drain. Cover with the fresh water, add the bay leaf and simmer for 60 minutes.","Soften the chopped onion, carrot and garlic in the olive oil. Add the chopped tomatoes and thyme and cook for 10 minutes.","Add the beans with enough of their liquid to cover and simmer for 30 minutes until creamy.","Season and serve with parsley."],
- ["Fasulyeyi bir gece ıslatıp süzün. Taze suyla kaplayıp defneyle 60 dakika pişirin.","Doğranmış soğan, havuç ve sarımsağı zeytinyağında yumuşatın. Doğranmış domates ve kekiği ekleyip 10 dakika pişirin.","Fasulyeyi üzerini örtecek kadar suyuyla ekleyip 30 dakika, iyice yumuşayana kadar pişirin.","Tuzlayıp maydanozla servis edin."]),
+ ["Fasulyeyi bir gece ıslatıp süzün. Taze suyla kaplayıp defneyle 60 dakika pişirin.","Doğranmış soğan, havuç ve sarımsağı zeytinyağında yumuşatın. Doğranmış domates ve kekiği ekleyip 10 dakika pişirin.","Fasulyeyi üzerini örtecek kadar suyuyla ekleyip 30 dakika, iyice yumuşayana kadar pişirin.","Tuzlayıp maydanozla servis edin."],
+ ["Plan ahead: the dried beans soak overnight. This wait is not included in the prep and cook times.","Önceden planlayın: kuru baklagil bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."]),
 
 R("Pois chiches à la provençale","fr-pois-chiches-provencale","main","LD",4,10,30,"",
  ["Provençal Chickpeas with Fennel & Tomato","Chickpeas simmered with fennel, tomato, garlic and rosemary."],
@@ -88,9 +89,10 @@ R("Flan de courgettes","fr-flan-courgettes","main","LD",4,15,45,"",
 R("Galette complète","fr-galette-complete","main","LD",4,15,25,"",
  ["Breton Buckwheat Galette with Ham, Egg & Cheese","A buckwheat pancake folded over ham, Gruyère and an egg."],
  ["Jambonlu Yumurtalı Karabuğday Krebi","Jambon, gravyer ve yumurta üzerine katlanan Breton karabuğday krebi."],
- "buckwheat-flour 200 g; water 450 ml; egg 4 pc; ham 160 g; gruyere 120 g; butter 30 g; salt - taste",
- ["Whisk the buckwheat flour, water and a pinch of salt and rest for 1 hour.","Cook 4 thin galettes in a hot buttered pan, about 2 minutes on the first side, then turn.","Break an egg onto each galette and add the ham and cheese.","Cook until the white is firm, fold in the edges and serve."],
- ["Karabuğday ununu, suyu ve bir tutam tuzu çırpıp 1 saat dinlendirin.","Yağlanmış sıcak tavada 4 ince krep pişirin; ilk yüz yaklaşık 2 dakika, sonra çevirin.","Her krebin üzerine bir yumurta kırıp jambon ve peynir ekleyin.","Yumurta beyazı pişene kadar tutun, kenarlarını katlayıp servis edin."])
+ "buckwheat-flour 200 g; water 450 ml; egg 4 pc raw; ham 160 g; gruyere 120 g; butter 30 g; salt - taste",
+ ["Whisk the buckwheat flour, water and a pinch of salt and rest for 1 hour.","Cook 4 thin galettes in a hot buttered pan, about 2 minutes on the first side, then turn.","Break an egg onto each galette and add the ham and cheese.","Cook until the white is firm (the yolk stays soft; cook until firm for children, pregnancy or a weak immune system), fold in the edges and serve."],
+ ["Karabuğday ununu, suyu ve bir tutam tuzu çırpıp 1 saat dinlendirin.","Yağlanmış sıcak tavada 4 ince krep pişirin; ilk yüz yaklaşık 2 dakika, sonra çevirin.","Her krebin üzerine bir yumurta kırıp jambon ve peynir ekleyin.","Yumurta beyazı pişene kadar tutun (sarısı yumuşak kalır; çocuklar, hamileler ve bağışıklığı zayıf olanlar için sarısını da pişirin), kenarlarını katlayıp servis edin."],
+ ["Plan ahead: the batter rests for 1 hour. This wait is not included in the prep and cook times.","Önceden planlayın: krep hamuru 1 saat dinlenir. Bu bekleme hazırlık ve pişirme süresine dahil değildir."])
 ];
 export const tags = {
  "fr-ratatouille":"stew,warm,herby,comfort",

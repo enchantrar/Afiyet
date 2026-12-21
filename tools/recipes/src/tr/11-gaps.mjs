@@ -52,12 +52,13 @@ r('tr-patates-kavurmasi','main','B',2,10,20,'',
  ['Dice the potatoes small and chop the onion and pepper.','Cook the potatoes in the olive oil, covered, on medium heat for 12 minutes, stirring now and then.','Uncover, add the onion and pepper and cook 6-8 minutes more, until golden.','Season with salt and pepper flakes and scatter with parsley.'],
  ['Patatesleri küçük küp, soğan ve biberi ince doğrayın.','Patatesleri zeytinyağında kapağı kapalı orta ateşte ara ara karıştırarak 12 dakika pişirin.','Kapağı açın, soğan ve biberi ekleyip altın rengi olana kadar 6-8 dakika daha pişirin.','Tuz ve pul biberle tatlandırıp maydanoz serpin.']),
 
-r('tr-sicak-nohut','main','B',2,5,10,'',
+r('tr-sicak-nohut','main','B',2,5,70,'',
  ['Warm Chickpeas with Tomato & Cumin','Cooked chickpeas warmed in tomato, olive oil and cumin, a hearty street-style breakfast.'],
  ['Kimyonlu Sıcak Nohut','Domates, zeytinyağı ve kimyonla ısıtılan haşlanmış nohut; doyurucu, sokak usulü kahvaltılık.'],
  'chickpeas 150 g; tomato 2 pc; olive-oil 1 tbsp; cumin 0.5 tsp; pul-biber 0.5 tsp; parsley 0.25 bunch; salt - taste',
  ['Soak the chickpeas overnight and simmer for about 60 minutes until tender (or cook a batch ahead). Drain.','Cook the grated tomato in the olive oil with the cumin for 4 minutes.','Add the chickpeas and a splash of water and warm through for 5 minutes.','Season with salt and pepper flakes and top with parsley.'],
- ['Nohudu bir gece ıslatıp yaklaşık 60 dakika yumuşayana kadar haşlayın (veya önceden toplu haşlayın). Süzün.','Rendelenmiş domatesi kimyonla zeytinyağında 4 dakika pişirin.','Nohut ve biraz suyu ekleyip 5 dakika ısıtın.','Tuz ve pul biberle tatlandırıp maydanoz serpin.']),
+ ['Nohudu bir gece ıslatıp yaklaşık 60 dakika yumuşayana kadar haşlayın (veya önceden toplu haşlayın). Süzün.','Rendelenmiş domatesi kimyonla zeytinyağında 4 dakika pişirin.','Nohut ve biraz suyu ekleyip 5 dakika ısıtın.','Tuz ve pul biberle tatlandırıp maydanoz serpin.'],
+ ["Plan ahead: the dried chickpeas soak overnight. This wait is not included in the prep and cook times.","Önceden planlayın: kuru nohut bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."]),
 
 /* ---- Sugar-free desserts ---- */
 r('tr-cilekli-suzme-yogurt','dessert','BLD',2,5,0,'',

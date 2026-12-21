@@ -9,18 +9,18 @@
     "lunch",
     "dinner"
    ],
-   "nativeName": "Asperges et œuf mollet",
+   "nativeName": "Asperges et œuf dur",
    "name": {
-    "en": "Steamed Asparagus with Soft Egg",
-    "tr": "Rafadan Yumurtalı Buharda Kuşkonmaz"
+    "en": "Steamed Asparagus with Boiled Egg",
+    "tr": "Haşlanmış Yumurtalı Buharda Kuşkonmaz"
    },
    "desc": {
-    "en": "Steamed asparagus with a soft-boiled egg and a little olive oil, as served in French bistros.",
-    "tr": "Buharda pişmiş kuşkonmaz, rafadan yumurta ve biraz zeytinyağı, Fransız bistrolarındaki gibi."
+    "en": "Steamed asparagus with a firm boiled egg and a little olive oil, as served in French bistros.",
+    "tr": "Buharda pişmiş kuşkonmaz, katı haşlanmış yumurta ve biraz zeytinyağı, Fransız bistrolarındaki gibi."
    },
    "serves": 2,
    "prep": 5,
-   "cook": 10,
+   "cook": 12,
    "traits": [],
    "tags": [
     "steamed",
@@ -58,13 +58,13 @@
    "steps": {
     "en": [
      "Snap off the woody ends and steam the asparagus for 6-8 minutes until very tender.",
-     "Meanwhile, lower the eggs into simmering water, cook for 7 minutes, cool briefly and peel.",
+     "Meanwhile, lower the eggs into simmering water, cook for 10-12 minutes until the yolks are firm, then cool and peel.",
      "Lay the asparagus on plates and halve the eggs on top.",
      "Drizzle with olive oil and finish with parsley and salt."
     ],
     "tr": [
      "Kuşkonmazların sert uçlarını kırıp 6-8 dakika buharda iyice yumuşatın.",
-     "Bu sırada yumurtaları hafif kaynayan suya bırakıp 7 dakika haşlayın, kısa süre soğutup soyun.",
+     "Bu sırada yumurtaları hafif kaynayan suya bırakın, sarıları katılaşana kadar 10-12 dakika haşlayın, soğutup soyun.",
      "Kuşkonmazları tabaklara dizin, yumurtaları ikiye bölüp üzerine koyun.",
      "Zeytinyağı gezdirip maydanoz ve tuzla tamamlayın."
     ]

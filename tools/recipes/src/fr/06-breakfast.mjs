@@ -34,7 +34,8 @@ R("Pain complet maison","fr-pain-complet","starter","B",10,20,40,"",
  ["Cevizli Tam Buğday Köy Ekmeği","Sabah kızartması için cevizli, sade tam buğday ekmeği."],
  "whole-wheat-flour 500 g; yeast 7 g; water 360 ml; olive-oil 1 tbsp; walnut 60 g; salt 1 tsp",
  ["Mix the flour, yeast, salt, water and olive oil and knead for 8-10 minutes.","Work in the chopped walnuts, cover and leave to rise for 1.5 hours.","Shape into a loaf, rest for 45 minutes and slash the top.","Bake at 220°C for 35-40 minutes, until the base sounds hollow. Cool before slicing."],
- ["Unu, mayayı, tuzu, suyu ve zeytinyağını karıştırıp 8-10 dakika yoğurun.","Kıyılmış cevizi yedirin, üzerini örtüp 1,5 saat mayalandırın.","Şekil verip 45 dakika dinlendirin, üstünü çizin.","220°C'de 35-40 dakika, tabanına vurunca tok ses çıkana kadar pişirin. Dilimlemeden soğutun."]),
+ ["Unu, mayayı, tuzu, suyu ve zeytinyağını karıştırıp 8-10 dakika yoğurun.","Kıyılmış cevizi yedirin, üzerini örtüp 1,5 saat mayalandırın.","Şekil verip 45 dakika dinlendirin, üstünü çizin.","220°C'de 35-40 dakika, tabanına vurunca tok ses çıkana kadar pişirin. Dilimlemeden soğutun."],
+ ["Plan ahead: the dough rises for 2 hours 15 minutes in total. This wait is not included in the prep and cook times.","Önceden planlayın: hamur toplam 2 saat 15 dakika mayalanır. Bu bekleme hazırlık ve pişirme süresine dahil değildir."]),
 
 R("Omelette aux fines herbes","fr-omelette-fines-herbes","main","BLD",2,5,8,"",
  ["Herb Omelette","A plain folded omelette with parsley, chervil and tarragon, cooked in olive oil until set."],
@@ -76,14 +77,16 @@ R("Galettes de sarrasin aux champignons","fr-galette-champignons","main","BLD",4
  ["Mantarlı Ispanaklı Karabuğday Krebi","Yalnızca un, su ve tuzla yapılan Breton karabuğday krepleri; mantar ve ıspanak dolgulu."],
  "buckwheat-flour 200 g; water 450 ml; mushroom 400 g; spinach 200 g; shallot 2 pc; garlic 1 clove; olive-oil 3 tbsp; thyme 0.5 tsp; salt - taste",
  ["Whisk the buckwheat flour, water and a pinch of salt and rest for at least 1 hour.","Cook the sliced mushrooms, shallots and garlic with the thyme in 2 tbsp olive oil for 10 minutes. Add the spinach until wilted and season.","Cook 4 thin galettes in a hot pan brushed with the rest of the oil, 2 minutes on each side.","Fill with the vegetables, fold and serve."],
- ["Karabuğday ununu, suyu ve bir tutam tuzu çırpıp en az 1 saat dinlendirin.","Dilimlenmiş mantar, arpacık soğan ve sarımsağı kekikle 2 yemek kaşığı zeytinyağında 10 dakika pişirin. Ispanağı ekleyip öldürün, tuzlayın.","Kalan yağla silinmiş sıcak tavada 4 ince krep yapın, her yüzü 2 dakika.","Sebzeyle doldurup katlayın ve servis edin."]),
+ ["Karabuğday ununu, suyu ve bir tutam tuzu çırpıp en az 1 saat dinlendirin.","Dilimlenmiş mantar, arpacık soğan ve sarımsağı kekikle 2 yemek kaşığı zeytinyağında 10 dakika pişirin. Ispanağı ekleyip öldürün, tuzlayın.","Kalan yağla silinmiş sıcak tavada 4 ince krep yapın, her yüzü 2 dakika.","Sebzeyle doldurup katlayın ve servis edin."],
+ ["Plan ahead: the batter rests for 1 hour. This wait is not included in the prep and cook times.","Önceden planlayın: krep hamuru 1 saat dinlenir. Bu bekleme hazırlık ve pişirme süresine dahil değildir."]),
 
 R("Socca","fr-socca","main","BL",4,10,15,"",
  ["Socca (Chickpea Pancake from Nice)","A thin chickpea flour pancake baked very hot. In Nice it is a morning market snack; here it comes with tomatoes."],
  ["Socca (Nice Usulü Nohut Krebi)","Çok sıcak fırında pişen ince nohut unu krebi. Nice'te sabah pazarında yenir; burada domatesle."],
  "chickpea-flour 250 g; water 500 ml; olive-oil 4 tbsp; tomato 3 pc raw; black-pepper 1 pinch; salt - taste",
  ["Whisk the chickpea flour, water, 2 tbsp olive oil and salt. Rest for at least 1 hour.","Heat the oven to 240°C with a large pan or tray inside. Pour the rest of the oil into the hot pan.","Pour in the batter in a thin layer and bake for 12-15 minutes until the edges are brown.","Sprinkle with pepper, cut and serve with sliced tomatoes."],
- ["Nohut ununu, suyu, 2 yemek kaşığı zeytinyağını ve tuzu çırpın. En az 1 saat dinlendirin.","Fırını içinde geniş bir tava veya tepsiyle 240°C'ye ısıtın. Kalan yağı sıcak tavaya dökün.","Harcı ince bir tabaka halinde döküp kenarları kızarana kadar 12-15 dakika pişirin.","Karabiber serpin, kesip dilimlenmiş domatesle servis edin."]),
+ ["Nohut ununu, suyu, 2 yemek kaşığı zeytinyağını ve tuzu çırpın. En az 1 saat dinlendirin.","Fırını içinde geniş bir tava veya tepsiyle 240°C'ye ısıtın. Kalan yağı sıcak tavaya dökün.","Harcı ince bir tabaka halinde döküp kenarları kızarana kadar 12-15 dakika pişirin.","Karabiber serpin, kesip dilimlenmiş domatesle servis edin."],
+ ["Plan ahead: the batter rests for 1 hour. This wait is not included in the prep and cook times.","Önceden planlayın: krep hamuru 1 saat dinlenir. Bu bekleme hazırlık ve pişirme süresine dahil değildir."]),
 
 R("Tartines à la purée d'amandes et aux fraises","fr-tartine-amande","main","B",2,5,3,"",
  ["Toast with Almond Purée & Strawberries","Sourdough toast spread with pure almond purée and topped with sliced strawberries in place of jam."],
@@ -111,7 +114,8 @@ R("Crêpes de sarrasin aux pommes","fr-crepes-sarrasin-pommes","dessert","BLD",4
  ["Elmalı Karabuğday Krebi","Vanilyayla pişen elma dolgulu ince karabuğday krepleri. Şeker ve yumurta yok."],
  "buckwheat-flour 150 g; water 350 ml; apple 4 pc; lemon 0.5 pc; vanilla 1 tsp; olive-oil 2 tbsp; salt 1 pinch",
  ["Whisk the buckwheat flour, water and salt and rest for 1 hour.","Peel and slice the apples. Cook with the lemon juice, vanilla and 3 tbsp water, covered, for 10-12 minutes until soft.","Cook 4 thin crêpes in a pan brushed with olive oil, 2 minutes on each side.","Fill with the warm apples and fold."],
- ["Karabuğday ununu, suyu ve tuzu çırpıp 1 saat dinlendirin.","Elmaları soyup dilimleyin. Limon suyu, vanilya ve 3 yemek kaşığı suyla kapağı kapalı 10-12 dakika yumuşayana kadar pişirin.","Zeytinyağı sürülmüş tavada 4 ince krep yapın, her yüzü 2 dakika.","Ilık elmayla doldurup katlayın."]),
+ ["Karabuğday ununu, suyu ve tuzu çırpıp 1 saat dinlendirin.","Elmaları soyup dilimleyin. Limon suyu, vanilya ve 3 yemek kaşığı suyla kapağı kapalı 10-12 dakika yumuşayana kadar pişirin.","Zeytinyağı sürülmüş tavada 4 ince krep yapın, her yüzü 2 dakika.","Ilık elmayla doldurup katlayın."],
+ ["Plan ahead: the batter rests for 1 hour. This wait is not included in the prep and cook times.","Önceden planlayın: krep hamuru 1 saat dinlenir. Bu bekleme hazırlık ve pişirme süresine dahil değildir."]),
 
 R("Crêpes au sucre","fr-crepes-sucre","dessert","BLD",4,10,25,"",
  ["Crêpes with Sugar & Lemon","Thin wheat crêpes eaten with a little sugar and lemon."],
@@ -132,7 +136,8 @@ R("Madeleines","fr-madeleines","dessert","BLD",8,15,12,"",
  ["Madlen","Tereyağı ve limon kabuğuyla, deniz kabuğu biçiminde küçük kekler."],
  "flour 150 g; butter 125 g; sugar 120 g; egg 3 pc; lemon 1 pc; baking-powder 1 tsp",
  ["Melt the butter and let it cool.","Whisk the eggs and sugar until pale. Add the flour, baking powder, lemon zest and butter. Chill for 2 hours.","Heat the oven to 220°C and fill the buttered moulds three-quarters full.","Bake for 5 minutes, lower to 180°C and bake for 5-6 minutes more."],
- ["Tereyağını eritip soğutun.","Yumurta ve şekeri ağarana kadar çırpın. Un, kabartma tozu, limon kabuğu ve tereyağını ekleyin. 2 saat soğutun.","Fırını 220°C'ye ısıtıp yağlanmış kalıpların dörtte üçünü doldurun.","5 dakika pişirin, 180°C'ye düşürüp 5-6 dakika daha pişirin."])
+ ["Tereyağını eritip soğutun.","Yumurta ve şekeri ağarana kadar çırpın. Un, kabartma tozu, limon kabuğu ve tereyağını ekleyin. 2 saat soğutun.","Fırını 220°C'ye ısıtıp yağlanmış kalıpların dörtte üçünü doldurun.","5 dakika pişirin, 180°C'ye düşürüp 5-6 dakika daha pişirin."],
+ ["Plan ahead: the batter chills for 2 hours. This wait is not included in the prep and cook times.","Önceden planlayın: kek hamuru 2 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir."])
 ];
 export const tags = {
  "fr-compote-pommes-poires":"fruity,soft,mild,sweet",

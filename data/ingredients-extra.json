@@ -182,5 +182,6 @@
   "puff-pastry": {"en": "all-butter puff pastry", "tr": "tereyağlı milföy hamuru", "tags": ["grain", "gluten", "refined-carb", "dairy", "fullfat-dairy", "sat-fat"]},
   "almond-drink": {"en": "unsweetened almond drink", "tr": "şekersiz badem içeceği", "tags": ["nut"]},
   "almond-puree": {"en": "smooth almond purée (100% almonds)", "tr": "badem ezmesi (%100 badem)", "tags": ["nut"]},
-  "agar": {"en": "agar powder", "tr": "agar tozu", "tags": ["seaweed"]}
+  "agar": {"en": "agar powder", "tr": "agar tozu", "tags": ["seaweed"]},
+  "anchovy-fillets": {"en": "salted anchovy fillets in oil (jar or tin), drained", "tr": "yağda ançüez filetosu (tuzlu), süzülmüş", "tags": ["fish-oily", "purine-fish", "high-sodium"]}
 }

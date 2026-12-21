@@ -1,19 +1,21 @@
 import { R } from '../../lib.mjs';
 export default [
 
-R('Minestrone','it-minestrone','starter','LD',6,20,45,'',
+R('Minestrone','it-minestrone','starter','LD',6,20,95,'',
  ['Minestrone','A thick Italian vegetable soup with beans, celery, carrot, zucchini and tomato, finished with olive oil.'],
  ['Minestrone Çorbası','Fasulye, sap kereviz, havuç, kabak ve domatesle koyu İtalyan sebze çorbası, zeytinyağıyla.'],
  'onion 1 pc; carrot 2 pc; celery 2 pc; zucchini 1 pc; green-beans 100 g; canned-tomato 400 g; white-beans 150 g; olive-oil 3 tbsp; water 1500 ml; basil 0.25 bunch; salt - taste',
  ['Soak the beans overnight and simmer for 60 minutes until tender, or use ready-cooked beans.','Soften the chopped onion, carrot and celery in the olive oil for 8 minutes.','Add the tomatoes, water, diced zucchini and green beans and simmer 25 minutes. Add the beans for the last 10 minutes.','Season with salt and serve with torn basil and a drizzle of olive oil.'],
- ['Fasulyeyi bir gece ıslatıp 60 dakika yumuşayana kadar haşlayın veya haşlanmış fasulye kullanın.','Doğranmış soğan, havuç ve sap kerevizi zeytinyağında 8 dakika yumuşatın.','Domates, su, küp kabak ve taze fasulyeyi ekleyip 25 dakika pişirin. Fasulyeyi son 10 dakikada ekleyin.','Tuzunu ayarlayıp elle koparılmış fesleğen ve zeytinyağıyla servis edin.']),
+ ['Fasulyeyi bir gece ıslatıp 60 dakika yumuşayana kadar haşlayın veya haşlanmış fasulye kullanın.','Doğranmış soğan, havuç ve sap kerevizi zeytinyağında 8 dakika yumuşatın.','Domates, su, küp kabak ve taze fasulyeyi ekleyip 25 dakika pişirin. Fasulyeyi son 10 dakikada ekleyin.','Tuzunu ayarlayıp elle koparılmış fesleğen ve zeytinyağıyla servis edin.'],
+ ["Plan ahead: dried beans soak overnight and need 60 minutes of the cook time. The soaking is not included in the prep and cook times. With ready-cooked beans, the soup takes about 35 minutes.","Önceden planlayın: kuru fasulye bir gece suda bekler ve pişirme süresinin 60 dakikasını alır. Islatma, hazırlık ve pişirme süresine dahil değildir. Haşlanmış fasulyeyle çorba yaklaşık 35 dakikada pişer."]),
 
-R('Pasta e ceci','it-pasta-e-ceci','starter','LD',4,10,30,'',
+R('Pasta e ceci','it-pasta-e-ceci','starter','LD',4,10,80,'',
  ['Pasta e Ceci','Roman chickpea and pasta soup with rosemary and garlic, half blended until creamy.'],
  ['Nohutlu Makarna Çorbası (Pasta e Ceci)','Biberiye ve sarımsaklı Roma usulü nohut-makarna çorbası; yarısı kremamsı olana kadar çekilir.'],
  'chickpeas 200 g; garlic 2 clove; rosemary 1 tsp; canned-tomato 200 g; olive-oil 3 tbsp; pasta 150 g; water 1200 ml; salt - taste',
  ['Soak the chickpeas overnight and simmer for about 60 minutes until soft. Keep the cooking water.','Warm the garlic and rosemary in the olive oil, add the tomatoes and cook 5 minutes.','Add the chickpeas and 1 litre of cooking water, then blend half of the soup and return it.','Add the pasta and cook until tender, adding water if needed. Season and finish with olive oil.'],
- ['Nohudu bir gece ıslatıp yaklaşık 60 dakika yumuşayana kadar haşlayın. Haşlama suyunu saklayın.','Sarımsak ve biberiyeyi zeytinyağında ısıtın, domatesi ekleyip 5 dakika pişirin.','Nohut ve 1 litre haşlama suyunu ekleyin; çorbanın yarısını blenderdan geçirip geri koyun.','Makarnayı ekleyip yumuşayana kadar pişirin, gerekirse su ekleyin. Tuzlayıp zeytinyağıyla bitirin.']),
+ ['Nohudu bir gece ıslatıp yaklaşık 60 dakika yumuşayana kadar haşlayın. Haşlama suyunu saklayın.','Sarımsak ve biberiyeyi zeytinyağında ısıtın, domatesi ekleyip 5 dakika pişirin.','Nohut ve 1 litre haşlama suyunu ekleyin; çorbanın yarısını blenderdan geçirip geri koyun.','Makarnayı ekleyip yumuşayana kadar pişirin, gerekirse su ekleyin. Tuzlayıp zeytinyağıyla bitirin.'],
+ ["Plan ahead: the dried chickpeas soak overnight. This wait is not included in the prep and cook times.","Önceden planlayın: kuru nohut bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."]),
 
 R('Zuppa di lenticchie','it-zuppa-di-lenticchie','starter','LD',4,10,40,'',
  ['Umbrian Lentil Soup','Small brown lentils simmered with carrot, celery, onion and a little tomato.'],
@@ -64,12 +66,13 @@ R('Caponata','it-caponata','starter','LD',6,20,40,'',
  ['Cube the aubergines and cook them in 3 tbsp olive oil until golden. Set aside.','Soften the onion and sliced celery in the remaining oil for 8 minutes.','Add the tomatoes, olives and capers and simmer 15 minutes, then the aubergine, vinegar and sugar for 5 minutes more.','Cool to room temperature and serve with basil.'],
  ['Patlıcanları küp doğrayıp 3 yemek kaşığı zeytinyağında altın rengi olana kadar pişirin, kenara alın.','Soğan ve dilimlenmiş sap kerevizi kalan yağda 8 dakika yumuşatın.','Domates, zeytin ve kapariyi ekleyip 15 dakika, ardından patlıcan, sirke ve şekeri ekleyip 5 dakika daha pişirin.','Oda sıcaklığına gelince fesleğenle servis edin.']),
 
-R('Fagioli all\'uccelletto','it-fagioli-uccelletto','starter','LD',4,10,20,'',
+R('Fagioli all\'uccelletto','it-fagioli-uccelletto','starter','LD',4,10,80,'',
  ['Tuscan Beans with Sage & Tomato','White beans simmered with garlic, sage and tomato, a Florentine side dish.'],
  ['Adaçaylı Domatesli Toskana Fasulyesi','Sarımsak, adaçayı ve domatesle pişen kuru fasulye; Floransa usulü.'],
  'white-beans 250 g; garlic 2 clove; sage 0.25 bunch; canned-tomato 300 g; olive-oil 4 tbsp; black-pepper - taste; salt - taste',
  ['Soak the beans overnight and simmer for about 60 minutes until tender. Drain, keeping a cup of water.','Warm the garlic and sage leaves gently in the olive oil.','Add the tomatoes and simmer 8 minutes, then the beans and a splash of their water.','Cook 10 minutes until thick. Season with salt and pepper.'],
- ['Fasulyeyi bir gece ıslatıp yaklaşık 60 dakika yumuşayana kadar haşlayın. Bir bardak suyunu ayırıp süzün.','Sarımsak ve adaçayı yapraklarını zeytinyağında hafifçe ısıtın.','Domatesi ekleyip 8 dakika pişirin, ardından fasulye ve biraz haşlama suyunu ekleyin.','Koyulaşana kadar 10 dakika pişirin. Tuz ve karabiberle tatlandırın.']),
+ ['Fasulyeyi bir gece ıslatıp yaklaşık 60 dakika yumuşayana kadar haşlayın. Bir bardak suyunu ayırıp süzün.','Sarımsak ve adaçayı yapraklarını zeytinyağında hafifçe ısıtın.','Domatesi ekleyip 8 dakika pişirin, ardından fasulye ve biraz haşlama suyunu ekleyin.','Koyulaşana kadar 10 dakika pişirin. Tuz ve karabiberle tatlandırın.'],
+ ["Plan ahead: the dried beans soak overnight. This wait is not included in the prep and cook times.","Önceden planlayın: kuru baklagil bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."]),
 
 R('Peperonata','it-peperonata','starter','LD',4,15,30,'',
  ['Peperonata','Sweet peppers and onion stewed slowly in olive oil and tomato.'],

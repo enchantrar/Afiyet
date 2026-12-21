@@ -19,7 +19,7 @@
    },
    "serves": 6,
    "prep": 20,
-   "cook": 45,
+   "cook": 95,
    "traits": [],
    "tags": [
     "soup",
@@ -98,6 +98,10 @@
      "Domates, su, küp kabak ve taze fasulyeyi ekleyip 25 dakika pişirin. Fasulyeyi son 10 dakikada ekleyin.",
      "Tuzunu ayarlayıp elle koparılmış fesleğen ve zeytinyağıyla servis edin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: dried beans soak overnight and need 60 minutes of the cook time. The soaking is not included in the prep and cook times. With ready-cooked beans, the soup takes about 35 minutes.",
+    "tr": "Önceden planlayın: kuru fasulye bir gece suda bekler ve pişirme süresinin 60 dakikasını alır. Islatma, hazırlık ve pişirme süresine dahil değildir. Haşlanmış fasulyeyle çorba yaklaşık 35 dakikada pişer."
    }
   },
   {
@@ -119,7 +123,7 @@
    },
    "serves": 4,
    "prep": 10,
-   "cook": 30,
+   "cook": 80,
    "traits": [],
    "tags": [
     "soup",
@@ -183,6 +187,10 @@
      "Nohut ve 1 litre haşlama suyunu ekleyin; çorbanın yarısını blenderdan geçirip geri koyun.",
      "Makarnayı ekleyip yumuşayana kadar pişirin, gerekirse su ekleyin. Tuzlayıp zeytinyağıyla bitirin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dried chickpeas soak overnight. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: kuru nohut bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -775,7 +783,7 @@
    },
    "serves": 4,
    "prep": 10,
-   "cook": 20,
+   "cook": 80,
    "traits": [],
    "tags": [
     "hearty",
@@ -833,6 +841,10 @@
      "Domatesi ekleyip 8 dakika pişirin, ardından fasulye ve biraz haşlama suyunu ekleyin.",
      "Koyulaşana kadar 10 dakika pişirin. Tuz ve karabiberle tatlandırın."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dried beans soak overnight. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: kuru baklagil bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -2458,7 +2470,7 @@
    },
    "serves": 8,
    "prep": 30,
-   "cook": 0,
+   "cook": 10,
    "traits": [],
    "tags": [
     "sweet",
@@ -2500,21 +2512,21 @@
    ],
    "steps": {
     "en": [
-     "Whisk the egg yolks and sugar in a bowl over simmering water until thick and hot to the touch (about 70°C). Cool.",
+     "Whisk the egg yolks and sugar in a bowl over simmering water until thick and at least 71°C on a thermometer. Cool.",
      "Beat in the mascarpone until smooth.",
      "Dip the ladyfingers quickly in the coffee and layer them with the cream in a dish, two layers of each.",
      "Chill for at least 6 hours and dust with cocoa before serving."
     ],
     "tr": [
-     "Yumurta sarılarını şekerle kaynayan su üzerindeki bir kapta koyulaşıp ele sıcak gelene kadar (yaklaşık 70°C) çırpın. Soğutun.",
+     "Yumurta sarılarını şekerle kaynayan su üzerindeki bir kapta koyulaşıp termometrede en az 71°C olana kadar çırpın. Soğutun.",
      "Mascarponeyi ekleyip pürüzsüz olana kadar çırpın.",
      "Bisküvileri kahveye hızla batırıp kremayla birlikte kaba ikişer kat dizin.",
      "En az 6 saat soğutun, servisten önce kakao serpin."
     ]
    },
    "notes": {
-    "en": "The yolks are heated so the cream contains no raw egg.",
-    "tr": "Sarılar ısıtıldığı için kremada çiğ yumurta yoktur."
+    "en": "The yolks are heated so the cream contains no raw egg. Plan ahead: it chills for at least 6 hours before serving. This wait is not included in the prep and cook times.",
+    "tr": "Sarılar ısıtıldığı için kremada çiğ yumurta yoktur. Önceden planlayın: servisten önce en az 6 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -2590,6 +2602,10 @@
      "Ilık sütü vanilyayla yoğurda çırparak ekleyin ve 4 bardağa paylaştırın.",
      "4 saat soğutup yaban mersiniyle servis edin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: it chills for 4 hours before serving. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: servisten önce 4 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -2927,6 +2943,10 @@
      "Limon suyunu ve biraz rendelenmiş kabuğu ekleyin.",
      "Sığ bir kaba döküp dondurun; yaklaşık 3 saat boyunca her 30 dakikada bir çatalla kazıyarak pul pul kristal haline getirin. Şekersiz olduğu için daha sert donar; daha sık kazıyın."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: it freezes for about 3 hours, with a scrape every 30 minutes. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: yaklaşık 3 saat donar, 30 dakikada bir kazınır. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -3650,6 +3670,10 @@
      "Fasulyeler kremamsı olana kadar 75-90 dakika pişirin. Tuzu sona doğru ekleyin.",
      "Servisten önce kalan zeytinyağını karıştırın."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dried beans soak overnight. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: kuru baklagil bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -3744,6 +3768,10 @@
      "Fasulyeyi sos ve kıyılmış yeşilliklerle fırın kabında karıştırın.",
      "180°C fırında fasulyeler yumuşayıp üstü karamelleşene kadar 60-75 dakika pişirin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dried beans soak overnight. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: kuru baklagil bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -4152,7 +4180,7 @@
    },
    "serves": 4,
    "prep": 15,
-   "cook": 180,
+   "cook": 195,
    "traits": [],
    "tags": [
     "baked",
@@ -4496,7 +4524,7 @@
    },
    "serves": 4,
    "prep": 10,
-   "cook": 60,
+   "cook": 65,
    "traits": [],
    "tags": [
     "soup",
@@ -4542,13 +4570,13 @@
      "Simmer the chicken in the water for 45 minutes. Lift out and shred, discarding skin and bones.",
      "Cook the rice in the strained broth for 15 minutes and return the chicken.",
      "Whisk the eggs with the lemon juice, then slowly whisk in two ladles of hot broth.",
-     "Stir into the pot on low heat until slightly thickened, without boiling. Season."
+     "Stir into the pot on low heat for about 5 minutes, without boiling, until it thickens and reaches at least 71°C. Season."
     ],
     "tr": [
      "Tavuğu suda 45 dakika haşlayın. Çıkarıp derisini ve kemiklerini ayırarak didikleyin.",
      "Pirinci süzülmüş suda 15 dakika pişirip tavuğu geri koyun.",
      "Yumurtaları limon suyuyla çırpın, iki kepçe sıcak suyu yavaşça çırparak ekleyin.",
-     "Kısık ateşte kaynatmadan hafifçe koyulaşana kadar tencereye karıştırın. Tuzlayın."
+     "Tencereye katıp kısık ateşte kaynatmadan yaklaşık 5 dakika, koyulaşıp en az 71°C olana kadar karıştırın. Tuzlayın."
     ]
    }
   },
@@ -4719,6 +4747,10 @@
      "Kapağı kapalı 160°C fırında kremamsı ve yumuşak olana kadar 3 saat pişirin.",
      "Servisten önce limon suyunu karıştırın."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dried chickpeas soak overnight. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: kuru nohut bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -4950,6 +4982,10 @@
      "Hamuru küçük kaşıklarla kızgın yağa bırakıp altın rengi olana kadar yaklaşık 3 dakika kızartın. Süzün.",
      "Üzerine balı dökün, tarçın ve kıyılmış ceviz serpin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dough rises for 1 hour. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: hamur 1 saat mayalanır. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -5034,6 +5070,10 @@
      "Yumurtaları 150 g şekerle çırpın; yoğurt, yağ, iki portakalın kabuğu ve suyu ve kabartma tozunu ekleyip yufkayı katın.",
      "180°C fırında 40-45 dakika pişirip soğuk şerbeti sıcak kekin üzerine dökün."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the phyllo dries for a few hours (less in a low oven). This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: yufka birkaç saat kurur (düşük ısılı fırında daha kısa sürer). Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -5250,6 +5290,10 @@
      "Kalan yağı gezdirip kekik serpin.",
      "210°C fırında altı kızarana kadar 25-30 dakika pişirin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dough rises for 1 hour. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: hamur 1 saat mayalanır. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -5410,7 +5454,7 @@
    },
    "serves": 4,
    "prep": 15,
-   "cook": 0,
+   "cook": 10,
    "traits": [],
    "tags": [
     "soup",
@@ -5470,6 +5514,10 @@
      "En az 1 saat soğutun.",
      "Doğranmış yumurta ve biraz zeytinyağıyla soğuk servis edin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: it chills for 1 hour before serving. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: servisten önce 1 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -5491,7 +5539,7 @@
    },
    "serves": 6,
    "prep": 20,
-   "cook": 45,
+   "cook": 100,
    "traits": [],
    "tags": [
     "hearty",
@@ -5569,6 +5617,10 @@
      "Su, safran, biberiye ve tuzu ekleyip 10 dakika kaynatın. Pirinci ve haşlanmış fasulyeyi eşit şekilde serpin.",
      "Karıştırmadan 18-20 dakika, pirinç yumuşayıp altı kıtırlaşana kadar pişirin. Bir bez altında 5 dakika dinlendirin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dried beans soak overnight. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: kuru baklagil bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -6138,7 +6190,7 @@
    },
    "serves": 4,
    "prep": 10,
-   "cook": 20,
+   "cook": 75,
    "traits": [],
    "tags": [
     "stew",
@@ -6206,6 +6258,10 @@
      "Ispanağı tavada söndürün, nohut, ezme ve biraz su ekleyin.",
      "8 dakika pişirip tuzlayın."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dried chickpeas soak overnight. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: kuru nohut bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -6348,6 +6404,10 @@
      "Sığ kaselere döküp 3 saat soğutun.",
      "Kalan şekeri serpip kızgın demir veya şaloma ile karamelize edin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: it chills for 3 hours before serving. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: servisten önce 3 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -6485,6 +6545,10 @@
      "Kısık ateşte sık sık karıştırarak koyu turuncu ve çok koyu olana kadar 50-60 dakika pişirin.",
      "Kağıt serili kalıba döküp soğutun ve dilimlemeden önce bir gün dinlendirin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the paste sets for a day before slicing. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: tatlı dilimlenmeden önce bir gün dinlenir. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -6936,6 +7000,10 @@
      "Küçük köfteler yapıp kızgın yağda 3-4 dakika koyu altın rengi olana kadar kızartın.",
      "Tahini limon suyu ve suyla çırpıp sos yapın ve servis edin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dried chickpeas soak overnight. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: kuru nohut bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -7012,6 +7080,10 @@
      "Yoğurt, limon suyu, ezilmiş sarımsak, kırmızı biber, zeytinyağı ve tuzu karıştırıp tavuğu 2 saat marine edin.",
      "Şişlere dizip çevirerek 10-12 dakika iyice pişene kadar ızgara yapın."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the chicken marinates for 2 hours, in the fridge. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: tavuk buzdolabında 2 saat marine olur. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -7182,6 +7254,10 @@
      "Ezilmiş sarımsak, limon suyu, kimyon ve tuzla kabaca ezin.",
      "Üzerine zeytinyağı, kıyılmış maydanoz ve küp domates koyarak servis edin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dried beans soak overnight. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: kuru baklagil bir gece suda bekler. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {
@@ -7317,6 +7393,10 @@
      "Zahteri kalan yağla karıştırıp hamurlara sürün.",
      "250°C fırında altları kızarana kadar 7-9 dakika pişirin."
     ]
+   },
+   "notes": {
+    "en": "Plan ahead: the dough rises for 1 hour. This wait is not included in the prep and cook times.",
+    "tr": "Önceden planlayın: hamur 1 saat mayalanır. Bu bekleme hazırlık ve pişirme süresine dahil değildir."
    }
   },
   {

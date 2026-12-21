@@ -117,6 +117,7 @@
       "desc": { "en": "Creamy stovetop rice pudding, chilled until set.", "tr": "Ocakta pişirilip soğutulan kremamsı sütlaç." },
       "serves": 4, "prep": 5, "cook": 40, "traits": [], "status": "draft",
       "ingredients": [["rice", 60, "g"], ["water", 250, "ml"], ["milk", 1000, "ml"], ["sugar", 120, "g"], ["rice-flour", 2, "tbsp"], ["cinnamon", null, "taste"]],
+      "notes": { "en": "Plan ahead: it chills for 3 hours before serving. This wait is not included in the prep and cook times.", "tr": "Önceden planlayın: servisten önce 3 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir." },
       "steps": {
         "en": ["Simmer the rice in the water until it is absorbed.", "Add the milk and cook 20 minutes, stirring often.", "Whisk the rice flour with a little cold milk, stir it in with the sugar and cook 10 minutes more until thick.", "Pour into bowls, chill for 3 hours and dust with cinnamon."],
         "tr": ["Pirinci suyunu çekene kadar haşlayın.", "Sütü ekleyip sık sık karıştırarak 20 dakika pişirin.", "Pirinç ununu az soğuk sütle açın, şekerle birlikte ekleyip koyulaşana kadar 10 dakika daha pişirin.", "Kaselere paylaştırın, 3 saat soğutup tarçın serpin."]
@@ -154,8 +155,8 @@
       "serves": 2, "prep": 5, "cook": 15, "traits": [], "status": "draft",
       "ingredients": [["green-pepper", 3, "pc"], ["tomato", 3, "pc"], ["egg", 4, "pc"], ["olive-oil", 2, "tbsp"], ["pul-biber", 0.5, "tsp"], ["salt", null, "taste"]],
       "steps": {
-        "en": ["Cook the chopped peppers in the olive oil for 4 minutes.", "Add grated tomatoes and simmer until saucy, about 5 minutes.", "Crack in the eggs, season, and stir gently so soft ribbons form.", "Take off the heat while still glossy and sprinkle with pepper flakes."],
-        "tr": ["Doğranmış biberleri zeytinyağında 4 dakika pişirin.", "Rendelenmiş domatesi ekleyip sulu bir sos olana kadar 5 dakika pişirin.", "Yumurtaları kırın, tuzlayın ve yumuşak şeritler oluşacak şekilde hafifçe karıştırın.", "Parlaklığını kaybetmeden ocaktan alıp pul biber serpin."]
+        "en": ["Cook the chopped peppers in the olive oil for 4 minutes.", "Add grated tomatoes and simmer until saucy, about 5 minutes.", "Crack in the eggs, season, and stir gently for 3-4 minutes until fully set, with no liquid egg left.", "Take off the heat and sprinkle with pepper flakes."],
+        "tr": ["Doğranmış biberleri zeytinyağında 4 dakika pişirin.", "Rendelenmiş domatesi ekleyip sulu bir sos olana kadar 5 dakika pişirin.", "Yumurtaları kırın, tuzlayın ve sıvı yumurta kalmayana, tamamen pişene kadar 3-4 dakika hafifçe karıştırın.", "Ocaktan alıp pul biber serpin."]
       }
     },
     {
@@ -213,6 +214,7 @@
       "desc": { "en": "Andalusian raw tomato soup, blended and served ice-cold.", "tr": "Endülüs usulü, çiğ sebzelerle yapılan buz gibi domates çorbası." },
       "serves": 4, "prep": 15, "cook": 0, "traits": [], "status": "draft",
       "ingredients": [["tomato", 6, "pc", "raw"], ["cucumber", 0.5, "pc", "raw"], ["bell-pepper", 0.5, "pc", "raw"], ["garlic", 1, "clove", "raw"], ["olive-oil", 4, "tbsp"], ["vinegar", 1, "tbsp"], ["salt", null, "taste"]],
+      "notes": { "en": "Plan ahead: it chills for at least 2 hours before serving. This wait is not included in the prep and cook times.", "tr": "Önceden planlayın: servisten önce en az 2 saat soğur. Bu bekleme hazırlık ve pişirme süresine dahil değildir." },
       "steps": {
         "en": ["Roughly chop the tomatoes, cucumber, pepper and garlic.", "Blend with the vinegar and salt until very smooth.", "With the blender running, pour in the olive oil.", "Chill for at least 2 hours and serve very cold."],
         "tr": ["Domates, salatalık, biber ve sarımsağı iri doğrayın.", "Sirke ve tuzla birlikte iyice pürüzsüz olana kadar çekin.", "Blender çalışırken zeytinyağını ince ince ekleyin.", "En az 2 saat soğutup buz gibi servis edin."]
@@ -232,14 +234,14 @@
     },
     {
       "id": "med-asparagus-egg", "cuisine": "Mediterranean", "course": "starter", "meals": ["lunch", "dinner"],
-      "nativeName": "Asparagi con Uovo",
-      "name": { "en": "Warm Asparagus with Soft Egg & Lemon", "tr": "Yumuşak Yumurtalı Ilık Kuşkonmaz" },
-      "desc": { "en": "Tender steamed asparagus with a soft-boiled egg, lemon and olive oil.", "tr": "Buharda pişmiş kuşkonmaz, rafadan yumurta, limon ve zeytinyağı." },
-      "serves": 2, "prep": 5, "cook": 10, "traits": [], "status": "draft",
+      "nativeName": "Asparagi con Uovo Sodo",
+      "name": { "en": "Warm Asparagus with Boiled Egg & Lemon", "tr": "Haşlanmış Yumurtalı Ilık Kuşkonmaz" },
+      "desc": { "en": "Tender steamed asparagus with a firm boiled egg, lemon and olive oil.", "tr": "Buharda pişmiş kuşkonmaz, katı haşlanmış yumurta, limon ve zeytinyağı." },
+      "serves": 2, "prep": 5, "cook": 12, "traits": [], "status": "draft",
       "ingredients": [["asparagus", 250, "g"], ["egg", 2, "pc"], ["lemon", 0.5, "pc"], ["olive-oil", 2, "tbsp"], ["parsley", 2, "tbsp"], ["salt", null, "taste"]],
       "steps": {
-        "en": ["Snap the woody ends off the asparagus.", "Boil the eggs for 7 minutes, cool and peel.", "Steam the asparagus 4-5 minutes until tender.", "Plate the asparagus, halve the eggs on top, dress with olive oil, lemon, parsley and salt."],
-        "tr": ["Kuşkonmazların sert uçlarını kırın.", "Yumurtaları 7 dakika haşlayıp soğutun ve soyun.", "Kuşkonmazları 4-5 dakika buharda yumuşatın.", "Tabağa alın, yumurtaları ikiye bölüp üzerine koyun; zeytinyağı, limon, maydanoz ve tuzla tamamlayın."]
+        "en": ["Snap the woody ends off the asparagus.", "Boil the eggs for 10-12 minutes, until the yolks are firm. Cool and peel.", "Steam the asparagus 4-5 minutes until tender.", "Plate the asparagus, halve the eggs on top, dress with olive oil, lemon, parsley and salt."],
+        "tr": ["Kuşkonmazların sert uçlarını kırın.", "Yumurtaları sarıları katılaşana kadar 10-12 dakika haşlayın. Soğutup soyun.", "Kuşkonmazları 4-5 dakika buharda yumuşatın.", "Tabağa alın, yumurtaları ikiye bölüp üzerine koyun; zeytinyağı, limon, maydanoz ve tuzla tamamlayın."]
       }
     },
     {
@@ -250,8 +252,8 @@
       "serves": 2, "prep": 10, "cook": 18, "traits": [], "status": "draft",
       "ingredients": [["salmon", 2, "pc"], ["green-beans", 250, "g"], ["lemon", 1, "pc"], ["dill", 0.25, "bunch"], ["olive-oil", 2, "tbsp"], ["salt", null, "taste"]],
       "steps": {
-        "en": ["Heat the oven to 200°C.", "Toss the green beans with half the oil and salt and spread on a tray; roast 8 minutes.", "Lay the salmon on the beans, season, top with lemon slices and dill, drizzle with the rest of the oil.", "Bake 10-12 minutes until the salmon is just opaque."],
-        "tr": ["Fırını 200°C'ye ısıtın.", "Fasulyeleri yağın yarısı ve tuzla karıştırıp tepsiye yayın; 8 dakika pişirin.", "Somonları fasulyelerin üzerine koyun, tuzlayın, limon dilimi ve dereotu ekleyip kalan yağı gezdirin.", "Somon tam opaklaşana kadar 10-12 dakika pişirin."]
+        "en": ["Heat the oven to 200°C.", "Toss the green beans with half the oil and salt and spread on a tray; roast 8 minutes.", "Lay the salmon on the beans, season, top with lemon slices and dill, drizzle with the rest of the oil.", "Bake 10-12 minutes until the salmon is opaque all the way through and flakes easily."],
+        "tr": ["Fırını 200°C'ye ısıtın.", "Fasulyeleri yağın yarısı ve tuzla karıştırıp tepsiye yayın; 8 dakika pişirin.", "Somonları fasulyelerin üzerine koyun, tuzlayın, limon dilimi ve dereotu ekleyip kalan yağı gezdirin.", "Somonun içi tamamen opaklaşıp kolayca ayrılana kadar 10-12 dakika pişirin."]
       }
     },
     {
