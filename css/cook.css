@@ -1,52 +1,75 @@
-/* Cook mode: structure only (layout, sizes, tap targets). Colours come from the variables in
-   css/app.css; the visual pass can restyle everything here. */
+/* Cook mode. Read at arm's length with wet hands: big upright text, big buttons, room between lines.
+   Colours come from the variables in css/app.css. */
 body.cook-open { overflow:hidden; }
-body.cook-open .tabbar { display:none; }
-.cook-start { margin-bottom:16px; }
 
 .cook { width:100%; height:100%; max-width:none; max-height:none; border:none; background:var(--bg); color:var(--ink); overflow:hidden; }
 .cook[open] { display:flex; flex-direction:column; }
 .cook::backdrop { background:var(--bg); }
 
-.cook-head { display:flex; align-items:center; justify-content:space-between; gap:12px; border-bottom:1px solid var(--border);
-  padding:calc(8px + var(--sat)) calc(16px + var(--sar)) 8px calc(16px + var(--sal)); }
-.cook-kicker { font-size:12px; font-weight:700; color:var(--ink3); }
-.cook-title { font-size:1.05rem; font-weight:900; line-height:1.3; }
-.cook-close { flex-shrink:0; }
-.cook-progress { display:block; width:100%; height:6px; flex-shrink:0; accent-color:var(--amber); }
+.cook-head { display:flex; align-items:center; gap:14px; background:var(--head); color:var(--on-head);
+  padding:calc(8px + var(--sat)) calc(16px + var(--sar)) 10px calc(16px + var(--sal)); }
+.cook-close { flex:none; }
+.cook-title { flex:1; min-width:0; font-size:18px; font-style:italic; font-weight:700; line-height:1.15; letter-spacing:0; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; overflow:hidden; }
 
 /* everything between the header and the buttons scrolls together on phones */
-.cook-main { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:20px;
-  padding:20px calc(16px + var(--sar)) 20px calc(16px + var(--sal)); }
-.cook-now { display:flex; flex-direction:column; gap:16px; }
-.cook-count { font-size:14px; font-weight:800; color:var(--ink2); margin-bottom:8px; }
-.cook-text { font-size:clamp(1.5rem, 1.1rem + 1.8vw, 2.4rem); font-weight:700; line-height:1.4; overflow-wrap:break-word; }
-.cook-swaps, .cook-notes { font-size:15px; line-height:1.5; color:var(--ink2); }
+.cook-main { flex:1; min-height:0; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:22px;
+  padding:16px calc(16px + var(--sar)) 20px calc(16px + var(--sal)); }
+.cook-now { display:flex; flex-direction:column; gap:20px; }
+.cook-progress { display:grid; grid-template-columns:1fr auto; gap:8px; }
+.cook-count, .cook-left { font-weight:800; }
+.cook-left { color:var(--ink2); }
+.cook-bars { grid-column:1/-1; display:flex; gap:5px; }
+.cook-bars span { flex:1; height:10px; border-radius:5px; background:var(--bar-off); }
+.cook-bars .on { background:var(--main); }
+.cook-text { font-size:clamp(26px, 20px + 1.4vw, 38px); font-weight:600; line-height:1.34; }
+.cook-swaps { padding:12px 14px; border-radius:14px; background:var(--good); color:var(--on-good); font-size:17px; font-weight:600; }
 
-.cook-timers, .cook-others { display:flex; flex-direction:column; gap:10px; }
-.cook-timer { display:flex; flex-wrap:wrap; align-items:center; gap:8px 12px; padding:12px; border:1.5px solid var(--border); border-radius:14px; background:var(--surface); }
-.cook-timer.is-running { border-color:var(--amber); }
-.cook-timer-label { flex:1 1 120px; font-size:15px; font-weight:700; }
-.cook-timer-where { display:block; font-size:13px; font-weight:500; color:var(--ink2); }
-.cook-timer-time { font-size:1.6rem; font-weight:900; font-variant-numeric:tabular-nums; }
+.cook-timers, .cook-others { display:flex; flex-direction:column; gap:12px; }
+.cook-timer { display:grid; grid-template-columns:2fr 1fr; gap:12px 10px; padding:16px; border-radius:18px; background:var(--timer); color:var(--on-timer); text-align:center; }
+.cook-timer-label, .cook-timer-time { grid-column:1/-1; }
+.cook-timer-label { font-size:17px; font-weight:700; }
+.cook-timer-where { display:block; font-size:15px; font-weight:600; }
+.cook-timer-where:empty { display:none; }
+.cook-timer-time { font-size:60px; font-style:italic; font-weight:700; line-height:1; letter-spacing:0; font-variant-numeric:tabular-nums; }
+.cook-timer .btn { min-height:52px; font-size:17px; }
+.cook-timer .btn:not(.btn-primary) { background:none; color:inherit; }
+.cook-timer .btn-primary { border:0; background:var(--main); color:var(--on-main); font-weight:900; }
+/* two timers in one step: smaller, so the ingredients stay close */
+.cook-timers .cook-timer:not(:only-child) { grid-template-columns:minmax(0,1fr) auto; padding:12px 14px; text-align:left; align-items:center; }
+.cook-timers .cook-timer:not(:only-child) :is(.cook-timer-label, .cook-timer-time) { grid-column:auto; }
+.cook-timers .cook-timer:not(:only-child) .cook-timer-time { font-size:40px; }
+/* timers of other steps and dishes: one compact row each */
+.cook-others .cook-timer { grid-template-columns:minmax(0,1fr) auto; padding:12px 14px; text-align:left; align-items:center; }
+.cook-others .cook-timer-label, .cook-others .cook-timer-time { grid-column:auto; }
+.cook-others .cook-timer-time { font-size:32px; }
 
-.cook-ingredients { border-top:1px solid var(--border); }
-.cook-ingredients summary { display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:var(--tap); font-size:16px; font-weight:800; cursor:pointer; }
-.cook-ingredients summary::after { content:'▾'; }
-.cook-ingredients[open] summary::after { content:'▴'; }
-.cook-serves { margin-left:auto; font-size:14px; font-weight:600; color:var(--ink2); }
-.cook-ingredient-list { padding-left:20px; margin:4px 0 12px; font-size:17px; line-height:1.7; }
+.cook-need-title { font-size:19px; font-weight:800; margin-bottom:2px; }
+.cook-need-list li { padding:12px 0; border-bottom:1px solid var(--bar-off); font-size:20px; line-height:1.35; letter-spacing:0.02em; }
 
-.cook-nav { display:flex; gap:10px; border-top:1px solid var(--border);
-  padding:10px calc(16px + var(--sar)) calc(10px + var(--sab)) calc(16px + var(--sal)); }
-.cook-nav .btn { flex:1; min-height:56px; font-size:17px; }
+.cook-ingredients { border-radius:16px; background:var(--surface); border:1px solid var(--line); padding:0 14px; }
+.cook-ingredients summary { display:flex; align-items:center; gap:12px; min-height:54px; font-size:18px; font-weight:800; cursor:pointer; list-style:none; }
+.cook-ingredients summary::-webkit-details-marker { display:none; }
+.cook-serves { margin-left:auto; font-size:16px; font-weight:600; color:var(--ink2); }
+.cook-ingredients .chevron { margin-left:0; }
+.cook-ingredient-list li { padding:11px 0; border-top:1px solid var(--line); font-size:18px; line-height:1.35; }
+.cook-notes { padding:12px 0; border-top:1px solid var(--line); font-size:16px; line-height:1.5; }
 
-.cook-alarm { margin:auto; width:min(360px, calc(100vw - 32px)); padding:24px; border:1.5px solid var(--amber); border-radius:16px; background:var(--surface); color:var(--ink); }
-.cook-alarm-title { font-size:1.4rem; font-weight:900; margin-bottom:8px; }
-.cook-alarm-list { list-style:none; font-size:16px; line-height:1.5; margin-bottom:16px; }
-.cook-alarm .btn { width:100%; min-height:52px; }
+.cook-nav { display:flex; gap:10px; border-top:1px solid var(--line);
+  padding:10px calc(16px + var(--sar)) calc(14px + var(--sab)) calc(16px + var(--sal)); }
+.cook-nav .btn { min-height:60px; }
 
+.cook-alarm { margin:auto; width:min(380px, calc(100vw - 32px)); padding:24px; border:0; border-radius:20px; background:var(--timer); color:var(--on-timer); text-align:center; }
+.cook-alarm::backdrop { background:rgba(40,14,8,0.6); }
+.cook-alarm-title { font-size:34px; font-style:italic; font-weight:700; letter-spacing:0; margin-bottom:8px; }
+.cook-alarm-list { font-size:18px; font-weight:600; margin-bottom:18px; }
+.cook-alarm .btn { width:100%; min-height:60px; }
+
+@media (min-width:600px) and (max-width:899.98px) {
+  .cook-head, .cook-main, .cook-nav { padding-left:max(24px, calc((100vw - 672px) / 2)); padding-right:max(24px, calc((100vw - 672px) / 2)); }
+}
 @media (min-width:900px) {
-  .cook-main { display:grid; grid-template-columns:minmax(0,1fr) 340px; align-items:start; align-content:start; gap:20px 48px; width:100%; max-width:1200px; margin:0 auto; }
-  .cook-ingredients { grid-column:2; grid-row:1 / span 2; border-top:none; }
+  .cook-head, .cook-nav { padding-left:max(24px, calc((100vw - 1160px) / 2)); padding-right:max(24px, calc((100vw - 1160px) / 2)); }
+  .cook-title { font-size:22px; }
+  .cook-main { display:grid; grid-template-columns:minmax(0,1fr) 360px; align-items:start; align-content:start; gap:22px 48px; padding:28px max(24px, calc((100vw - 1160px) / 2)); }
+  .cook-ingredients { grid-column:2; grid-row:1 / span 2; }
 }

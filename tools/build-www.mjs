@@ -3,7 +3,7 @@
 import { cpSync, rmSync, mkdirSync, existsSync } from 'node:fs';
 
 const OUT = 'www';
-const INCLUDE = ['index.html', 'manifest.json', 'sw.js', 'css', 'js', 'data', 'icons'];
+const INCLUDE = ['index.html', 'manifest.json', 'sw.js', 'css', 'js', 'data', 'icons', 'fonts'];
 
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(OUT);

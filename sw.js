@@ -3,9 +3,10 @@
    - App files and recipe data (html, js, css, data/*.json): network-first, so deploys and
      recipe drops show up at once; the cached copy is used offline.
    - Icons and fonts: cache-first. */
-const CACHE = 'afiyet-v4';
+const CACHE = 'afiyet-v5';
 const SHELL = ['./', 'index.html', 'manifest.json', 'css/app.css', 'css/cook.css',
-  'js/app.js', 'js/catalogue.js', 'js/cook.js', 'js/timers.js', 'js/data.js', 'js/i18n.js', 'js/rules.js',
+  'js/app.js', 'js/art.js', 'js/catalogue.js', 'js/cook.js', 'js/data.js', 'js/i18n.js', 'js/need.js', 'js/photo.js', 'js/profile.js', 'js/rules.js', 'js/timers.js',
+  'fonts/urbanist.ttf', 'fonts/urbanist-italic.ttf',
   'icons/icon-192.png', 'icons/icon-512.png'];
 
 self.addEventListener('install', event => {
@@ -46,7 +47,7 @@ self.addEventListener('fetch', event => {
     event.respondWith(networkFirst(req));
     return;
   }
-  if (sameOrigin || url.hostname.endsWith('gstatic.com') || url.hostname.endsWith('googleapis.com')) {
+  if (sameOrigin) {
     event.respondWith(caches.match(req).then(hit => hit || fetch(req).then(res => {
       if (res.ok || res.type === 'opaque') { const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); }
       return res;

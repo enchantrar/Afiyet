@@ -3,20 +3,23 @@
 
    The open recipe, step and started timers live in history.state, so the browser or Android
    back button leaves cook mode, and a reload (or a phone that dropped the page) comes back to
-   the same step with the timers still right. Timers store their end time, not a countdown,
+   the same step with the timers still right. js/app.js keeps the screen on show in the same history.state. Timers store their end time, not a countdown,
    and keep running when cook mode is closed or another recipe of the menu is opened. */
 import { findTimers, clock } from './timers.js';
+import { needNow } from './need.js';
 
 const $ = id => document.getElementById(id);
 const RING_FOR = 60000, RING_EVERY = 2000;
 
-export function createCook({ getT, getLang, getCat, esc, fmt, toast }) {
+/* onFinish(id, ctx): the last step was done; return true when the app says so itself. onStrip(shown): the timer strip came or went. */
+export function createCook({ getT, getLang, getCat, esc, fmt, toast, onFinish, onStrip }) {
   const dialog = $('cookMode'), alarm = $('cookAlarm');
   let session = null;               // { id, ctx, step } while cook mode is open
   let leaving = false;              // history.back() called, popstate not here yet
   let opener = null;
+  let done = null;                  // { id, ctx } after the last step, until cook mode has closed
   const lastStep = new Map();       // recipe id -> step to continue from
-  let timers = [];                  // started only: { key, id, step, i, seconds, label, status: 'running'|'paused', endsAt, left }
+  let timers = [];                  // started only: { key, id, ctx, step, i, seconds, label, status: 'running'|'paused', endsAt, left }
   let ringing = [];
   let ticker = 0, ringer = 0, ringStart = 0, audio = null, wakeLock = null;
 
@@ -25,7 +28,7 @@ export function createCook({ getT, getLang, getCat, esc, fmt, toast }) {
   const leftOf = x => (x.status === 'running' ? Math.max(0, (x.endsAt - Date.now()) / 1000) : x.left);
   const nameOf = x => getCat()?.byId.get(x.id)?.name[getLang()] || '';
   const labelOf = x => findTimers(getCat()?.byId.get(x.id)?.steps[getLang()][x.step], getLang())[x.i]?.label || x.label;
-  const save = () => { try { history.replaceState({ cook: session, timers }, ''); } catch { /* sandboxed page */ } };
+  const save = () => { try { history.replaceState({ ...history.state, cook: session, timers }, ''); } catch { /* sandboxed page */ } };
 
   /* ---------- open and close ---------- */
   function open(id, ctx, from) {
@@ -33,7 +36,7 @@ export function createCook({ getT, getLang, getCat, esc, fmt, toast }) {
     unlockAudio();
     opener = from || null;
     session = { id, ctx, step: lastStep.get(id) || 0 };
-    history.pushState({ cook: session, timers }, '');
+    history.pushState({ ...history.state, cook: session, timers }, '');
     show();
   }
 
@@ -43,6 +46,7 @@ export function createCook({ getT, getLang, getCat, esc, fmt, toast }) {
     document.body.classList.add('cook-open');
     $('cookIngredients').open = innerWidth >= 900;
     render();
+    renderStrip();
     dialog.showModal();
     $('cookNext').focus();
     keepAwake();
@@ -67,15 +71,17 @@ export function createCook({ getT, getLang, getCat, esc, fmt, toast }) {
     document.body.classList.remove('cook-open');
     if (dialog.open) dialog.close();
     if (opener) (opener.isConnected ? opener : document.querySelector(`[data-action="cook"][data-value="${opener.dataset.value}"]`))?.focus({ preventScroll: true });
+    renderStrip();
     const n = timers.filter(x => x.status === 'running').length;
-    if (n) toast(fmt(getT().cookTimersRun, { n }));
+    if (done) { const d = done; done = null; if (!onFinish?.(d.id, d.ctx)) toast(getT().cookDone); }
+    else if (n) toast(fmt(getT().cookTimersRun, { n }));
   }
 
   /* After a reload: back to the same step. fits(id, ctx) guards against changed recipes. */
   function restore(fits) {
     const s = history.state;
     if (!s || session) return;
-    if (Array.isArray(s.timers)) timers = s.timers.filter(x => getCat().byId.has(x.id));
+    if (Array.isArray(s.timers)) timers = s.timers.filter(x => getCat().byId.has(x.id) && (!x.ctx || fits(x.id, x.ctx)));
     if (s.cook && getCat().byId.has(s.cook.id) && fits(s.cook.id, s.cook.ctx)) { session = s.cook; show(); }
     else if (s.cook) save();
     tick();
@@ -84,7 +90,7 @@ export function createCook({ getT, getLang, getCat, esc, fmt, toast }) {
 
   addEventListener('popstate', e => {
     const c = e.state?.cook;
-    if (!c) return finish();
+    if (!c) { finish(); return save(); }                     // the entry we came back to may hold old timers
     if (!session && getCat()?.byId.has(c.id)) { opener = null; session = { ...c, step: lastStep.get(c.id) ?? c.step }; show(); save(); }   // Forward
   });
 
@@ -94,8 +100,8 @@ export function createCook({ getT, getLang, getCat, esc, fmt, toast }) {
     if (step < 0) return;
     if (step >= n) {
       session.step = 0;                                       // next time starts from the top
-      requestClose();
-      return toast(getT().cookDone);
+      done = { id: session.id, ctx: session.ctx };
+      return requestClose();
     }
     session.step = step;
     save();
@@ -107,9 +113,10 @@ export function createCook({ getT, getLang, getCat, esc, fmt, toast }) {
   function render() {
     const T = getT(), L = getLang(), cat = getCat(), r = recipe(), steps = r.steps[L], i = session.step;
     $('cookTitle').textContent = r.name[L];
-    $('cookStep').innerHTML = `<p class="cook-count">${esc(fmt(T.cookStep, { n: i + 1, total: steps.length }))}</p><p class="cook-text">${esc(steps[i])}</p>`;
-    $('cookProgress').max = steps.length;
-    $('cookProgress').value = i + 1;
+    $('cookCount').textContent = fmt(T.cookStep, { n: i + 1, total: steps.length });
+    $('cookLeft').textContent = i === steps.length - 1 ? T.lastStep : fmt(T.stepsLeft, { n: steps.length - 1 - i });
+    $('cookBars').innerHTML = steps.map((_, k) => `<span${k <= i ? ' class="on"' : ''}></span>`).join('');
+    $('cookStep').innerHTML = `<p class="cook-text">${esc(steps[i])}</p>`;
     $('cookBack').disabled = i === 0;
     $('cookNext').textContent = i === steps.length - 1 ? T.cookFinish : T.cookNext;
 
@@ -117,6 +124,9 @@ export function createCook({ getT, getLang, getCat, esc, fmt, toast }) {
     $('cookIngredientList').innerHTML = r.ingredients.map(l => `<li>${esc(cat.line(l, r, session.ctx.serves, L))}</li>`).join('');
     $('cookNotes').textContent = r.notes?.[L] || '';
     $('cookNotes').hidden = !r.notes?.[L];
+    const need = needNow(cat.byId.get(r.id), i, L, cat.ingredients);
+    $('cookNeedList').innerHTML = need.map(k => `<li>${esc(cat.line(r.ingredients[k], r, session.ctx.serves, L))}</li>`).join('');
+    $('cookNeed').hidden = !need.length;
     // step text names the original ingredient, so a diet swap is repeated next to every step
     const before = cat.byId.get(r.id).ingredients;
     const swaps = r.ingredients.flatMap(([id], k) => (id === before[k][0] ? [] : [fmt(T.cookSwap, { from: cat.ingredients[before[k][0]][L], to: cat.ingredients[id][L] })]));
@@ -131,9 +141,9 @@ export function createCook({ getT, getLang, getCat, esc, fmt, toast }) {
     const word = run ? T.timerPause : x.status === 'paused' ? T.timerResume : T.timerStart;
     const full = esc([label, where].filter(Boolean).join(', '));
     return `<div class="cook-timer${run ? ' is-running' : ''}${x.status === 'paused' ? ' is-paused' : ''}" role="group" aria-label="${esc(T.timer)}: ${full}">
-      <p class="cook-timer-label">${esc(label)}${where ? `<span class="cook-timer-where">${esc(where)}</span>` : ''}</p>
+      <p class="cook-timer-label">${esc(label)}<span class="cook-timer-where">${esc(where || (run ? T.timerRuns : x.status === 'paused' ? T.timerPaused : ''))}</span></p>
       <p class="cook-timer-time" role="timer" data-key="${esc(x.key)}">${clock(leftOf(x))}</p>
-      <button type="button" class="btn${run ? '' : ' btn-primary'}" data-cook="toggle" data-key="${esc(x.key)}" aria-label="${esc(word)}: ${full}">${esc(word)}</button>
+      <button type="button" class="btn btn-primary" data-cook="toggle" data-key="${esc(x.key)}" aria-label="${esc(word)}: ${full}">${esc(word)}</button>
       <button type="button" class="btn" data-cook="reset" data-key="${esc(x.key)}" aria-label="${esc(T.timerReset)}: ${full}"${x.status ? '' : ' disabled'}>${esc(T.timerReset)}</button>
     </div>`;
   }
@@ -141,7 +151,7 @@ export function createCook({ getT, getLang, getCat, esc, fmt, toast }) {
   /* Timers of this step, then every other started timer (earlier steps, other dishes). */
   const here = () => findTimers(recipe().steps[getLang()][session.step], getLang()).map((d, i) => {
     const key = keyOf(session.id, session.step, i);
-    return { ...(timers.find(x => x.key === key) || { key, id: session.id, step: session.step, i, seconds: d.seconds, left: d.seconds }), label: d.label };
+    return { ...(timers.find(x => x.key === key) || { key, id: session.id, ctx: session.ctx, step: session.step, i, seconds: d.seconds, left: d.seconds }), label: d.label };
   });
 
   function renderTimers() {
@@ -174,6 +184,20 @@ export function createCook({ getT, getLang, getCat, esc, fmt, toast }) {
 
   function resetTimer(key) { timers = timers.filter(x => x.key !== key); save(); renderTimers(); }
 
+  /* Outside cook mode a strip shows the next timer to end, and leads back to its step. */
+  const nextTimer = () => timers.filter(x => x.status === 'running').sort((a, b) => a.endsAt - b.endsAt)[0];
+  function renderStrip() {
+    const x = !session && nextTimer(), strip = $('timerStrip');
+    if (x) $('timerStripTime').textContent = fmt(getT().timerFor, { time: clock(leftOf(x)) });
+    if (strip.hidden !== !x) { strip.hidden = !x; onStrip?.(!!x); }
+  }
+  function resume(from) {
+    const x = nextTimer();
+    if (!x) return;
+    lastStep.set(x.id, x.step);
+    open(x.id, x.ctx, from);
+  }
+
   function startTicker() {
     if (!ticker && timers.some(x => x.status === 'running')) ticker = setInterval(tick, 250);
   }
@@ -189,6 +213,7 @@ export function createCook({ getT, getLang, getCat, esc, fmt, toast }) {
         if (v && el.textContent !== v) el.textContent = v;
       });
     }
+    renderStrip();
     if (ticker && !timers.some(x => x.status === 'running')) { clearInterval(ticker); ticker = 0; }
   }
 
@@ -258,5 +283,5 @@ export function createCook({ getT, getLang, getCat, esc, fmt, toast }) {
   alarm.addEventListener('keydown', e => { if (e.key === 'Escape') { e.preventDefault(); alarm.close(); } });
   alarm.addEventListener('close', () => { stopRinging(); if (session) $('cookNext').focus(); });
 
-  return { open, restore, isOpen: () => !!session, refresh: () => { if (session) recipe() ? render() : requestClose(); } };
+  return { open, resume, restore, isOpen: () => !!session, refresh: () => { renderStrip(); if (session) recipe() ? render() : requestClose(); } };
 }
