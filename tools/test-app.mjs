@@ -474,6 +474,59 @@ async function cookFlows(size, L) {
   } finally { await p.close(); }
 }
 
+/* No pork and No alcohol: nothing with them in any cuisine, plan, surprise or older menu while they are on. */
+async function banFlows(size, L) {
+  const T = i18n[L], ctx = { cuisine: 'French', meal: 'dinner', filters: [], medical: null }, both = { filters: ['No-pork', 'No-alcohol'] };
+  const isBad = r => cat.violations(cat.adapt(r, cat.rulesFor(both)), cat.rulesFor(both)).length > 0;
+  const old = savedMenu(1760000000000, ctx, r => r.id === 'fr-coq-au-vin'), fine = savedMenu(1750000000000, ctx, r => !isBad(r) && r.ingredients.some(([id]) => id === 'vanilla'), ['dessert', 'main', 'starter']);
+  for (const c of ['starter', 'main']) fine.menu[c] = cat.candidates(ctx, c).find(r => !isBad(r)).id;
+  const days = Array.from({ length: 7 }, () => ({ menu: old.menu, locked: false }));
+  const p = await newPage({ ...size, seed: seedOf(L, [old, fine]) + `localStorage.setItem('afiyet_week_v2', ${JSON.stringify(JSON.stringify({ ctx: { ...ctx, flavours: [], serves: 4 }, days }))});` });
+  const badNames = new Set(cat.recipes.filter(isBad).map(r => r.name[L]));
+  const plain = names => names.map(x => x.replace(/ \(.*\)$/, ''));
+  const none = async (name, sel) => { const n = plain(await p.texts(sel)); check(name, n.length > 0 && !n.some(x => badNames.has(x)), n.filter(x => badNames.has(x))); };
+  const phone = size.width < 768, options = async () => { if (phone) await p.click('.tabbar-item[data-value=menu]'); };
+  const saved = async n => { await p.click('.saved-disc-btn'); await p.click('.saved-menu-item', n); };
+  try {
+    await p.goto();
+    await saved(0);
+    same('older menu shows while the filters are off', (await p.texts('.course-name')).length, 3);
+    await p.click('#dietaryHeader'); await sleep(350);
+    same('filter names', (await p.texts('[data-value=No-pork] span, [data-value=No-alcohol] span')).join(), [T['filterNo-pork'], T['filterNo-alcohol']].join());
+    await p.click('[data-value=No-alcohol]');
+    same('menu on screen is banned at once', await p.text('.message-card p:last-child'), T.menuBanned);
+    await p.click('[data-value=No-alcohol]');
+    same('and back when off', await p.count('.course-block'), 3);
+    await p.click('[data-value=No-alcohol]');
+    await p.click('[data-value=No-pork]');
+    same('filter layout', await p.layout(), '');
+    await p.shot(`bans-${size.width}-${L}`);
+    await saved(0);
+    same('older saved menu is banned', await p.text('.message-card p:last-child'), T.menuBanned);
+    await saved(1);
+    await p.click('[data-action=recipe][data-value=dessert]');
+    check('vanilla becomes alcohol-free', (await p.text('.recipe-ingredients')).includes(ingredients['vanilla-alcohol-free'][L]), await p.text('.recipe-ingredients'));
+    if (phone) {
+      await p.click('.tabbar-item[data-value=week]');
+      same('older plan is banned', await p.text('.message-card p:nth-child(2)'), T.menuBanned);
+      await options();
+    }
+    for (const c of await p.ev(`[...document.querySelectorAll('.cuisine-card')].map(x => x.dataset.value)`)) {
+      await p.click(`[data-action=cuisine][data-value=${c}]`);
+      for (let k = 0; k < 4; k++) { await p.click('#generateBtn'); await none(`${c} menu`, '.course-name'); }
+      await p.click('.cta-area [data-action=week]');
+      await none(`${c} week`, '.week-course-name');
+      await p.click('[data-action=weekAll]');
+      await none(`${c} regenerated week`, '.week-course-name');
+      await p.click('[data-action=weekDay]', 1);
+      await none(`${c} regenerated day`, '.week-course-name');
+      await options();
+    }
+    for (let k = 0; k < 6; k++) { await p.click('[data-action=surprise]'); await none('Surprise Me', '.course-name'); }
+    same('no JavaScript errors with bans', p.problems.join('; '), '');
+  } finally { await p.close(); }
+}
+
 async function tabFlows(size, L) {
   const T = i18n[L], tag = `${size.width}-${L}`, p = await newPage({ ...size, seed: seedOf(L, [savedMenu(1760000000000, TURKISH, () => true)]) });
   const tab = v => p.click(`.tabbar-item[data-value=${v}]`);
@@ -586,7 +639,7 @@ async function offline() {
 
 try {
   const only = process.argv[2];                                // e.g. node tools/test-app.mjs "360px tr"
-  for (const size of SIZES) for (const L of ['en', 'tr']) for (const [name, flow] of [['flows', mainFlows], ['cook', cookFlows], ['tabs', tabFlows]]) {
+  for (const size of SIZES) for (const L of ['en', 'tr']) for (const [name, flow] of [['flows', mainFlows], ['cook', cookFlows], ['tabs', tabFlows], ['bans', banFlows]]) {
     where = `${size.width}px ${L} ${name}`;
     if (only && !where.includes(only)) continue;
     const n = passed;

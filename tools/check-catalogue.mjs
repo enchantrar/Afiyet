@@ -96,6 +96,25 @@ for (const r of recipes) {
   }
 }
 
+// pork and alcohol words in a recipe that passes No pork / No alcohol ("without bacon", "instead of wine" are fine)
+const NEGATED = /(?<!\p{L})(no|not|without|instead of|replaces?|free|usual|olmadan|yerine|kullanılmaz|yok|\p{L}+s[iı]z)(?!\p{L})/iu;
+const BAN_WORDS = {
+  'No-pork': /(?<!\p{L})(pork|bacon|ham|lard|lardons?|prosciutto|pancetta|chorizo|salami|sausages?|domuz|domuzun|jambon\p{L}*|sosis\p{L}*|salam|salamı|(?<!fish skin.*)gelatine?|jelatin\p{L}*)(?!\p{L})/iu,
+  'No-alcohol': /(?<!\p{L})(wine|beer|brandy|rum|cognac|sherry|marsala|vermouth|liqueurs?|cider|whiske?y|vodka|ouzo|raki|kirsch|calvados|champagne|mirin|alcohol|au vin|şara[pb]\p{L}*|bira|birayı|konyak\p{L}*|likör\p{L}*|rakı|vermut|alkol)(?! vinegar| sirke)(?!\p{L})/iu
+};
+const banHits = (r, filter) => texts(r).flatMap(x => x.split(/(?<=[.;!?])\s+/)).filter(s => BAN_WORDS[filter].test(s) && !NEGATED.test(s) && !/fish skin|balık deri/i.test(s));
+for (const [f, text, want] of [['No-pork', 'Fry the bacon.', 1], ['No-pork', 'Made here without bacon.', 0], ['No-pork', 'Biraz jambonu doğrayın.', 1], ['No-alcohol', 'Add the white wine.', 1],
+  ['No-alcohol', 'Add the wine vinegar and biraz su.', 0], ['No-alcohol', 'Şarabı ekleyin.', 1], ['No-alcohol', 'Lemon replaces the white wine.', 0]]) {
+  const got = banHits({ name: {}, desc: { en: text } }, f).length;
+  if (got !== want) err(`lint: "${text}" for ${f} gave ${got}, want ${want}`);
+}
+var hidden = {};                                   // var: finish() may run before this line
+for (const [f] of Object.entries(BAN_WORDS)) {
+  const pass = recipes.filter(r => !cat.violations(cat.adapt(r, [FILTERS[f]]), [FILTERS[f]]).length);
+  hidden[f] = recipes.filter(r => !pass.includes(r)).map(r => r.id);
+  for (const r of pass) for (const s of banHits(r, f)) warn(`${r.id}: passes ${f} but text says "${s.slice(0, 80)}"`);
+}
+
 // 3. engine self-tests
 const cuisines = [...new Set(recipes.map(r => r.cuisine))];
 const meals = ['breakfast', 'lunch', 'dinner'];
@@ -141,6 +160,20 @@ for (const cuisine of cuisines) for (const meal of meals) for (const d of diets)
     }
   }
   if (!cat.violations(one('tomato', 'raw'), [MEDICAL.chemo]).length) err('engine: raw tomato passes chemo');
+}
+{ // No pork, No alcohol
+  const swapped = f => cat.adapt({ id: 'ban-' + f, ingredients: [['vanilla', 1, 'tsp']], traits: [] }, [FILTERS[f]]).ingredients[0][0];
+  const blocked = (id, f) => cat.violations({ ingredients: [[id, 1, 'g']] }, [FILTERS[f]]).length > 0;
+  for (const id of ['pork', 'ham', 'lardons', 'prosciutto', 'chorizo', 'toulouse-sausage', 'gelatin']) if (ingredients[id] && !blocked(id, 'No-pork')) err(`engine: ${id} passes No pork`);
+  for (const id of ['white-wine', 'red-wine', 'vanilla']) if (ingredients[id] && !blocked(id, 'No-alcohol')) err(`engine: ${id} passes No alcohol`);
+  for (const id of ['vinegar', 'balsamic', 'mustard', 'beef-mince', 'sucuk', 'chicken-stock']) for (const f of ['No-pork', 'No-alcohol']) if (ingredients[id] && blocked(id, f)) err(`engine: ${id} is blocked by ${f}`);
+  if (swapped('No-alcohol') !== 'vanilla-alcohol-free') err('engine: vanilla extract is not swapped for No alcohol');
+  if (swapped('No-pork') !== 'vanilla') err('engine: No pork changes vanilla');
+  // the English name alone must be enough to tag a new ingredient
+  for (const [id, ing] of Object.entries(ingredients)) {
+    if (/(?<!\p{L})(pork|bacon|ham|lard|lardons?|prosciutto|pancetta|chorizo|salami)(?!\p{L})/iu.test(ing.en) && !ing.tags.includes('pork')) err(`ingredient ${id}: looks like pork but has no pork tag`);
+    if (/(?<!\p{L})(wine|beer|rum|brandy|cognac|sherry|marsala|liqueur|cider|vodka|whisky)(?! vinegar)(?!\p{L})/iu.test(ing.en) && !ing.tags.includes('alcohol')) err(`ingredient ${id}: looks like alcohol but has no alcohol tag`);
+  }
 }
 { // hidden animal products: gelatine is made from pork or beef; chicken stock counts as meat the same way
   const pannaCotta = recipes.find(r => r.id === 'it-panna-cotta-yogurt');
@@ -287,6 +320,7 @@ if (drafts) warn(`${drafts}/${recipes.length} recipes are status "draft" (not hu
 finish();
 
 function finish() {
+  for (const [f, ids] of Object.entries(hidden || {})) console.log(`${f} hides ${ids.length}: ${ids.join(', ')}`);
   console.log(`\n${recipes.length} recipes, ${Object.keys(ingredients).length} ingredients`);
   warnings.forEach(w => console.log('WARN  ' + w));
   errors.forEach(e => console.log('ERROR ' + e));

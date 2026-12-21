@@ -5,6 +5,7 @@ import { i18n, CUISINES, FLAVOURS } from './i18n.js';
 import { loadCatalogueData } from './data.js';
 import { createCook } from './cook.js';
 import { duration } from './timers.js';
+import { BANS } from './rules.js';
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -53,6 +54,9 @@ const recipesOf = (menu, ctx = {}) => COURSES.map(c => cat?.recipeFor(menu[c], c
 /* Does this recipe, as this diet cooks it, still pass every rule? */
 const safeFor = (id, ctx) => { const r = cat.recipeFor(id, ctx); return !!r && cat.violations(r, cat.rulesFor(ctx)).length === 0; };
 const menuOk = (menu, ctx) => COURSES.every(c => safeFor(menu[c], ctx));
+/* A menu's own choices plus the No pork / No alcohol bans that are on now. Everything shown goes through this. */
+const banned = ctx => { const on = BANS.filter(b => state.filters.has(b) && !ctx.filters.includes(b)); return on.length ? { ...ctx, filters: [...ctx.filters, ...on].sort() } : ctx; };
+const changedText = (ok) => t()[ok ? 'menuBanned' : 'recipeChanged'];
 
 /* Replacing innerHTML drops keyboard focus, so put it back on the same control. */
 function setHTML(el, html) {
@@ -221,13 +225,14 @@ const emptyHTML = (emoji, text) => `<div class="message-card"><p class="message-
   <button type="button" class="btn btn-primary" data-action="tab" data-value="menu">${esc(t().tabToMenu)}</button></div>`;
 
 function shoppingHTML() {
-  const T = t(), v = state.menuView;
-  if (v?.type !== 'menu' || !menuOk(v.menu, v.ctx)) return emptyHTML('🛒', T.tabShoppingEmpty);
-  const rs = recipesOf(v.menu, v.ctx);
+  const T = t(), v = state.menuView, ctx = v?.type === 'menu' && banned(v.ctx);
+  if (!ctx) return emptyHTML('🛒', T.tabShoppingEmpty);
+  if (!menuOk(v.menu, ctx)) return emptyHTML('🧺', changedText(menuOk(v.menu, v.ctx)));
+  const rs = recipesOf(v.menu, ctx);
   return `<div class="result-card"><div class="result-body">
     <h2 class="shopping-title">${esc(T.shoppingListTitle)}</h2>
     <p class="course-desc">${esc(menuTitle(v.ctx))}: ${esc(rs.map(dishName).join(', '))}</p>
-    ${listHTML(rs, v.ctx)}</div></div>`;
+    ${listHTML(rs, ctx)}</div></div>`;
 }
 const listHTML = (rs, ctx) => `<ul class="shopping-list">${cat.shoppingList(rs.map(r => r.id), ctx.serves, state.lang, ctx).map(i => `<li>${esc(i)}</li>`).join('')}</ul>`;
 
@@ -241,9 +246,9 @@ function renderView() {
 }
 
 function menuHTML(v) {
-  const T = t(), { menu, ctx } = v, rs = recipesOf(menu, ctx);
+  const T = t(), { menu } = v, ctx = banned(v.ctx), rs = recipesOf(menu, ctx);
   // a recipe drop can remove a dish or change its ingredients after a menu was saved
-  if (!menuOk(menu, ctx)) return `<div class="message-card"><p class="message-emoji">🧺</p><p>${esc(T.recipeChanged)}</p></div>`;
+  if (!menuOk(menu, ctx)) return `<div class="message-card"><p class="message-emoji">🧺</p><p>${esc(changedText(menuOk(menu, v.ctx)))}</p></div>`;
   const tags = [
     ctx.medical && `<span class="tag tag-med">${esc(T['medLabel_' + ctx.medical])}</span>`,
     ...ctx.filters.map(f => `<span class="tag">${esc(T['filter' + f] || f)}</span>`)
@@ -357,7 +362,7 @@ function toggleDrawer(open = !$('savedDrawer').classList.contains('open')) {
 
 /* ---------- sharing ---------- */
 function menuText(v) {
-  const rs = recipesOf(v.menu, v.ctx);
+  const rs = recipesOf(v.menu, banned(v.ctx));
   return `🍽️ ${menuTitle(v.ctx)}\n\n` +
     COURSES.map((c, i) => `${courseLabel(c, v.ctx.meal)}: ${dishName(rs[i])}\n${rs[i].desc[state.lang]}`).join('\n\n') + '\n\nAfiyet 🍳';
 }
@@ -383,7 +388,7 @@ function wrapText(ctx, text, x, y, maxW, lh) {
 function shareImage() {
   const v = state.view;
   if (v?.type !== 'menu') return;
-  const T = t(), rs = recipesOf(v.menu, v.ctx), W = 800, pad = 48;
+  const T = t(), rs = recipesOf(v.menu, banned(v.ctx)), W = 800, pad = 48;
   const draw = (ctx, measureOnly) => {
     if (!measureOnly) { ctx.fillStyle = '#FAF6EF'; ctx.fillRect(0, 0, W, ctx.canvas.height); ctx.fillStyle = '#1A1208'; ctx.fillRect(0, 0, W, 190); ctx.fillStyle = '#D4890A'; ctx.fillRect(0, 190, W, 4); }
     ctx.fillStyle = '#E8A020'; ctx.font = '700 22px Nunito, sans-serif';
@@ -428,7 +433,7 @@ function shareImage() {
 }
 
 /* ---------- weekly planner ---------- */
-const weekOk = () => week?.days?.length === 7 && week.days.every(d => menuOk(d.menu, week.ctx));
+const weekOk = (ctx = week && banned(week.ctx)) => week?.days?.length === 7 && week.days.every(d => menuOk(d.menu, ctx));
 const saveWeek = () => store.set('afiyet_week_v2', week);
 
 function openWeek() {
@@ -444,23 +449,25 @@ function openWeek() {
   showView({ type: 'week' });
 }
 
-function regenWeek() { week.days = cat.pickWeek(week.ctx, week.days); saveWeek(); renderView(); }
+function regenWeek() { week.ctx = banned(week.ctx); week.days = cat.pickWeek(week.ctx, week.days); saveWeek(); renderView(); }
 
 function regenDay(i) {
   if (week.days[i].locked) return;
   const used = week.days.flatMap(d => COURSES.map(c => d.menu[c]));
+  week.ctx = banned(week.ctx);
   week.days[i] = { menu: cat.pickMenu(week.ctx, used), locked: false };
   saveWeek(); renderView();
 }
 
 function weekHTML() {
-  if (!weekOk()) return emptyHTML('📅', t().tabWeekEmpty);
+  if (!weekOk()) return week && weekOk(week.ctx) ? emptyHTML('🧺', t().menuBanned) : emptyHTML('📅', t().tabWeekEmpty);
+  const wctx = banned(week.ctx);
   const T = t(), meal = week.ctx.meal;
-  const diet = [week.ctx.medical && T['medLabel_' + week.ctx.medical], ...week.ctx.filters.map(f => T['filter' + f] || f)].filter(Boolean);
+  const diet = [week.ctx.medical && T['medLabel_' + week.ctx.medical], ...wctx.filters.map(f => T['filter' + f] || f)].filter(Boolean);
   const ids = week.days.flatMap(d => COURSES.map(c => d.menu[c]));
   const repeats = new Set(ids).size < ids.length;
   const days = week.days.map((d, i) => {
-    const rows = recipesOf(d.menu, week.ctx).map((r, k) => `<div class="week-course">
+    const rows = recipesOf(d.menu, wctx).map((r, k) => `<div class="week-course">
       <span class="week-course-label">${esc(courseLabel(COURSES[k], meal))}</span>
       <span class="week-course-name">${esc(dishName(r))}${nativeSuffix(r)}</span></div>`).join('');
     return `<div class="week-day-card${d.locked ? ' locked' : ''}">
@@ -480,7 +487,7 @@ function weekHTML() {
         <button type="button" class="btn" data-action="weekBack">${esc(T.weekBack)}</button>
       </div>
     </div>
-    ${(state.cuisine || state.medical || state.filters.size) && !sameCtx(week.ctx, ctxFor()) ? `<p class="draft-note">${esc(T.weekOther)}</p>` : ''}
+    ${(state.cuisine || state.medical || state.filters.size) && !sameCtx(wctx, ctxFor()) ? `<p class="draft-note">${esc(T.weekOther)}</p>` : ''}
     ${repeats ? `<p class="draft-note">${esc(T.weekRepeats)}</p>` : ''}
     <div class="week-grid">${days}</div>`;
 }
@@ -509,6 +516,7 @@ const actions = {
     state.filters.has(f) ? state.filters.delete(f) : state.filters.add(f);
     el.classList.toggle('active', state.filters.has(f)); el.setAttribute('aria-pressed', state.filters.has(f));
     updateMedicalCards(); refresh();
+    if (BANS.includes(f)) renderView();                       // also applies to what is on screen now
   },
   medical:  el => { const m = el.dataset.value; state.medical = state.medical === m ? null : m; if (state.medical !== 'goiter') state.goiter = null; updateMedicalCards(); refresh(); },
   goiter:   el => { state.medical = 'goiter'; state.goiter = el.dataset.value; updateMedicalCards(); refresh(); },
@@ -524,7 +532,7 @@ const actions = {
   surprise: () => surprise(),
   week:     () => openWeek(),
   recipe:   el => { const c = el.dataset.value; state.openRecipes.has(c) ? state.openRecipes.delete(c) : state.openRecipes.add(c); renderView(); },
-  cook:     el => { const v = state.view; if (v?.type === 'menu') cook.open(v.menu[el.dataset.value], { ...v.ctx }, el); },
+  cook:     el => { const v = state.view; if (v?.type === 'menu') cook.open(v.menu[el.dataset.value], { ...banned(v.ctx) }, el); },
   top:      () => scrollTo({ top: 0, behavior: 'smooth' }),
   save:     () => saveMenu(),
   share:    () => shareMenu(),
@@ -537,7 +545,7 @@ const actions = {
   weekBack: () => (phone.matches ? openTab('menu') : showView(null)),
   weekDay:  el => regenDay(+el.dataset.value),
   weekLock: el => { const d = week.days[+el.dataset.value]; d.locked = !d.locked; saveWeek(); renderView(); },
-  weekOpen: el => { state.openRecipes.clear(); showView({ type: 'menu', menu: week.days[+el.dataset.value].menu, ctx: { ...week.ctx, serves: state.serves }, saved: false }); }
+  weekOpen: el => { state.openRecipes.clear(); showView({ type: 'menu', menu: week.days[+el.dataset.value].menu, ctx: { ...banned(week.ctx), serves: state.serves }, saved: false }); }
 };
 
 // One listener for the whole page. closest() returns the innermost action, so a delete

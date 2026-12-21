@@ -27,7 +27,9 @@ export const TAGS = [
   'vegetable', 'root-veg', 'cruciferous', 'herb', 'fruit', 'high-sugar-fruit',
   'sugar', 'honey', 'spice', 'alcohol', 'caffeine', 'seaweed', 'high-sodium',
   'nut', 'sesame', 'staple',
-  'animal-product'   // made from slaughtered animals but not meat itself, e.g. gelatine (pork or beef)
+  'animal-product',  // made from slaughtered animals but not meat itself, e.g. gelatine (pork or beef)
+  'maybe-pork',      // often made from pork and the source is not stated (gelatine)
+  'trace-alcohol'    // made with alcohol but not a drink (vanilla extract)
 ];
 
 const MEAT = ['red-meat', 'pork', 'poultry', 'turkey', 'processed-meat', 'organ', 'game'];
@@ -52,8 +54,15 @@ export const FILTERS = {
   'Coeliac':      { forbid: ['gluten'] },
   'Gluten-free':  { forbid: ['gluten'] },
   'Lactose-free': { forbid: ['dairy'], allow: ['lactose-free'], swap: LACTOSE_FREE_SWAP },
-  'Glucose-free': { forbid: ['sugar', 'honey', 'high-sugar-fruit'] }
+  'Glucose-free': { forbid: ['sugar', 'honey', 'high-sugar-fruit'] },
+  // user 2026-12-21: pork, bacon, ham, lard, pork sausage, and gelatine unless its source is stated
+  'No-pork':      { forbid: ['pork', 'maybe-pork'] },
+  // user 2026-12-21: wine, beer, spirits, liqueurs, cooked or not. Vinegar is allowed; vanilla extract becomes alcohol-free vanilla
+  'No-alcohol':   { forbid: ['alcohol', 'trace-alcohol'], swap: { vanilla: ['vanilla-alcohol-free'] } }
 };
+
+/* Whole-app bans (user 2026-12-21): while one is on it also applies to menus and weekly plans made before. */
+export const BANS = ['No-pork', 'No-alcohol'];
 
 export const MEDICAL = {
   chemo: {
