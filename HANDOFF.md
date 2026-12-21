@@ -70,6 +70,8 @@ USB through the hub/MacBook cable, so they install the APK file by sending it to
   on real screens first, do not switch fonts before they choose. Now: Nunito for text, Lora italic for the logo. Needs: full Turkish letters
   (ğ ş ı İ ç ö ü), easy to read at arm's length while cooking, clear numbers for amounts and timers, a licence that allows use in an app,
   and font files bundled in the app (today they load from Google Fonts, so a phone that is offline can fall back to its own font).
+  Style reference the user loves: the book "Dessert Person" by Claire Saffitz (slanted, very round geometric sans; blood orange reds). Three free
+  options, Urbanist, Jost and Josefin Sans + Figtree, are on the "Fonts" page of the mock-up canvas. Waiting for the user to choose.
 - Next for recipes: fill the new `wait` field (60 recipes, syntax in FIXLOG.md section 7).
 
 ### Recipes status (recipes session, 2026-12-21)
