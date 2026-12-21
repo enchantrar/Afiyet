@@ -60,6 +60,14 @@ USB through the hub/MacBook cable, so they install the APK file by sending it to
   (`export const waits = { 'recipe-id': 480 }` in the batch source, see `tools/recipes/build.mjs`). The "Rice & Yogurt Breakfast Soup" is tagged for dinner too (recipes). Deleting `api/generate.js` and the Vercel
   key after launch is the user's call. Medical questions D2-D4 in FIXLOG.md wait for the user.
 
+- Orchestrator 2026-12-21: APK 2.0-test2 built with the egg on rust icon. MainActivity handles Android back (leaves cook mode first, then
+  sends the app to the background), dark strips sit behind the clock and gesture bar, and VIBRATE is allowed. Checked on an Android 14 emulator
+  (menu, recipe, cook mode, back); the user still has to test it on the phone. Build needs `ANDROID_HOME` set to the Android SDK folder.
+- User brief for the redesign (2026-12-21): follow "The Design of Everyday Things" (Don Norman) and good UI/UX rules throughout. Accounts,
+  ratings and comments get a UI now, the backend comes later. Clickable mock-up, waiting for the user: https://claude.ai/artifact/XQJe5bBTbWJUs5waJRPryC
+  Ratings are about taste only, and a cook's diet is never shown to others. Do not build the redesign in the app before the user says yes.
+- Next for recipes: fill the new `wait` field (60 recipes, syntax in FIXLOG.md section 7).
+
 ### Recipes status (recipes session, 2026-12-21)
 - **Done and committed:** Turkish 138 (`data/recipes/turkish.json`), Mediterranean 100 (`data/recipes/mediterranean.json`:
   Italian 43, Greek 26, Spanish 18, Levantine 11), French 115 (`data/recipes/french.json`, sources `tools/recipes/src/fr/`).

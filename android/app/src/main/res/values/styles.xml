@@ -13,6 +13,8 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
         <item name="android:background">@null</item>
+        <!-- dark strips behind the light status and navigation bar icons -->
+        <item name="android:windowBackground">@color/system_bar_background</item>
     </style>
 
 
