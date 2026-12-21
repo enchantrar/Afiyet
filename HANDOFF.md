@@ -24,6 +24,8 @@ Every agent updates the **Status** section below before it stops.
   cards, one accent, no bevels, 12 to 16px radius, 44px touch targets, phone 360px to tablet.
 - Missing option = toast saying what is missing + scroll + highlight. Never a silent disabled button.
 - Menus come from the recipe catalogue, not Gemini. Gemini/Claude only draft recipes internally.
+- GI also bans undercooked egg, meat and fish (2026-12-21). Filters **No pork** (Domuz etsiz, gelatine included) and **No alcohol**
+  (Alkolsüz, cooked alcohol included, vinegar allowed) ban matching recipes everywhere while on, older menus too (2026-12-21).
 - GI cancer (chemo): only basmati rice among grains, no oats, lamb allowed (not veg/vegan/pesc),
   no beef/pork. Other contradictions: see FIXLOG.md section 3.
 - Strict diets: hide cuisines with no fitting recipes, offer comfort/flavour filters.
@@ -44,14 +46,18 @@ USB through the hub/MacBook cable, so they install the APK file by sending it to
 - Engine, done: the yogurt swap and the GI sugar/honey and gout honey bans (0c47167). The site is wired to the catalogue (f021d34):
   module `js/app.js`, one warm touch-first stylesheet `css/app.css` (44px targets), `recipes.js` removed (also from
   `tools/build-www.mjs`), `sw.js` with relative paths and network-first `data/`, manifest "Afiyet" in warm colours, flavour chips,
-  cuisines hidden per diet. Headless Chrome test: 26/26 pass. Details in FIXLOG.md section 6.
+  cuisines hidden per diet. Details in FIXLOG.md section 6.
+- Engine 2026-12-21, done: cook mode (`js/cook.js`, `js/timers.js`, structural `css/cook.css`), phone tab bar markup and logic,
+  gelatine blocked for vegetarian/vegan/pescetarian, saved menus and plans re-checked against the diet, optional recipe field
+  `wait`, new checker warnings. Browser test for every flow: `node tools/test-app.mjs` (932 of 932 pass). Details in FIXLOG.md section 7.
 - UI 2026-12-21: first UI pass done (d9aee83, 6d53d0a): visible New Menu button, 4.5:1 text contrast, bigger recipe text, toast
   under the header, weekly labels never wrap, warm egg icons. App icon and splash sources are in `icons/source/`; android/ still
   has the old ones. Bottom tab bar (user approved): CSS is ready (`nav.tabbar`, `.tabbar-item`, below 768px), tested only with mock
   markup; engine adds the real markup. Status bar fix and `tools/device-preview.html` (serve the repo with `python -m http.server`)
   are from 2026-12-19. Not yet checked on the user's phone: needs a new APK. Cook mode has had no visual pass yet.
 - **Next:** the UI pass (the user has a fix list), then a new APK and phone test, then the other cuisines (French next).
-- Open (engine): the "Rice & Yogurt Breakfast Soup" is tagged for dinner too (recipes). Deleting `api/generate.js` and the Vercel
+- Open (engine): the Android back button quits the APK until `@capacitor/app` is added; recipes that wait 1 hour or more need the `wait` field
+  (`export const waits = { 'recipe-id': 480 }` in the batch source, see `tools/recipes/build.mjs`). The "Rice & Yogurt Breakfast Soup" is tagged for dinner too (recipes). Deleting `api/generate.js` and the Vercel
   key after launch is the user's call. Medical questions D2-D4 in FIXLOG.md wait for the user.
 
 ### Recipes status (recipes session, 2026-12-21)
@@ -64,7 +70,7 @@ USB through the hub/MacBook cable, so they install the APK file by sending it to
 - French now builds a full menu for every single diet at every meal, GI included (before: no GI dessert).
 - **Gaps:** French GI 37 and vegan 48 are under 50, and GI + vegan has no breakfast main. Mediterranean GI breakfast starters = 2
   (target 3 or more per slot). Honest counts per the user's decision: don't pad with inauthentic dishes.
-- **Open for the engine:** GI has no rule for undercooked egg, meat or fish (`forbidRaw` covers vegetables only).
+- GI rule for undercooked egg, meat and fish: done by the engine (95b4d30).
 - **User review:** Turkish and Mediterranean samples reviewed, notes applied. **French sample waits for the user** (not published yet):
   fr-boeuf-bourguignon, fr-celeri-remoulade, fr-galette-champignons, fr-blanquette-agneau, fr-blanc-manger, fr-gateau-yaourt-amandes.
 - **Next, after the French review:** Mexican, Indian, Asian, African, Americas, Eurasian (~100 each; natural fits first, then Stevia-code adaptations).

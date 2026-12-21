@@ -97,9 +97,14 @@ async function newPage({ width, height, touch, seed }) {
     // a real click: the element must be visible and not covered by something else
     async click(sel, n = 0) {
       const place = () => ev(`(async () => { const el = document.querySelectorAll(${JSON.stringify(sel)})[${n}]; if (!el) return 'missing';
-        el.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise(r => setTimeout(r, 60));
-        const b = el.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2, hit = document.elementFromPoint(x, y);
-        return el.contains(hit) ? [x, y] : 'covered by ' + (hit?.outerHTML || 'nothing').slice(0, 90); })()`);
+        let hit;
+        for (let k = 0; k < 15; k++) {                         // the app may still be scrolling smoothly to the menu
+          el.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise(r => setTimeout(r, 60));
+          const b = el.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2;
+          hit = document.elementFromPoint(x, y);
+          if (el.contains(hit)) return [x, y];
+        }
+        return 'covered by ' + (hit?.outerHTML || 'nothing').slice(0, 90); })()`);
       const at = await place().catch(e => { if (!/did not answer/.test(e.message)) throw e; console.log('retry: ' + e.message); return place(); });
       if (typeof at === 'string') throw new Error(`click ${sel}: ${at}`);
       for (const type of ['mousePressed', 'mouseReleased']) await S('Input.dispatchMouseEvent', { type, x: at[0], y: at[1], button: 'left', clickCount: 1 });

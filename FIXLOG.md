@@ -132,9 +132,34 @@ dessert yet), 15 GI menus with no regular dairy in any open recipe, goiter type 
 text escaped, dark mode, offline reload from the cache, no sideways scroll and all tap targets at least 44px at 360px and 820px.
 One fix came out of it: the top bar toggles were 38-40px, now 44px.
 
-## 7. Still open
+## 7. Cook mode, phone tabs and regression (2026-12-21)
+
+| # | Change | Status |
+|---|---|---|
+| C1 | **Cook mode** (`js/cook.js`, `css/cook.css`): opens from an open recipe; one step at a time, ingredients scaled and swapped for the diet, and a line next to every step naming the swap, because step text still names the original ingredient. The screen stays awake. Browser back, Escape and Close leave it; a reload returns to the same step. | ✅ |
+| C2 | **Step timers** (`js/timers.js`): durations found in EN and TR step text, lower number of a range. Alarm = sound made in code, vibration and a dialog, repeated for 1 minute. Timers keep running when cook mode closes or another dish is opened. | ✅ checker tests |
+| C3 | **Phone tabs** below 768px: Menu, Weekly plan, Shopping list, Saved, with empty states. The plan now names its diet and says so when it was made for other choices. | ✅ |
+| C4 | **Gelatine passed Vegetarian and Vegan** (it had no tag). New tag `animal-product`, forbidden for Vegetarian, Vegan and Pescetarian (that filter already bans everything meat-derived, chicken stock included). | ✅ checker self-test |
+| C5 | **Saved menus and stored weekly plans were not re-checked**: after a recipe or rule change they could show a dish that no longer fits the diet. A saved menu now says so instead; a plan is rebuilt. | ✅ |
+| C6 | Turkish screen readers heard English labels (language, theme, saved, close). | ✅ |
+| C7 | Keyboard focus was lost after every click that redraws (cuisine, recipe, lock day). | ✅ |
+| C8 | "Missing option" toast stayed after the option was chosen; new flavours were ignored by Regenerate Week; the right panel kept its old scroll position. | ✅ |
+| C9 | Checker: warns when a step cooks longer than the cook time, or waits 1 hour or more without the new optional field `wait` (whole minutes, 480 = overnight, shown as "8 h waiting"). | ✅ |
+| C10 | **GI bans undercooked egg, meat and fish** (user decision 2026-12-21): same groups as TB, on top of raw vegetables. Lamb stays allowed only when cooked through. No recipe left the GI list because of it. | ✅ checker self-tests |
+| C11 | **Filters No pork and No alcohol** (user decision 2026-12-21). On: banned in every cuisine, menu, plan, Regenerate, Surprise Me, and in saved menus and plans made before. Off: nothing changes. No pork hides 9 recipes, No alcohol 3, all but one French; no cuisine loses a full menu, also combined with any one filter and any medical mode. | ✅ checker and browser tests |
+| C12 | How doubtful items are tagged: gelatine = blocked by No pork (source not stated); vanilla extract = swapped for alcohol-free vanilla under No alcohol; vinegar, balsamic, Dijon mustard and sucuk (beef in Turkey) = allowed. | ❗ confirm mustard and sucuk |
+| C13 | Web fonts blocked the whole page while loading, so a slow connection showed nothing. They now load in the background. | ✅ |
+
+**Test:** `node tools/test-app.mjs` clicks through everything in headless Chrome at 360, 820 and 1280px, EN and TR, then
+stops the server and tests offline. Result 2026-12-21: 932 of 932 pass.
+
+## 8. Still open
+- **Android back button quits the app** in the APK, also from cook mode: Capacitor has no back handling without the `@capacitor/app` plugin (android side).
+- Vibration in the APK needs the `VIBRATE` permission; the wake lock and the alarm sound need a test on a real phone.
+- Doubtful ingredients for vegetarians, not changed: Parmesan, pecorino and Gruyère (traditionally made with animal rennet).
+- GI does not block gelatine, although GI bans pork and beef. No GI recipe uses it today; needs the user's or a dietitian's decision.
 - Recipe content: "Rice & Yogurt Breakfast Soup" is also tagged for dinner, so it shows up in dinner menus. Rename it or drop dinner (recipes session).
-- French has no GI dessert yet, so French is hidden in GI mode. Breakfast gaps remain for strict diets (honest counts, user decision).
+- Breakfast gaps remain for strict diets (honest counts, user decision).
 - Your decision: delete `api/generate.js` and the Vercel `GEMINI_API_KEY` once v2.0 is live (the endpoint is still open, S1).
 - Your decision: D2 (TB vitamin C), D3 (positive diet rules not enforced), D4 (Keto is approximate).
 - New APK build and a test on a real phone.
