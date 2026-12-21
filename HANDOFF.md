@@ -45,10 +45,11 @@ USB through the hub/MacBook cable, so they install the APK file by sending it to
   module `js/app.js`, one warm touch-first stylesheet `css/app.css` (44px targets), `recipes.js` removed (also from
   `tools/build-www.mjs`), `sw.js` with relative paths and network-first `data/`, manifest "Afiyet" in warm colours, flavour chips,
   cuisines hidden per diet. Headless Chrome test: 26/26 pass. Details in FIXLOG.md section 6.
-- UI 2026-12-19: status bar no longer covers the header (safe-area vars in css/app.css, Capacitor
-  SystemBars insetsHandling "css"). tools/device-preview.html shows the app in 8 phone and 2 tablet
-  frames (serve the repo with `python -m http.server`, open /tools/device-preview.html). Not yet
-  checked on the user's phone: needs a new APK. Proposed and waiting for the user's OK: a bottom tab bar on phones.
+- UI 2026-12-21: first UI pass done (d9aee83, 6d53d0a): visible New Menu button, 4.5:1 text contrast, bigger recipe text, toast
+  under the header, weekly labels never wrap, warm egg icons. App icon and splash sources are in `icons/source/`; android/ still
+  has the old ones. Bottom tab bar (user approved): CSS is ready (`nav.tabbar`, `.tabbar-item`, below 768px), tested only with mock
+  markup; engine adds the real markup. Status bar fix and `tools/device-preview.html` (serve the repo with `python -m http.server`)
+  are from 2026-12-19. Not yet checked on the user's phone: needs a new APK. Cook mode has had no visual pass yet.
 - **Next:** the UI pass (the user has a fix list), then a new APK and phone test, then the other cuisines (French next).
 - Open (engine): the "Rice & Yogurt Breakfast Soup" is tagged for dinner too (recipes). Deleting `api/generate.js` and the Vercel
   key after launch is the user's call. Medical questions D2-D4 in FIXLOG.md wait for the user.
