@@ -51,9 +51,11 @@ let nextId = 0;
 const waiting = new Map(), listeners = new Set();
 ws.onmessage = e => {
   const m = JSON.parse(e.data);
-  if (m.id) { const w = waiting.get(m.id); waiting.delete(m.id); m.error ? w.no(new Error(m.error.message)) : w.ok(m.result); } else listeners.forEach(f => f(m));
+  if (m.id) { const w = waiting.get(m.id); waiting.delete(m.id); if (!w) return; m.error ? w.no(new Error(m.error.message)) : w.ok(m.result); } else listeners.forEach(f => f(m));
 };
-const send = (method, params = {}, sessionId) => new Promise((ok, no) => { const id = ++nextId; waiting.set(id, { ok, no }); ws.send(JSON.stringify({ id, method, params, sessionId })); });
+const send = (method, params = {}, sessionId) => new Promise((ok, no) => { const id = ++nextId;
+  setTimeout(() => { if (waiting.delete(id)) no(new Error('Chrome did not answer ' + method)); }, 15000).unref();   // never hang on a lost answer
+  waiting.set(id, { ok, no }); ws.send(JSON.stringify({ id, method, params, sessionId })); });
 
 // Clock skew (to end timers at once) and spies for sound, vibration and the wake lock.
 const SPY = `(() => { const now = Date.now.bind(Date); window.__skew = 0; Date.now = () => now() + window.__skew;
@@ -94,10 +96,11 @@ async function newPage({ width, height, touch, seed }) {
     async reload(ready = READY) { await ev('window.__old = 1'); await S('Page.reload'); if (!await until(`!window.__old && ${ready}`)) throw new Error('reload not ready'); },
     // a real click: the element must be visible and not covered by something else
     async click(sel, n = 0) {
-      const at = await ev(`(async () => { const el = document.querySelectorAll(${JSON.stringify(sel)})[${n}]; if (!el) return 'missing';
+      const place = () => ev(`(async () => { const el = document.querySelectorAll(${JSON.stringify(sel)})[${n}]; if (!el) return 'missing';
         el.scrollIntoView({ block: 'center', behavior: 'instant' }); await new Promise(r => setTimeout(r, 60));
         const b = el.getBoundingClientRect(), x = b.x + b.width / 2, y = b.y + b.height / 2, hit = document.elementFromPoint(x, y);
         return el.contains(hit) ? [x, y] : 'covered by ' + (hit?.outerHTML || 'nothing').slice(0, 90); })()`);
+      const at = await place().catch(e => { if (!/did not answer/.test(e.message)) throw e; console.log('retry: ' + e.message); return place(); });
       if (typeof at === 'string') throw new Error(`click ${sel}: ${at}`);
       for (const type of ['mousePressed', 'mouseReleased']) await S('Input.dispatchMouseEvent', { type, x: at[0], y: at[1], button: 'left', clickCount: 1 });
       await sleep(40);
@@ -252,6 +255,7 @@ async function mainFlows(size, L) {
     check('plan with a removed recipe is rebuilt', (await week()).length === 7 && !(await p.ev('localStorage.afiyet_week_v2')).includes('removed-recipe'));
 
     // diets
+    if (size.width < 768) await p.click('.tabbar-item[data-value=menu]');
     await p.click('#shoppingToggle');
     await p.click('#dietaryHeader');
     await sleep(350);
