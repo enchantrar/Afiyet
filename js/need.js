@@ -23,6 +23,7 @@ const TR_END = /^[kpbçctd]?(?:l[ae]r)?(?:s?[ıiuü](?:n[ıiuü]n?|n[ae]|nd[ae]n
 function same(word, name, lang) {
   if (lang === 'en') return stem(word, 'en') === stem(name, 'en');
   const s = stem(name, 'tr');
+  if (name.length > 2 && word.startsWith(name) && /^(?:y[ıiuüae]|n[ıiuü]n)$/.test(word.slice(name.length))) return true;   // basmati, basmatiyi
   return word === name || word + 'u' === name || (word.startsWith(s) && TR_END.test(word.slice(s.length)));
 }
 

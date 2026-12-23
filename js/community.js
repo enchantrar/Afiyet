@@ -177,7 +177,7 @@ export function createCommunity(ui) {
 
   /* One shape in one colour, every point named with its number: nothing to look up, so no legend is needed. */
   function spider(axes, max) {
-    const W = 320, H = 296, cx = W / 2, cy = 150, R = 78, LINE = 15, n = axes.length;
+    const W = 340, H = 300, cx = W / 2, cy = 152, R = 80, LINE = 15, n = axes.length;
     const angle = i => 2 * Math.PI * i / n - Math.PI / 2;
     const at = (i, r) => [cx + r * Math.cos(angle(i)), cy + r * Math.sin(angle(i))];
     const xy = p => p.map(x => x.toFixed(1)).join(' ');
