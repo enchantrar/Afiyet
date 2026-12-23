@@ -87,6 +87,7 @@ USB through the hub/MacBook cable, so they install the APK file by sending it to
   check-catalogue 0 errors. APK 2.0-test3 (versionCode 4) checked on the Android 14 emulator: home, menu, recipe, cook mode, back button, icon.
   Not yet on the user's phone. Community screens are hidden (COMMUNITY = false) until a backend exists; the backend must strip photos again
   and offer report and remove. Camera, iPhone HEIC photos and Safari are untested.
+- **User decision 2026-12-23:** no bread or pastry section in menus; people decide on bread themselves. The first breakfast dish is labelled "On the side" / "Yanında" (b980f43).
 - Next for recipes: fill the new `wait` field (60 recipes, syntax in FIXLOG.md section 7).
 
 ### Recipes status (recipes session, 2026-12-21)
