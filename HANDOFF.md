@@ -82,6 +82,11 @@ USB through the hub/MacBook cable, so they install the APK file by sending it to
   dish names and timers, upright for everything people read while cooking. Lists need air: "You need now" uses 20px text and a line per item.
 - **Colour (user, 2026-12-21): pastel blood orange.** It replaces the dark brown header and amber accent once the redesign is built. Values in the
   mock-up: header #F5A893 with #3B130C text, highlights #FBDDD2, page #FFF8F3, main buttons #B83A26 with white text, text #2E120C.
+- **Orchestrator 2026-12-23: redesign built and checked.** UI commits 1d153c1, 8325328, a3908ae plus finishing touches; engine f5a9bc2
+  (js/profile.js, js/photo.js, tools/test-profile.mjs; UI wiring in js/community.js). Tests on the final code: test-app 1645 of 1645, test-profile 68 of 68,
+  check-catalogue 0 errors. APK 2.0-test3 (versionCode 4) checked on the Android 14 emulator: home, menu, recipe, cook mode, back button, icon.
+  Not yet on the user's phone. Community screens are hidden (COMMUNITY = false) until a backend exists; the backend must strip photos again
+  and offer report and remove. Camera, iPhone HEIC photos and Safari are untested.
 - Next for recipes: fill the new `wait` field (60 recipes, syntax in FIXLOG.md section 7).
 
 ### Recipes status (recipes session, 2026-12-21)
