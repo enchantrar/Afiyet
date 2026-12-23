@@ -40,6 +40,15 @@ Every agent updates the **Status** section below before it stops.
 APK: `android/app/build/outputs/apk/debug/app-debug.apk`. The user's Honor phone isn't seen over
 USB through the hub/MacBook cable, so they install the APK file by sending it to themselves.
 
+## New computer (2026-12-23)
+- Clone https://github.com/enchantrar/Afiyet, branch `v2.0`, run `npm install`. Open the folder in Claude (desktop app, Code) and say "continue Afiyet".
+  The agents are in `.claude/agents/`. Claude's private notes stay on the old PC, so this file is the record.
+- Tests: `node tools/check-catalogue.mjs`, `node tools/test-profile.mjs`, `node tools/test-app.mjs` (about 8 min). They need Google Chrome.
+- APK: needs Android Studio (SDK and its bundled Java). `npm run build:app`, then in `android/` run `gradlew assembleDebug` with ANDROID_HOME and
+  JAVA_HOME set. Bump versionCode and versionName in android/app/build.gradle for each test APK given to the user.
+- On `main`, GitHub Desktop may offer thousands of generated files: copy the ignore list from `.gitignore` on v2.0 into `.git/info/exclude`.
+- Open question for the user: stop offering bread-only dishes (Simit, plain loaves, Pan con Tomate) as a breakfast menu dish? Recipes would stay.
+
 ## Status (update before stopping)
 - 2026-12-19: v2.0 has the warm design, the catalogue engine and 271 draft recipes (Turkish 138,
   Mediterranean 100, plus older drafts). Capacitor shell committed (62e57ef); first debug APK built.
